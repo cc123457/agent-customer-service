@@ -30,6 +30,17 @@ def main():
               "versions": archive.prune_versions(policy["summary_versions_to_keep"], args.apply),
               "checkpoints": archive.prune_checkpoints(now - policy["completed_checkpoint_days"] * 86400,
                                                       now - policy["failed_checkpoint_days"] * 86400, args.apply, args.limit)}
+    from memory.lifecycle import MemoryLifecycle
+    lifecycle = MemoryLifecycle(repo, archive)
+    if args.apply:
+        # 只有真正执行物理清理时才组装索引客户端；预览不创建Chroma或调用模型。
+        from api.deps import get_memory_lifecycle
+        lifecycle = get_memory_lifecycle()
+        result["cleanup_retries"] = lifecycle.retry(args.limit)
+        result["archive_garbage"] = archive.collect_garbage(args.limit)
+    inactive_days = policy.get("inactive_conversation_days", 0)
+    if inactive_days > 0:
+        result["inactive_conversations"] = lifecycle.inactive(now - inactive_days * 86400, args.limit, args.apply)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

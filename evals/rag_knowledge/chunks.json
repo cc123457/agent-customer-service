@@ -1,0 +1,3720 @@
+[
+  {
+    "id": "44f9a68da3d716f356b8b85dd82b404f8415c3751c834ea1e3b7eac9f9d1d8b9",
+    "text": "# 扫地机器人 100 问\r\n## 一、基础与技术类\r\n### 导航与路径规划\r\n1. **扫地机器人是如何实现自主导航的？**\r\n- 通过激光雷达(LDS)、视觉传感器(VSLAM)或陀螺仪+加速度计实现环境感知和定位。\r\n2. **LDS 激光导航和 VSLAM 视觉导航哪个更好？**\r\n- LDS 精度更高、不受光线影响；VSLAM 成本更低、可识别更多物体细节。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 0,
+      "page_number": 1,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 0,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "44f9a68da3d716f356b8b85dd82b404f8415c3751c834ea1e3b7eac9f9d1d8b9"
+    }
+  },
+  {
+    "id": "f8070b4a0720fb4d980180568bac1ae63f90ad65598e6720c4a651538c21273e",
+    "text": "3. **什么是 dToF 导航技术？**\r\n- 直接飞行时间测距(direct Time-of-Flight)，比传统 LDS 测距更精准，探测距离可达 10 米。\r\n4. **为什么有些机器人会\"迷路\"？**\r\n- 环境光线变化、反光表面干扰或传感器故障导致定位丢失。\r\n5. **如何提高扫地机器人的建图精度？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 0,
+      "page_number": 1,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 1,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f8070b4a0720fb4d980180568bac1ae63f90ad65598e6720c4a651538c21273e"
+    }
+  },
+  {
+    "id": "da7b7b0db461a9867bbc1138474146bcea65b152ae04d978d813602cf536b51c",
+    "text": "- 选择配备激光雷达+AI 算法的机型，保持环境光线稳定，定期清洁传感器。\r\n### 清洁系统\r\n6. **扫地机器人的吸力单位 Pa 是什么意思？**\r\n- 帕斯卡(Pascal)，表示真空吸力大小。2000Pa 可吸起绿豆，2500Pa 可清洁地毯。\r\n7. **滚刷和胶刷有什么区别？**\r\n- 滚刷清洁力更强但易缠绕毛发；胶刷不易缠绕但清洁缝隙灰尘效果稍差。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 0,
+      "page_number": 1,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 2,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "da7b7b0db461a9867bbc1138474146bcea65b152ae04d978d813602cf536b51c"
+    }
+  },
+  {
+    "id": "0c0f078a874e015359776a803da449b13519917e4e945608a6b7fd4a904d3a7f",
+    "text": "8. **边刷的作用是什么？**\r\n- 将墙边、角落的灰尘扫向主吸口，提高边缘清洁效果。\r\n9. **尘盒过滤系统有哪几种类型？**\r\n- 主要有 HEPA 滤网（过滤 0.3μm 颗粒）、海绵滤网和复合滤网三种。\r\n10. **为什么有些机型采用双主刷设计？**\r\n- 双向旋转的主刷能更好地拾取颗粒物，特别适合硬质地面。\r\n## 二、产品功能类\r\n### 清扫功能",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 0,
+      "page_number": 1,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 3,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0c0f078a874e015359776a803da449b13519917e4e945608a6b7fd4a904d3a7f"
+    }
+  },
+  {
+    "id": "ed708ccedbeb15dc0238d9a9295db44d9a9c3f303f34aa032a83258b307088c6",
+    "text": "### 清扫功能\r\n11. **扫地机器人能清扫哪些类型的地面？**\r\n- 瓷砖、木地板、短毛地毯等，长毛地毯需确认机器越障能力。\r\n12. **最大越障高度是多少？**\r\n- 多数机型 1.5-2cm，高端机型可达 2.5cm。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 0,
+      "page_number": 1,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 4,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "ed708ccedbeb15dc0238d9a9295db44d9a9c3f303f34aa032a83258b307088c6"
+    }
+  },
+  {
+    "id": "add5de7b7a812b2d5b9db5d6283e7b9f2a4625898cabf5c6672d2d5018dfb6b7",
+    "text": "13. **如何识别并避开地毯？****\r\n- 通过超声波传感器或 AI 视觉识别，部分机型可自动增压清扫。\r\n14. **划区清扫功能如何使用？**\r\n- 在 APP 地图上框选特定区域，机器人会优先清扫该区域。\r\n15. **虚拟墙功能有哪几种实现方式？**\r\n- 物理磁条虚拟墙和 APP 电子虚拟墙两种。\r\n### 拖地功能\r\n16. **扫拖一体机的拖地效果如何？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 1,
+      "page_number": 2,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 5,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "add5de7b7a812b2d5b9db5d6283e7b9f2a4625898cabf5c6672d2d5018dfb6b7"
+    }
+  },
+  {
+    "id": "02ac302991223f2ba568166c6746d67721ea67f79ecaff977d840f87c4225dd7",
+    "text": "- 适合日常维护，顽固污渍仍需人工处理，不如专业洗地机。\r\n17. **电控水箱和渗水水箱有什么区别？**\r\n- 电控水箱可精准控制出水量；渗水水箱依靠重力自然渗水。\r\n18. **震动拖地技术有效吗？**\r\n- 高频震动（如每分钟 3000 次）可提升去污效果，尤其对付干涸污渍。\r\n19. **自动洗拖布功能实用吗？**\r\n- 非常实用，免去手洗拖布麻烦，但基站需要定期清理。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 1,
+      "page_number": 2,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 6,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "02ac302991223f2ba568166c6746d67721ea67f79ecaff977d840f87c4225dd7"
+    }
+  },
+  {
+    "id": "3b8a8bda738a8e3ed02eb4cd94027d73c63e1d5ecbe1eafe29dd08723f0c0e00",
+    "text": "20. **为什么有些机型拖地时会抬起滚刷？**\r\n- 防止干湿混合污染，保持拖地时地面干燥。\r\n## 三、智能交互类\r\n### APP 控制\r\n21. **APP 通常提供哪些高级功能？**\r\n- 多地图管理、清洁记录、耗材提醒、语音控制等。\r\n22. **如何设置定时清扫？**\r\n- 在 APP 中选择时间、区域和清洁模式，保存为自动化任务。\r\n23. **禁区设置有多少种类型？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 1,
+      "page_number": 2,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 7,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3b8a8bda738a8e3ed02eb4cd94027d73c63e1d5ecbe1eafe29dd08723f0c0e00"
+    }
+  },
+  {
+    "id": "5dda59c985dfd43c37b70241239eb161cee8dde8abb81fb616fc2b807522d0bf",
+    "text": "- 清扫禁区、拖地禁区和虚拟墙三种主要类型。\r\n24. **清洁记录有什么作用？**\r\n- 查看历史清洁面积、时长，评估清洁效率和耗材寿命。\r\n25. **多楼层地图如何切换？**\r\n- APP 中保存不同地图，机器人通过传感器自动识别当前楼层。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 1,
+      "page_number": 2,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 8,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5dda59c985dfd43c37b70241239eb161cee8dde8abb81fb616fc2b807522d0bf"
+    }
+  },
+  {
+    "id": "7e4f84a339f78854443f1f258906ed1c4057f5b00b626e3c3c87f29a3eea5315",
+    "text": "### 语音交互\r\n26. **支持哪些语音助手？**\r\n- 常见的有小爱同学、天猫精灵、Google Assistant 等。\r\n27. **语音控制能实现哪些操作？**\r\n- 开始/暂停清扫、返回充电、切换模式等基础功能。\r\n28. **如何添加自定义语音指令？**\r\n- 部分机型支持在 APP 中设置指令触发特定动作。\r\n## 四、维护与保养类\r\n### 日常维护",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 2,
+      "page_number": 3,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 9,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7e4f84a339f78854443f1f258906ed1c4057f5b00b626e3c3c87f29a3eea5315"
+    }
+  },
+  {
+    "id": "7137ed0cc7405684529cb809607661a2a631007857a56f1d5da15a53f06feef3",
+    "text": "### 日常维护\r\n29. **尘盒应该多久清理一次？**\r\n- 每次使用后清理最佳，至少每 2-3 次清扫清理一次。\r\n30. **HEPA 滤网需要更换吗？**\r\n- 建议每 3-6 个月更换，水洗会降低过滤效果。\r\n31. **边刷需要更换吗？**\r\n- 每 6-12 个月检查磨损情况，变形严重时需要更换。\r\n32. **如何清理传感器？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 2,
+      "page_number": 3,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 10,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7137ed0cc7405684529cb809607661a2a631007857a56f1d5da15a53f06feef3"
+    }
+  },
+  {
+    "id": "c4df893e5c22443961b7287ce82a5dd9e7d4fb1cc4c467dc49476317938d9914",
+    "text": "32. **如何清理传感器？**\r\n- 用干燥软布擦拭激光雷达窗口、悬崖传感器等。\r\n33. **滚刷缠绕毛发如何处理？**\r\n- 使用配套清理工具或剪刀小心去除。\r\n### 故障处理\r\n34. **机器人被卡住怎么办？**\r\n- 先断电，检查轮子、刷子是否被异物卡住，清理后重启。\r\n35. **不返回充电座可能是什么原因？**\r\n- 充电座位置变动、前方有障碍物或红外传感器脏污。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 2,
+      "page_number": 3,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 11,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c4df893e5c22443961b7287ce82a5dd9e7d4fb1cc4c467dc49476317938d9914"
+    }
+  },
+  {
+    "id": "bfb4d61b377fb7ec478506330919ea0e49ab67371570d1223c379a361274dca8",
+    "text": "36. **漏扫某个区域怎么解决？**\r\n- 检查是否设置了禁区，尝试重新建图或手动遥控补扫。\r\n37. **异常报警提示如何处理？**\r\n- 查看错误代码，常见问题 APP 会有解决方案指引。\r\n38. **固件升级失败怎么办？**\r\n- 重启机器人，确保网络稳定后重试，或联系客服。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 2,
+      "page_number": 3,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 12,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "bfb4d61b377fb7ec478506330919ea0e49ab67371570d1223c379a361274dca8"
+    }
+  },
+  {
+    "id": "cca44bda6083703be333c237a036f8c7c8aa941d4832f9b44c554b502766fb35",
+    "text": "## 五、选购指南类\r\n### 选购要素\r\n39. **选购时最应该关注哪些参数？**\r\n- 导航类型、吸力大小、电池容量、尘盒/水箱容量。\r\n40. **小户型适合哪种扫地机器人？**\r\n- 基础激光导航机型即可，如米家 1C、石头 T4。\r\n41. **大户型应该注意什么？**\r\n- 选择大电池(>5200mAh)、自动集尘或自动洗拖布机型。\r\n42. **有宠物的家庭怎么选？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 3,
+      "page_number": 4,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 13,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "cca44bda6083703be333c237a036f8c7c8aa941d4832f9b44c554b502766fb35"
+    }
+  },
+  {
+    "id": "890eaf2a78cbc4376e30d2cf236f127cdcc52fdf8b833906bbc66aa40686ea24",
+    "text": "42. **有宠物的家庭怎么选？**\r\n- 大吸力(≥2500Pa)、胶刷设计、大尘盒容量。\r\n43. **地毯多的家庭需要注意什么？**\r\n- 确认地毯识别和自动增压功能，吸力≥2500Pa。\r\n### 品牌对比\r\n44. **iRobot 和国产机器人主要区别？**\r\n- iRobot 算法成熟但功能单一；国产机型功能丰富性价比高。\r\n45. **科沃斯和石头哪个更好？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 3,
+      "page_number": 4,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 14,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "890eaf2a78cbc4376e30d2cf236f127cdcc52fdf8b833906bbc66aa40686ea24"
+    }
+  },
+  {
+    "id": "53da438c337cdf964f9214dd8e9bca907da852da72d43a8d310604ecb15d4217",
+    "text": "- 科沃斯创新性强；石头稳定性好，算法优秀。\r\n46. **小米生态链产品优势在哪？**\r\n- 性价比高，接入米家生态，维护成本低。\r\n47. **高端机型值得购买吗？**\r\n- 适合追求自动化程度和免维护体验的用户。\r\n48. **二手扫地机器人能买吗？**\r\n- 不推荐，电池和传感器损耗影响使用体验。\r\n## 六、技术发展类\r\n### 当前技术",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 3,
+      "page_number": 4,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 15,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "53da438c337cdf964f9214dd8e9bca907da852da72d43a8d310604ecb15d4217"
+    }
+  },
+  {
+    "id": "79632df8ef574001255997d97839eaa9fdb94121df7e19c6f30b8e55349adec2",
+    "text": "### 当前技术\r\n49. **主流品牌使用的 AI 芯片有哪些？**\r\n- 地平线旭日、瑞芯微、联发科等专用 AI 芯片。\r\n50. **3D 结构光避障原理是什么？**\r\n- 通过红外点阵投影测量物体距离和形状，实现精准避障。\r\n51. **为什么有些机器人能识别宠物粪便？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 3,
+      "page_number": 4,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 16,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "79632df8ef574001255997d97839eaa9fdb94121df7e19c6f30b8e55349adec2"
+    }
+  },
+  {
+    "id": "7ab8fbe8a20d5bc63aad5353705b950a946cd778d4b543b56b5103513d1387a7",
+    "text": "- AI 图像识别训练了大量粪便样本，配合近距离传感器。\r\n52. **自动集尘原理是什么？**\r\n- 基站内产生强大吸力，将尘盒垃圾吸入密封集尘袋。\r\n### 未来趋势\r\n53. **未来扫地机器人会如何发展？**\r\n- 更智能的物体识别、机械臂辅助清洁、全自动维护。\r\n54. **机器人会取代吸尘器吗？**\r\n- 短期内不会，但会承担更多日常清洁工作。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 4,
+      "page_number": 5,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 17,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7ab8fbe8a20d5bc63aad5353705b950a946cd778d4b543b56b5103513d1387a7"
+    }
+  },
+  {
+    "id": "fa54eb28fcd36a5694241e5492d809f43de0afc3a6986a795c31979539704aaf",
+    "text": "55. **太阳能充电扫地机器人可行吗？**\r\n- 目前效率太低，仅限概念产品。\r\n56. **机器人能实现自动换水吗？**\r\n- 已有原型机，需连接家庭水路系统。\r\n## 七、使用技巧类\r\n### 日常使用\r\n57. **如何设置最高效的清扫计划？**\r\n- 每天定时清扫，周末配合深度清洁模式。\r\n58. **外出时如何使用更安全？**\r\n- 开启远程监控，清除易卡住物品，确保网络畅通。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 4,
+      "page_number": 5,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 18,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "fa54eb28fcd36a5694241e5492d809f43de0afc3a6986a795c31979539704aaf"
+    }
+  },
+  {
+    "id": "7875be93cce998c9a2f0be5516f83f99f4ec5606fd17062867cc84005de4a481",
+    "text": "59. **如何防止机器人跌落楼梯？**\r\n- 确保悬崖传感器清洁，或设置虚拟墙边界。\r\n60. **多楼层使用时要注意什么？**\r\n- 搬运时保持开机状态，避免地图丢失。\r\n### 清洁效果\r\n61. **如何提升边角清洁效果？**\r\n- 选择带动态边刷或方形机身的机型。\r\n62. **拖地时怎样避免水渍？**\r\n- 调节合适出水量，使用专用拖地模式。\r\n63. **顽固污渍如何处理？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 4,
+      "page_number": 5,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 19,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7875be93cce998c9a2f0be5516f83f99f4ec5606fd17062867cc84005de4a481"
+    }
+  },
+  {
+    "id": "2ce383b782e5eab141891821c89f49c3394331091d0c2f57bd326eefb0d2201e",
+    "text": "63. **顽固污渍如何处理？**\r\n- 先手动局部清洁，再使用机器人深度拖地模式。\r\n64. **地毯清洁效果如何提升？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 4,
+      "page_number": 5,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 20,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2ce383b782e5eab141891821c89f49c3394331091d0c2f57bd326eefb0d2201e"
+    }
+  },
+  {
+    "id": "204b54bf067ef839cd2cfc0dfcd75e7acd86b196f3b11f9d53fbedbacdc3a8d2",
+    "text": "- 选择带专用地毯增压模式的机型。\r\n## 八、配件与耗材类\r\n### 耗材更换\r\n65. **滤网应该多久更换？**\r\n- HEPA 滤网 3-6 个月，海绵滤网可水洗但需定期更换。\r\n66. **边刷寿命一般是多久？**\r\n- 约 6-12 个月，视使用频率而定。\r\n67. **主刷需要更换吗？**\r\n- 胶刷 1-2 年，毛刷 6-12 个月检查磨损情况。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 5,
+      "page_number": 6,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 21,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "204b54bf067ef839cd2cfc0dfcd75e7acd86b196f3b11f9d53fbedbacdc3a8d2"
+    }
+  },
+  {
+    "id": "9c1f887eadcff0cfbe298e1937fbc7c61c1caebfe5c85544c452ce9b33db468d",
+    "text": "68. **拖布有哪些类型？**\r\n- 一次性、可水洗、抗菌材质等多种选择。\r\n69. **尘盒可以水洗吗？**\r\n- 可以，但必须完全晾干后再使用。\r\n### 配件选购\r\n70. **有必要购买备用电池吗？**\r\n- 一般不需要，原装电池可使用 2-3 年。\r\n71. **第三方耗材能用吗？**\r\n- 可以但可能影响性能，建议购买原厂耗材。\r\n72. **清洁工具怎么选？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 5,
+      "page_number": 6,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 22,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "9c1f887eadcff0cfbe298e1937fbc7c61c1caebfe5c85544c452ce9b33db468d"
+    }
+  },
+  {
+    "id": "dc8b6a719edb7d38e4e551adba28682dcd752e494d0a21b96d4094c830968498",
+    "text": "72. **清洁工具怎么选？**\r\n- 选择配套的小刷子，方便清理各个部件。\r\n## 九、安全与隐私类\r\n### 数据安全\r\n73. **扫地机器人会收集哪些数据？**\r\n- 家庭地图、清洁记录、设备信息等。\r\n74. **如何保护家庭地图隐私？**\r\n- 选择本地存储地图的机型，关闭云同步功能。\r\n75. **机器人有被黑客入侵的风险吗？**\r\n- 理论上有，但主流品牌都有数据加密措施。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 5,
+      "page_number": 6,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 23,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "dc8b6a719edb7d38e4e551adba28682dcd752e494d0a21b96d4094c830968498"
+    }
+  },
+  {
+    "id": "c7a98391b0b705d09fec840a288f95948b79ab4a1da204e52e48b1cbfa0160ac",
+    "text": "### 使用安全\r\n76. **长时间充电会损坏电池吗？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 5,
+      "page_number": 6,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 24,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c7a98391b0b705d09fec840a288f95948b79ab4a1da204e52e48b1cbfa0160ac"
+    }
+  },
+  {
+    "id": "b6f5ebceae2f6b882fc15be4120cf74244e8764b861135ac58530dc591204506",
+    "text": "- 不会，现代锂电池有过充保护。\r\n77. **机器人工作时可以碰它吗？**\r\n- 可以，但突然移动可能导致定位丢失。\r\n78. **有儿童的家庭需要注意什么？**\r\n- 开启童锁功能，避免小零件被误吞。\r\n79. **宠物会攻击机器人吗？**\r\n- 少数情况会，建议先让宠物适应机器人存在。\r\n## 十、特殊场景类\r\n### 不同环境\r\n80. **别墅使用有什么建议？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 6,
+      "page_number": 7,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 25,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b6f5ebceae2f6b882fc15be4120cf74244e8764b861135ac58530dc591204506"
+    }
+  },
+  {
+    "id": "323c8261f60027143010b623a37c7a992de71ce34e85f249dc0d8c5910ec7a27",
+    "text": "80. **别墅使用有什么建议？**\r\n- 选择大电池+自动集尘机型，设置多楼层地图。\r\n81. **租房使用要注意什么？**\r\n- 选择轻便易搬运机型，注意租房电路安全。\r\n82. **商业场所适合用吗？**\r\n- 适合小面积场所，大面积需专业商用机型。\r\n### 季节应对\r\n83. **冬季使用需要注意什么？**\r\n- 避免在低温环境(≤0℃)充电，可能损坏电池。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 6,
+      "page_number": 7,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 26,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "323c8261f60027143010b623a37c7a992de71ce34e85f249dc0d8c5910ec7a27"
+    }
+  },
+  {
+    "id": "cdbd29cef21b637029603d498317a7450c81d147ca6ad5666093d7846cc682b8",
+    "text": "84. **梅雨季节怎么维护？**\r\n- 定期除湿，防止电机受潮，勤换拖布防霉。\r\n85. **夏季高温会影响使用吗？**\r\n- 避免阳光直射充电座，高温可能影响电池寿命。\r\n## 十一、对比其他产品类\r\n86. **扫地机器人和吸尘器怎么选？**\r\n- 机器人负责日常维护，吸尘器处理深度清洁。\r\n87. **和洗地机相比优劣如何？**\r\n- 洗地机清洁力更强但需人工操作，机器人自动化程度高。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 6,
+      "page_number": 7,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 27,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "cdbd29cef21b637029603d498317a7450c81d147ca6ad5666093d7846cc682b8"
+    }
+  },
+  {
+    "id": "03979c74af1ce7b7cdb6ddf8fd9175e19c0f42f15b3358fa88f25629b0033c3f",
+    "text": "88. **蒸汽拖把能替代机器人拖地吗？**\r\n- 不能，蒸汽拖把杀菌效果好但操作麻烦。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 6,
+      "page_number": 7,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 28,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "03979c74af1ce7b7cdb6ddf8fd9175e19c0f42f15b3358fa88f25629b0033c3f"
+    }
+  },
+  {
+    "id": "e5f52d93ff0e3e2d75d0af79c30f62e512ecb6da4ed37ca679586d7a74cb38b4",
+    "text": "89. **与传统保洁相比优势在哪？**\r\n- 日常维护成本低，随时保持清洁。\r\n## 十二、经济性分析类\r\n90. **扫地机器人真的省钱吗？**\r\n- 长期看省去保洁费用，但需考虑耗材和维修成本。\r\n91. **耗材年花费大约多少？**\r\n- 约 200-500 元，视使用频率和机型而定。\r\n92. **电费消耗大吗？**\r\n- 很小，一次清扫约耗电 0.1-0.3 度。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 7,
+      "page_number": 8,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 29,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "e5f52d93ff0e3e2d75d0af79c30f62e512ecb6da4ed37ca679586d7a74cb38b4"
+    }
+  },
+  {
+    "id": "7e9c6973abacb348fec2d5e1b8c710c93b28c72e7a266aca7dfb4cdb3902fd1b",
+    "text": "93. **维修成本高吗？**\r\n- 过保后主板维修较贵，建议购买延保服务。\r\n## 十三、历史与发展类\r\n94. **第一台扫地机器人是哪年发明的？**\r\n- 1996 年伊莱克斯推出三叶虫原型机，2002 年 iRobot 量产 Roomba。\r\n95. **中国市场何时开始普及？**\r\n- 2015 年后随着小米生态链产品兴起快速普及。\r\n96. **技术发展经历了哪些阶段？**",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 7,
+      "page_number": 8,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 30,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7e9c6973abacb348fec2d5e1b8c710c93b28c72e7a266aca7dfb4cdb3902fd1b"
+    }
+  },
+  {
+    "id": "92aeb68da00ee46a6c760b156d800d482b0cb94d3d49f210769ecf58eb20acf6",
+    "text": "- 随机碰撞→陀螺仪导航→激光导航→AI 视觉导航。\r\n## 十四、趣味知识类\r\n97. **为什么叫\"扫地机器人\"而不是\"吸尘机器人\"？**\r\n- 早期产品以扫为主，且\"机器人\"概念更吸引人。\r\n98. **最贵的扫地机器人是哪款？**\r\n- iRobot 的商用机型 Avva 30，售价约 2 万美元。\r\n99. **机器人会\"自杀\"吗？**\r\n- 传感器故障时可能从高处跌落，但非常罕见。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 7,
+      "page_number": 8,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 31,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "92aeb68da00ee46a6c760b156d800d482b0cb94d3d49f210769ecf58eb20acf6"
+    }
+  },
+  {
+    "id": "d81e39dde840ef7aed70bf9d699f75d994ae3b5fc9fd23814556564bdbd2da90",
+    "text": "100. **未来机器人能自动倒垃圾吗？**\r\n- 已有自动集尘机型，未来可能连接家庭垃圾处理系统。",
+    "metadata": {
+      "source": "扫地机器人100问.pdf",
+      "page": 7,
+      "page_number": 8,
+      "extraction_method": "native",
+      "parser_version": "pdf-ocr-v1",
+      "file_md5": "6d726f4604d9e7ebcf59a932ae9e9c00",
+      "chunk_index": 32,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d81e39dde840ef7aed70bf9d699f75d994ae3b5fc9fd23814556564bdbd2da90"
+    }
+  },
+  {
+    "id": "6d1dd681b87e118308683484c75eaf3fb8b4176f58e7a1d0d7527f02725a21b2",
+    "text": "# 扫地机器人常见问题及解答（100条）\n### 基础使用类\n1. **首次使用扫地机器人需要做什么？**\n- 拆除机身所有包装配件，充满电后，在空旷环境下启动建图，完成后再设置清扫区域和禁区。\n2. **开机后机器人不移动怎么办？**\n- 检查机身是否被防撞条、电源线缠绕，确认底部万向轮、驱动轮无卡顿，重启设备重试。\n3. **机器人找不到充电座怎么处理？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 0,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6d1dd681b87e118308683484c75eaf3fb8b4176f58e7a1d0d7527f02725a21b2"
+    }
+  },
+  {
+    "id": "3ea8f6833dfa53e4726920c0f66896bec91785a790847ce1cf03e9a083c7a410",
+    "text": "- 清理充电座周围障碍物，保证充电座前方3米、左右1米无遮挡，将机器人放回充电座附近重启回充。\n4. **APP无法连接机器人怎么办？**\n- 确认手机和机器人连接同一2.4GWiFi（暂不支持5G），重启机器人和路由器，重新在APP添加设备。\n5. **建图不完整、地图错乱怎么解决？**\n- 清理环境中反光物（如镜面、抛光地砖）和移动障碍物，删除旧地图，让机器人重新建图。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 1,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3ea8f6833dfa53e4726920c0f66896bec91785a790847ce1cf03e9a083c7a410"
+    }
+  },
+  {
+    "id": "64624c0fdb7febadad74850b1312bdf993edfd74bd2c7c5e675fe0bfdeb643ff",
+    "text": "6. **机器人清扫时频繁暂停是什么原因？**\n- 检查尘盒、滤网是否堵塞，电量是否不足，机身传感器是否被灰尘遮挡，清洁后重试。\n7. **如何设置定时清扫？**\n- 打开配套APP，进入【清扫设置】-【定时清扫】，选择清扫时间、区域和频次，保存后机器人将自动执行。\n8. **机器人开机后直接回充怎么处理？**\n- 检查剩余电量，若电量低于20%会优先回充；电量充足则重启设备，重置清扫模式。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 2,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "64624c0fdb7febadad74850b1312bdf993edfd74bd2c7c5e675fe0bfdeb643ff"
+    }
+  },
+  {
+    "id": "b607191d4523382ab3bd87fc267b2ed00755c630ae57d70e47de5d7c264cd277",
+    "text": "9. **手动遥控机器人无反应怎么办？**\n- 确认手机和机器人连接正常，退出APP重新进入，检查机器人是否处于“自动清扫”模式，切换为“手动模式”。\n10. **清扫完成后机器人不自动回充？**\n- 检查APP是否关闭“自动回充”功能，确认地图中充电座位置未被修改，清理机器人回充传感器灰尘。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 3,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b607191d4523382ab3bd87fc267b2ed00755c630ae57d70e47de5d7c264cd277"
+    }
+  },
+  {
+    "id": "292487761774b1cf47c80ab871e92d7b9ea0ab3e5f199ea5d6bf617b1b0e9b05",
+    "text": "### 清洁效果类\n11. **清扫后地面还有灰尘、碎屑怎么办？**\n- 检查主刷、边刷是否磨损或缠绕毛发，清理尘盒和滤网，将吸力调至最高档，增大清扫频次。\n12. **漏扫某个区域怎么解决？**\n- 检查是否设置了禁区，尝试重新建图或手动遥控补扫。\n13. **边角位置清扫不干净怎么办？**\n- 检查边刷是否正常旋转、有无磨损，将机器人调至“沿边清扫”模式，手动辅助清理边角死角。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 4,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "292487761774b1cf47c80ab871e92d7b9ea0ab3e5f199ea5d6bf617b1b0e9b05"
+    }
+  },
+  {
+    "id": "676bc86b5240f599c9c96148743b7a3e27469c2a6a20ee3c8a20d30db2d7e155",
+    "text": "14. **地毯上的灰尘清理不彻底怎么处理？**\n- 确认机器人支持地毯增压功能，将吸力调至最大，清理地毯表面杂物，避免机器人打滑。\n15. **拖地后地面有水渍、水痕怎么办？**\n- 调小水箱出水量，更换干净的拖布，将拖地模式改为“干拖”或“低速拖地”，避免机器人在同一区域反复停留。\n16. **拖地后地面还有污渍怎么解决？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 5,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "676bc86b5240f599c9c96148743b7a3e27469c2a6a20ee3c8a20d30db2d7e155"
+    }
+  },
+  {
+    "id": "0646e9791fbad59f9d92b4ca81319f694a7799db68dc4a9219835e74b046b672",
+    "text": "- 检查拖布是否脏污、硬化，及时清洗或更换拖布，针对顽固污渍可手动喷洒清洁剂后让机器人重拖。\n17. **机器人清扫时会遗漏毛发怎么办？**\n- 清理主刷缠绕的毛发，更换宠物专用防缠绕主刷，将吸力调至高档，开启“毛发清理模式”。\n18. **大颗粒垃圾（如饼干渣）吸不进去怎么办？**\n- 检查滚刷仓是否堵塞，确认吸口无遮挡，将机器人调至“大吸力模式”，避免大颗粒垃圾卡入滚刷。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 6,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0646e9791fbad59f9d92b4ca81319f694a7799db68dc4a9219835e74b046b672"
+    }
+  },
+  {
+    "id": "dabaf12418150a7813d71368106951bd8ce5b1757ffd4f03ea556e7a42f85608",
+    "text": "19. **不同地面清洁效果不一致怎么处理？**\n- 在APP中设置“分区清扫”，针对地毯、瓷砖分别调整吸力和拖地模式，优化清洁参数。\n20. **清扫后地面有拖布的毛絮怎么办？**\n- 更换全新的无尘拖布，使用前将拖布浸泡拧干，避免拖布掉毛，清扫后用干布轻擦地面。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 7,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "dabaf12418150a7813d71368106951bd8ce5b1757ffd4f03ea556e7a42f85608"
+    }
+  },
+  {
+    "id": "5cbbd0764891b45979a37f688fc778f53c1b414d0ddd16ee6218bd888c609aea",
+    "text": "### 耗材与维护类\n21. **主刷需要多久更换一次？**\n- 日常使用下，普通主刷3-6个月更换一次，宠物家庭1-3个月更换，出现磨损、变形立即更换。\n22. **边刷磨损后有什么影响？如何更换？**\n- 边刷磨损会导致边角清扫不彻底，拆卸机身底部边刷卡扣，直接更换新边刷，按压卡紧即可。\n23. **HEPA滤网可以清洗重复使用吗？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 8,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5cbbd0764891b45979a37f688fc778f53c1b414d0ddd16ee6218bd888c609aea"
+    }
+  },
+  {
+    "id": "fe7b52d64752191c96970f43111baf72c76f76c05440c73a16adf5a13704be79",
+    "text": "- 滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。\n24. **尘盒多久清理一次？**\n- 普通家庭2-3天清理一次，宠物家庭或大户型建议每天清理，避免尘盒满溢影响吸尘效果。\n25. **拖布如何清洗和更换？**\n- 拖布可水洗反复使用，出现脏污、发硬及时清洗，使用1-2个月后更换新拖布，保证拖地效果。\n26. **电池续航越来越短怎么处理？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 9,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "fe7b52d64752191c96970f43111baf72c76f76c05440c73a16adf5a13704be79"
+    }
+  },
+  {
+    "id": "2f8599946ce2c2635fc80d16c5c0bfcda394c9618c8b8b1092f1ef46ef8b77a9",
+    "text": "- 避免机器人长时间亏电，每次使用后及时回充，定期进行满充满放校准电池，使用1-2年后续航严重衰减可更换电池。\n27. **集尘袋需要多久更换一次？**\n- 自动集尘款机器人，普通家庭1-2个月更换一次集尘袋，宠物家庭半个月至1个月更换。\n28. **滤网堵塞会有什么症状？如何清理？**\n- 滤网堵塞会导致吸力下降、机器人异响，拆卸滤网后用软毛刷轻刷灰尘，清水冲洗后晾干装回。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 10,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2f8599946ce2c2635fc80d16c5c0bfcda394c9618c8b8b1092f1ef46ef8b77a9"
+    }
+  },
+  {
+    "id": "e39e0e9347c1976a3fd420b98b46f400a2fd10259c56750f97c45174bf582281",
+    "text": "29. **万向轮卡顿、异响怎么解决？**\n- 用镊子清理万向轮缠绕的毛发、线头，滴少量润滑油在转轴处，避免卡顿影响移动。\n30. **驱动轮打滑、不转怎么处理？**\n- 清理驱动轮缝隙的杂物和毛发，检查轮胎是否磨损，磨损严重及时更换，避免机器人无法移动。\n31. **水箱漏水怎么办？**\n- 检查水箱盖是否拧紧，出水管是否堵塞，调小出水量，拖地时避免机器人剧烈晃动，更换破损水箱。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 11,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "e39e0e9347c1976a3fd420b98b46f400a2fd10259c56750f97c45174bf582281"
+    }
+  },
+  {
+    "id": "f9df535dd839a1f283f0e425ace48ba895ac547236241ae099d4362910725477",
+    "text": "32. **清洁液可以随意添加吗？**\n- 建议使用机器人专用清洁液，不可添加酒精、消毒液、洗洁精等腐蚀性液体，避免损坏水箱和地面。\n33. **滚刷仓内有异味怎么去除？**\n- 拆卸滚刷和滚刷仓，用清水清洗后晾干，喷洒少量宠物专用除味剂，定期清理避免发霉。\n34. **电池长时间不用如何存放？**\n- 将电池充至50%-70%，拆卸后放在阴凉干燥处，每1-2个月补电一次，避免电池亏电损坏。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 12,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f9df535dd839a1f283f0e425ace48ba895ac547236241ae099d4362910725477"
+    }
+  },
+  {
+    "id": "a23b780bda680309054687a4de6ce0da6f08ba460682b623fc756a476c7e1e55",
+    "text": "35. **主刷缠绕毛发怎么清理？**\n- 拆卸主刷两端卡扣，取下主刷，用剪刀剪断缠绕的毛发，用毛刷清理滚刷仓内杂物。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 13,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a23b780bda680309054687a4de6ce0da6f08ba460682b623fc756a476c7e1e55"
+    }
+  },
+  {
+    "id": "6445cf871b37d119a2205788ce4d6a8b815b01e43c19c9da60fb02a70413b596",
+    "text": "### 故障报警类\n36. **异常报警提示如何处理？**\n- 查看错误代码，常见问题APP会有解决方案指引。\n37. **“尘盒未安装”报警但已装尘盒怎么处理？**\n- 检查尘盒是否安装到位，清理尘盒感应传感器的灰尘，重新安装尘盒并扣紧卡扣。\n38. **“滤网堵塞”报警如何解决？**\n- 立即拆卸滤网，清理滤网和吸口的灰尘、杂物，清洗滤网晾干后装回，重启机器人。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 14,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6445cf871b37d119a2205788ce4d6a8b815b01e43c19c9da60fb02a70413b596"
+    }
+  },
+  {
+    "id": "88e52097805bba9d42c0b305a39504d6839ddaf4dfd62af1ee4d8a3b1e1697f2",
+    "text": "39. **“电池故障”报警怎么处理？**\n- 关闭机器人电源，重新插拔电池，若仍报警，联系售后检测电池，必要时更换电池。\n40. **“传感器异常”报警怎么办？**\n- 用干软布擦拭机身前方、底部的所有传感器，避免灰尘、水渍遮挡，清理后重启设备。\n41. **“碰撞传感器故障”报警如何解决？**\n- 检查防撞条是否卡住、变形，用手轻按防撞条确认回弹正常，清理传感器灰尘，重启重试。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 15,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "88e52097805bba9d42c0b305a39504d6839ddaf4dfd62af1ee4d8a3b1e1697f2"
+    }
+  },
+  {
+    "id": "a41397f76a1c3bc6a98e3ecf90a26c0d5ef2587f536aebe4036023201f2865f9",
+    "text": "42. **“拖地系统故障”报警怎么处理？**\n- 检查水箱是否安装到位，拖布是否卡住，清理拖地模组的杂物，重启机器人，若仍报警联系售后。\n43. **机器人发出“滴滴滴”报警声是什么原因？**\n- 多为电量不足、耗材堵塞或传感器异常，查看机身指示灯和APP提示，针对性解决问题。\n44. **“回充传感器故障”报警怎么办？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 16,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a41397f76a1c3bc6a98e3ecf90a26c0d5ef2587f536aebe4036023201f2865f9"
+    }
+  },
+  {
+    "id": "7b2d8ee5a4ed1d077b4eb4afe78fb15bc7eee4e5af6bbd540769e3502dc9f077",
+    "text": "- 擦拭机器人底部回充传感器，清理充电座红外感应区，保证无遮挡，重新尝试回充。\n45. **“滚刷故障”报警如何处理？**\n- 拆卸滚刷，清理缠绕的毛发和杂物，检查滚刷电机是否卡顿，重新安装滚刷后重启。\n46. **机器人开机后直接报警关机怎么解决？**\n- 检查机身是否有短路、异响，立即断开电源，联系售后检测电机和电路，切勿自行拆解。\n47. **“WiFi模块故障”报警怎么办？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 17,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7b2d8ee5a4ed1d077b4eb4afe78fb15bc7eee4e5af6bbd540769e3502dc9f077"
+    }
+  },
+  {
+    "id": "c584c552401a63c6ab43993bfb5a67acf302b0b0db24d1c480220fbed26f62ef",
+    "text": "- 重启机器人和路由器，恢复机器人出厂设置，重新连接WiFi，若仍报警联系售后更换WiFi模块。\n48. **“防跌落传感器故障”报警如何解决？**\n- 用干布擦拭机器人底部防跌落传感器，避免灰尘遮挡，检查传感器是否损坏，必要时联系售后。\n49. **“边刷故障”报警怎么处理？**\n- 检查边刷是否缠绕杂物、是否安装到位，拆卸边刷清理后重新安装，若电机不转联系售后。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 18,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c584c552401a63c6ab43993bfb5a67acf302b0b0db24d1c480220fbed26f62ef"
+    }
+  },
+  {
+    "id": "0c4e24b9ee12cdb071756cfd6909dbadf1104da5a3729723c3484284f0932743",
+    "text": "50. **“集尘系统故障”报警（自动集尘款）怎么办？**\n- 检查集尘袋是否安装到位、是否满溢，清理集尘通道的杂物，重启集尘系统，若仍报警联系售后。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 19,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0c4e24b9ee12cdb071756cfd6909dbadf1104da5a3729723c3484284f0932743"
+    }
+  },
+  {
+    "id": "7346e3a33d9223e983bec63e01ba4e5e44c06a549ede32d73fdc547fc1a72346",
+    "text": "### 功能专项类\n51. **防跌落功能失效怎么办？**\n- 擦拭底部防跌落传感器，检查传感器是否被遮挡，将机器人放在平整地面，重启设备校准传感器。\n52. **避障功能变差，经常碰撞家具怎么解决？**\n- 清理机身前方避障摄像头和传感器，避免灰尘、水渍遮挡，在APP中开启“高级避障模式”，重新建图。\n53. **地毯增压功能不工作怎么处理？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 20,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7346e3a33d9223e983bec63e01ba4e5e44c06a549ede32d73fdc547fc1a72346"
+    }
+  },
+  {
+    "id": "8a81baa54dfc79b4cab903dce656b25b5bb3c5fb3be69e05e3a07f178237008d",
+    "text": "- 确认机器人支持地毯增压功能，在APP中开启该功能，检查地毯是否过薄，机器人无法识别。\n54. **分区清扫无法选择区域怎么解决？**\n- 确认地图建图完整，删除旧地图重新建图，更新APP和机器人体内系统，重启后再尝试分区。\n55. **禁区设置后机器人仍进入怎么办？**\n- 检查禁区边界是否设置准确，重新调整禁区范围，保存后让机器人重新识别地图，关闭“禁区临时取消”功能。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 21,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "8a81baa54dfc79b4cab903dce656b25b5bb3c5fb3be69e05e3a07f178237008d"
+    }
+  },
+  {
+    "id": "edca943d643329669398bdbbdb622a2ca788a71edd01caf274908c161d25ccfd",
+    "text": "56. **自动集尘功能不工作怎么处理？**\n- 检查集尘袋是否安装到位，集尘仓是否关闭，清理集尘通道，确认机器人和集尘座连接正常。\n57. **语音控制功能无反应怎么办？**\n- 确认机器人已连接语音助手（如小爱同学、天猫精灵），检查网络连接，重新绑定语音设备，提高语音指令音量。\n58. **拖地模式无法开启怎么解决？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 22,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "edca943d643329669398bdbbdb622a2ca788a71edd01caf274908c161d25ccfd"
+    }
+  },
+  {
+    "id": "8aeee1b4007e38071254d7c511377af3ecad6232d04134618fd4cc8864b55aa2",
+    "text": "- 检查水箱是否安装到位、是否有水，拖布是否安装好，在APP中确认未关闭拖地功能，重启机器人。\n59. **沿边清扫模式下机器人偏离墙边怎么办？**\n- 擦拭机身沿边传感器，检查边刷是否磨损，将机器人放在平整地面，重启沿边清扫模式。\n60. **定点清扫功能不精准怎么处理？**\n- 确认地图建图完整，在APP中重新标定定点清扫位置，清理该区域障碍物，让机器人重新定位。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 23,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "8aeee1b4007e38071254d7c511377af3ecad6232d04134618fd4cc8864b55aa2"
+    }
+  },
+  {
+    "id": "20720c44037503c42f44d9901be44d37752a7fc659c9c3e2088fd76fdf745ade",
+    "text": "61. **机器人跨越门槛失败怎么办？**\n- 确认门槛高度在机器人跨越范围内（一般≤2cm），清理门槛处杂物，手动辅助机器人跨越一次，让其记忆位置。\n62. **APP中无法查看清扫记录怎么办？**\n- 检查网络连接，更新APP至最新版本，重启机器人，确认机器人已开启“清扫记录上传”功能。\n63. **多楼层地图无法切换怎么解决？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 24,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "20720c44037503c42f44d9901be44d37752a7fc659c9c3e2088fd76fdf745ade"
+    }
+  },
+  {
+    "id": "fc1bf4abc2ae8d08494efbb15218e80259943d8dc3b9fc35bc7d39bd41566328",
+    "text": "- 确认机器人支持多楼层建图，在APP中分别建置各楼层地图，清理楼层间识别标志物，重启后尝试切换。\n64. **静音模式下吸力变小怎么办？**\n- 静音模式会默认降低吸力以减少噪音，若需要大吸力，可关闭静音模式，选择“标准吸力”或“大吸力”。\n65. **机器人清扫时路线混乱怎么办？**\n- 清理环境中移动障碍物，删除旧地图重新建图，开启“规划式清扫”模式，避免随机清扫。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 25,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "fc1bf4abc2ae8d08494efbb15218e80259943d8dc3b9fc35bc7d39bd41566328"
+    }
+  },
+  {
+    "id": "4086de455c5a518a453b16cba801e667b6077d6170077d64708c3a6742aec13d",
+    "text": "### 特殊场景与使用类\n66. **宠物家庭如何优化清扫效果？**\n- 更换防缠绕主刷和高密度滤网，开启“宠物模式”，增大吸力和清扫频次，每天清理尘盒和滚刷。\n67. **大户型房屋如何规划清扫？**\n- 采用“分区清扫”，分批次清扫不同区域，若机器人续航不足，设置“断点续扫”，完成后自动回充。\n68. **木地板上拖地需要注意什么？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 26,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4086de455c5a518a453b16cba801e667b6077d6170077d64708c3a6742aec13d"
+    }
+  },
+  {
+    "id": "68a3ba2f2a21e538a7d3e910beb6b421bafafa15065a35b3b5c254575360d9ec",
+    "text": "- 调小水箱出水量，使用干拖模式，避免地面积水泡坏地板，拖布拧干后使用，及时清理地板水渍。\n69. **瓷砖地面有水渍怎么避免？**\n- 更换吸水性好的拖布，调小出水量，让机器人以低速拖地，清扫后打开门窗通风，加快地面干燥。\n70. **有儿童的家庭使用机器人需要注意什么？**\n- 设置儿童房专属禁区，避免机器人碰撞儿童玩具，将机器人放在儿童接触不到的地方充电，定期检查耗材。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 27,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "68a3ba2f2a21e538a7d3e910beb6b421bafafa15065a35b3b5c254575360d9ec"
+    }
+  },
+  {
+    "id": "bb9510c02b23894185f37653068bee0807194dbe8e83f8bc6052807ef4769abc",
+    "text": "71. **租房党、小户型适合什么清扫模式？**\n- 开启“一键清扫”或“迷你清扫”模式，设置定时清扫，每天短时间清扫，保证地面干净。\n72. **机器人可以清理宠物猫砂、狗砂吗？**\n- 可清理轻微散落的猫砂、狗砂，调至大吸力模式，避免大颗粒猫砂卡入滚刷，及时清理尘盒。\n73. **厨房地面有油污怎么清理？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 28,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "bb9510c02b23894185f37653068bee0807194dbe8e83f8bc6052807ef4769abc"
+    }
+  },
+  {
+    "id": "97673e1986e74fe62d952e14a4b6cd263e37dd918fe91337a5ef82915bdf6975",
+    "text": "- 先开启大吸力模式清理油污表面杂物，再用专用清洁液配合拖地模式重拖，必要时手动预处理油污。\n74. **卫生间地面清扫需要注意什么？**\n- 避免卫生间地面大量积水，清理卫生间门槛处水渍，开启防跌落功能，防止机器人掉入马桶、地漏。\n75. **长毛地毯上机器人无法移动怎么办？**\n- 确认机器人支持长毛地毯清扫，调至大吸力模式，清理地毯表面杂物，避免滚刷缠绕长毛，必要时关闭地毯增压。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 29,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "97673e1986e74fe62d952e14a4b6cd263e37dd918fe91337a5ef82915bdf6975"
+    }
+  },
+  {
+    "id": "723656e32b9a1184c15bb041d79d8c6fab54e37e0fe282bcd2272538a2baed2e",
+    "text": "76. **镜面、玻璃旁机器人建图错乱怎么解决？**\n- 在镜面、玻璃旁设置禁区，或用遮光布遮挡镜面，避免反光影响传感器，重新建图。\n77. **家具底部空间矮，机器人进不去怎么办？**\n- 测量家具底部高度，确认是否在机器人可进入范围内，若无法进入，手动清理家具底部，或更换超薄款机器人。\n78. **机器人可以清理床底、沙发底吗？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 30,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "723656e32b9a1184c15bb041d79d8c6fab54e37e0fe282bcd2272538a2baed2e"
+    }
+  },
+  {
+    "id": "2ee97a5bd394300f8e9a522676b4d524660bf81db8cf343767559bfa75216611",
+    "text": "- 若床底、沙发底高度≥机器人高度，可开启“深度清扫”模式清理，提前清理底部缠绕物，设置无禁区。\n79. **冬季使用机器人需要注意什么？**\n- 避免机器人在低温环境下长时间工作，电池在低温下续航会衰减，及时回充，清理机身表面冰霜。\n80. **夏季使用机器人需要注意什么？**\n- 避免机器人在暴晒环境下工作，定期清理电机散热口，防止过热保护，及时补充水箱水量。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 31,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2ee97a5bd394300f8e9a522676b4d524660bf81db8cf343767559bfa75216611"
+    }
+  },
+  {
+    "id": "1f60011c5bf9dd23e3dcd4c889ab2749fcf9af59264ed2c9ab202d7451dccfd3",
+    "text": "### 升级与售后类\n81. **机器人体内系统如何升级？**\n- 连接WiFi后，APP会提示系统更新，点击“立即升级”，升级过程中保持机器人开机和网络连接，切勿断电。\n82. **机器人可以恢复出厂设置吗？怎么操作？**\n- 可以，在APP中进入【设置】-【设备信息】-【恢复出厂设置】，或长按机身上的电源键+回充键10秒，恢复后需重新建图和设置。\n83. **忘记APP登录密码怎么办？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 32,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1f60011c5bf9dd23e3dcd4c889ab2749fcf9af59264ed2c9ab202d7451dccfd3"
+    }
+  },
+  {
+    "id": "d873289ee86000c4751a743ea8ae53bac42029658caa8aa083048bf03f19e0af",
+    "text": "- 在APP登录页面点击“忘记密码”，输入绑定的手机号，获取验证码后重置密码。\n84. **更换手机后如何重新连接机器人？**\n- 在旧手机APP中解绑机器人，在新手机上下载同款APP，登录账号，重新添加设备并连接WiFi。\n85. **搬家后机器人如何重新使用？**\n- 删除旧地图，清理新家环境障碍物，重新建图，设置新的清扫区域和禁区，检查耗材是否需要更换。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 33,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d873289ee86000c4751a743ea8ae53bac42029658caa8aa083048bf03f19e0af"
+    }
+  },
+  {
+    "id": "0155479e683a35af14aa2dcdc031094de91ed48969c94f717747afe1096a5ff4",
+    "text": "86. **机器人过保后出现故障怎么办？**\n- 联系品牌官方售后，付费维修，或选择第三方专业维修机构，切勿自行拆解机器人。\n87. **如何查询机器人的保修期限？**\n- 查看机器人产品说明书、购买发票，或在APP中进入【设备信息】查看保修时间，一般整机保修1-2年，电池保修6个月。\n88. **更换WiFi名称、密码后机器人无法连接怎么办？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 34,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0155479e683a35af14aa2dcdc031094de91ed48969c94f717747afe1096a5ff4"
+    }
+  },
+  {
+    "id": "bd9d7dcd04723bbacaef76d71925ab7becd96488ec0039d0394b4aa64f09bf05",
+    "text": "- 在机器人机身上长按WiFi重置键，恢复WiFi设置，在APP中重新搜索新WiFi，输入密码连接。\n89. **机器人配件在哪里购买？**\n- 可在品牌官方旗舰店、APP商城、线下授权门店购买原装配件，避免使用非原装配件损坏机器人。\n90. **机器人出现异响怎么判断原因？**\n- 若为“滋滋声”多为滤网堵塞，“咔咔声”多为滚刷、边刷缠绕杂物，“嗡嗡声”多为电机故障，针对性清理或联系售后。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 35,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "bd9d7dcd04723bbacaef76d71925ab7becd96488ec0039d0394b4aa64f09bf05"
+    }
+  },
+  {
+    "id": "ead12472a7dd0113e3da3b468447d4ec08cdfe2ea326e8e0ce478142a2f77f7f",
+    "text": "91. **可以自行拆解机器人维修吗？**\n- 不建议，机器人内部电路、传感器复杂，自行拆解会损坏设备，失去保修，故障后联系专业售后。\n92. **机器人掉漆、外观损坏影响使用吗？**\n- 单纯外观损坏、掉漆不影响核心功能，若影响美观可联系售后更换外壳，若因碰撞导致内部零件损坏，及时检测。\n93. **APP闪退、卡顿怎么解决？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 36,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "ead12472a7dd0113e3da3b468447d4ec08cdfe2ea326e8e0ce478142a2f77f7f"
+    }
+  },
+  {
+    "id": "cfb8b5fe1955a422a1984b3bbff1f28fff00a5eaa2f59a8c1f9185789211ddca",
+    "text": "- 关闭APP后台进程，更新APP至最新版本，清理手机内存，若仍闪退，卸载重装APP。\n94. **如何绑定多个手机控制同一台机器人？**\n- 在主手机APP中进入【设备共享】，邀请其他手机登录同一账号，或通过手机号分享设备，接受后即可共同控制。\n95. **机器人清扫面积与标注不符怎么处理？**\n- 确认地图建图完整，清理环境障碍物，在APP中重新标定清扫区域，检查机器人是否有漏扫、重复清扫。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 37,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "cfb8b5fe1955a422a1984b3bbff1f28fff00a5eaa2f59a8c1f9185789211ddca"
+    }
+  },
+  {
+    "id": "31766a8eba8866145a30044beafd12a75a3049e2c503adf3faed3e04e2586473",
+    "text": "96. **低温环境下机器人无法开机怎么办？**\n- 将机器人移至室温环境（5℃以上），静置30分钟，重新充电，避免在低温环境下使用。\n97. **机器人充电时发热严重怎么处理？**\n- 检查充电座是否通风良好，避免机器人在密闭环境中充电，暂停充电，待机身冷却后重新充电，若仍发热联系售后。\n98. **如何延长扫地机器人的使用寿命？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 38,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "31766a8eba8866145a30044beafd12a75a3049e2c503adf3faed3e04e2586473"
+    }
+  },
+  {
+    "id": "a33f035765aee3fff9485c1dd1cf204b641931b4ba4415567a87a0943cc67adf",
+    "text": "- 定期清理耗材和传感器，及时更换磨损配件，避免机器人磕碰、摔落，长时间不用时做好电池存放，定期开机维护。\n99. **不同品牌的机器人配件可以通用吗？**\n- 不建议通用，各品牌机器人配件尺寸、规格不同，使用非原装配件会影响清洁效果，甚至损坏机器人。\n100. **机器人使用一段时间后吸力下降怎么解决？**",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 39,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a33f035765aee3fff9485c1dd1cf204b641931b4ba4415567a87a0943cc67adf"
+    }
+  },
+  {
+    "id": "6b2b20bcff0aa76f4a997f8bfb9a6b71370efc64cf54362da03bed5a29cc9985",
+    "text": "- 全面清理尘盒、滤网、滚刷、吸口的灰尘和杂物，更换磨损的主刷、边刷，校准电机，若仍吸力不足联系售后检测。",
+    "metadata": {
+      "source": "扫地机器人100问2.txt",
+      "file_md5": "a29a4ba5a539a2a462def8f91eb98ccc",
+      "chunk_index": 40,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6b2b20bcff0aa76f4a997f8bfb9a6b71370efc64cf54362da03bed5a29cc9985"
+    }
+  },
+  {
+    "id": "0bac9261ac2a421c103859d580d6522c2838ba14e1d1b07c0dbdf909e980afd8",
+    "text": "# 扫拖一体机器人常见问题及解答（新增100条）\n### 拖扫功能融合类\n1. **扫拖一体机器人可以只扫地不拖地吗？**\n- 可以，在配套APP中进入【清扫模式】，关闭“拖地功能”，仅保留吸尘模式即可单独扫地。\n2. **如何设置先扫后拖的清洁流程？**\n- 打开APP，在【自定义清扫】中选择“先扫后拖”模式，可自定义扫地吸力、拖地出水量，机器人将自动按流程执行。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 0,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0bac9261ac2a421c103859d580d6522c2838ba14e1d1b07c0dbdf909e980afd8"
+    }
+  },
+  {
+    "id": "f53cd2be3fbde1c5c14df58c8fa75f0c1ad6e106e9042e7f27d8d2dbb480e083",
+    "text": "3. **拖地时机器人边拖边扫会把污渍抹开吗？**\n- 不会，先扫模式会先清理地面碎屑、灰尘，再进行拖地，也可在APP中设置“扫拖分区”，避免污渍扩散。\n4. **可以单独开启拖地功能吗？**\n- 可以，将机器人尘盒清理干净，安装好水箱和拖布，在APP中选择“仅拖地”模式，按需调整出水量即可。\n5. **扫拖同时进行时吸力会降低吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 1,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f53cd2be3fbde1c5c14df58c8fa75f0c1ad6e106e9042e7f27d8d2dbb480e083"
+    }
+  },
+  {
+    "id": "41b8b97ad23a2792af0c1f1d6aa7b8a5b81bfd7999de0f3f800eff61c3a36e31",
+    "text": "- 部分机型会默认微调吸力以适配拖地节奏，可在APP中手动将吸力调至高档，实现大吸力扫拖同步。\n6. **如何设置扫拖不同区域的参数？**\n- 在建图完成后，对地图进行分区命名，在【分区设置】中为每个区域单独设置吸力、出水量和清洁次数。\n7. **扫拖一体机器人支持干湿两拖吗？**\n- 支持，干拖可清理浮尘、毛发，湿拖可去除污渍，在APP中切换“干拖/湿拖”模式，湿拖需往水箱加注清水。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 2,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "41b8b97ad23a2792af0c1f1d6aa7b8a5b81bfd7999de0f3f800eff61c3a36e31"
+    }
+  },
+  {
+    "id": "57d8cb22bd02304bb919ad3cfa55225fb468bbb0fc9935f96b1b866f1de58724",
+    "text": "8. **自动洗拖布机型可以只扫不洗拖布吗？**\n- 可以，关闭“自动洗拖布”功能，仅开启吸尘模式，拖布未湿润时不会进行拖地操作。\n9. **扫拖完成后拖布会自动抬起吗？**\n- 支持拖布抬升功能的机型，在回充、跨越地毯或完成清扫后会自动抬升拖布，避免拖布污染地面，可在APP中开启该功能。\n10. **如何设置扫拖的清洁次数？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 3,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "57d8cb22bd02304bb919ad3cfa55225fb468bbb0fc9935f96b1b866f1de58724"
+    }
+  },
+  {
+    "id": "fd6b7103e66876da4243758e56da61e0e57810b65afc0d13374e4742975932ca",
+    "text": "- 在APP【清扫设置】中选择“清洁次数”，支持1-3次调节，顽固污渍区域可设置多次扫拖。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 4,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "fd6b7103e66876da4243758e56da61e0e57810b65afc0d13374e4742975932ca"
+    }
+  },
+  {
+    "id": "0cfaac92dcd78536f75fbbd20106b3ec3d1d237366328f0fc5a46ea8cd05f63e",
+    "text": "### 拖地系统专属类\n11. **水箱加水后漏水怎么处理？**\n- 检查水箱盖是否拧紧、水箱密封圈是否脱落或破损，确认出水管无堵塞，加水至刻度线内，避免过满溢出。\n12. **拖地时出水量过大或过小怎么调节？**\n- 在APP中进入【拖地设置】，一般分低、中、高三档出水量，木地板选低档，瓷砖、水泥地可选中高档。\n13. **水箱没水了机器人会自动停止吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 5,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0cfaac92dcd78536f75fbbd20106b3ec3d1d237366328f0fc5a46ea8cd05f63e"
+    }
+  },
+  {
+    "id": "19652a46c351e1bf8f173eeb8be8b8f7706b5d999698e46957d9d629cf58c172",
+    "text": "- 支持缺水检测的机型会在水箱缺水后暂停拖地，仅保留扫地功能，部分机型会推送缺水提醒至APP，需手动加水。\n14. **如何给水箱添加清洁液？**\n- 建议使用机型专用清洁液，按1:100的比例与清水混合后加注，不可直接加浓清洁液，避免腐蚀水箱和堵塞出水管。\n15. **电动拖布不旋转怎么办？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 6,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "19652a46c351e1bf8f173eeb8be8b8f7706b5d999698e46957d9d629cf58c172"
+    }
+  },
+  {
+    "id": "b70a2a9b1809b4f7f5525ad1f85c1b729ecaff1d5b376dd01be0c14c229a8bad",
+    "text": "15. **电动拖布不旋转怎么办？**\n- 检查拖布是否被毛发、杂物缠绕，确认拖布电机卡扣是否安装到位，清理后重启机器人，仍不转联系售后检测电机。\n16. **拖布清洗后仍有异味怎么去除？**\n- 将拖布用温水+中性洗涤剂浸泡10分钟后刷洗，晾干后再使用，定期对拖布进行高温消毒，避免发霉。\n17. **一次性拖布如何安装？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 7,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b70a2a9b1809b4f7f5525ad1f85c1b729ecaff1d5b376dd01be0c14c229a8bad"
+    }
+  },
+  {
+    "id": "f24cca02e12310cbefd69165c9cf5d07905816afa37e10377f76306a9636df77",
+    "text": "17. **一次性拖布如何安装？**\n- 将一次性拖布平铺在拖布支架上，扣紧四周卡扣，确保贴合无松动，使用后直接丢弃，无需清洗。\n18. **可水洗拖布多久清洗一次？**\n- 每次清扫完成后都需清洗，避免污渍残留硬化，宠物家庭或油污区域建议单次使用后立即清洗。\n19. **拖地时地面出现条纹状水痕怎么解决？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 8,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f24cca02e12310cbefd69165c9cf5d07905816afa37e10377f76306a9636df77"
+    }
+  },
+  {
+    "id": "d5780d6f3b95cf8ea7d23a117bf317a2b45668e1dabac07915d8d3ded41f40ea",
+    "text": "- 检查拖布是否脏污、发硬板结，及时清洗或更换拖布；调小出水量，将机器人清扫速度调慢，避免快速拖地留下水痕。\n20. **边角位置拖不干净怎么办？**\n- 检查拖布覆盖范围，部分机型支持“边角拖地增强”功能，可在APP中开启；也可手动辅助清理边角，或使用定点拖地模式。\n21. **自动洗拖布机型的清洁仓污水满了怎么办？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 9,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d5780d6f3b95cf8ea7d23a117bf317a2b45668e1dabac07915d8d3ded41f40ea"
+    }
+  },
+  {
+    "id": "c619ba7b4cf966c2daa5c9f064ecce35a83951b53fdd72b188252fcd4d5a0b83",
+    "text": "- 当APP推送污水仓满溢提醒时，及时倾倒污水，清洗污水仓和过滤网，避免污水回流污染清洁系统。\n22. **清洁仓加水后不出水清洗拖布怎么处理？**\n- 检查清洁仓进水管是否堵塞，确认洗拖布水泵是否正常工作，清理后重启机器人，仍故障联系售后。\n23. **拖布支架松动怎么固定？**\n- 检查支架卡扣是否断裂，若卡扣完好，将支架对准机身卡槽用力按压至“咔哒”声，确认无松动后再使用。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 10,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c619ba7b4cf966c2daa5c9f064ecce35a83951b53fdd72b188252fcd4d5a0b83"
+    }
+  },
+  {
+    "id": "ae981fe53213e2a1edb2bafde6815693130ebf967ab79e57b441d6e40cb68f57",
+    "text": "24. **拖地时机器人在同一区域反复停留怎么解决？**\n- 检查该区域地面是否有顽固污渍，机器人会自动识别并重点清洁；若为误判，可在APP中设置“禁拖区域”，或手动遥控离开。\n25. **水箱长期不用如何保养？**\n- 将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 11,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "ae981fe53213e2a1edb2bafde6815693130ebf967ab79e57b441d6e40cb68f57"
+    }
+  },
+  {
+    "id": "6aecb13efb4ebfcb6278c5f4d8ab9c7b767beb9203b9773bedf95fa1bf7918fb",
+    "text": "### 清洁效果优化类\n26. **厨房重油污地面拖不干净怎么办？**\n- 先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。\n27. **宠物尿液渍怎么清理？**\n- 先用纸巾吸干大部分尿液，再用宠物专用除味清洁液稀释后加注水箱，开启定点拖地模式，多次清洁后用干拖模式吸干水分。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 12,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6aecb13efb4ebfcb6278c5f4d8ab9c7b767beb9203b9773bedf95fa1bf7918fb"
+    }
+  },
+  {
+    "id": "3e558382663b6e4ba903109cbf172923af15d17c52cec793a70ede9fe41f06db",
+    "text": "28. **地面有口香糖、粘胶等顽固污渍怎么处理？**\n- 不可用机器人直接清理，需手动用刮刀清理表层粘胶，再用清洁剂擦拭后，让机器人进行常规拖扫。\n29. **地毯区域不想拖地怎么设置？**\n- 在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。\n30. **大户型房屋拖地中途水箱缺水怎么解决？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 13,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3e558382663b6e4ba903109cbf172923af15d17c52cec793a70ede9fe41f06db"
+    }
+  },
+  {
+    "id": "a0e0b0c458a7c75b2a99c2d0b11b6e5347f37f30e83ef7a892ca76103141c266",
+    "text": "- 选择支持“断点续拖”的机型，加水后机器人会回到缺水位置继续拖地；也可将地图分区，分批次对不同区域进行拖扫。\n31. **木地板拖完后起翘、变形怎么办？**\n- 立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。\n32. **瓷砖地面的缝隙污渍拖不干净怎么处理？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 14,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a0e0b0c458a7c75b2a99c2d0b11b6e5347f37f30e83ef7a892ca76103141c266"
+    }
+  },
+  {
+    "id": "90fc111ba55d7cf8509e465318f3656906d552463cd69ff05870858fd7aa3028",
+    "text": "- 开启“高频振动拖地”功能（部分机型支持），将出水量调至中档，配合专用瓷砖清洁液，多次拖扫缝隙区域。\n33. **拖扫后地面仍有细小灰尘怎么办？**\n- 检查滤网是否堵塞、主刷是否磨损，及时清理和更换；拖地前先开启“精扫”模式，再进行拖地，避免灰尘被拖布抹开。\n34. **阳台露天区域可以用机器人拖地吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 15,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "90fc111ba55d7cf8509e465318f3656906d552463cd69ff05870858fd7aa3028"
+    }
+  },
+  {
+    "id": "96ad63bff53b6f88d56497a92ccafdf5ce19f19b92fd4b3316a776504e659366",
+    "text": "- 不建议，露天区域有风沙、水渍，会堵塞机器人传感器和滤网，且地面不平整易导致机器人故障，仅可在封闭阳台内使用。\n35. **儿童房有零食渍、果汁渍怎么清理？**\n- 用清水稀释少量果蔬清洁剂加注水箱，开启定点拖地模式，清洁后再用清水拖扫一次，避免清洁剂残留。\n36. **如何让机器人拖扫时避开地毯边缘的水渍？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 16,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "96ad63bff53b6f88d56497a92ccafdf5ce19f19b92fd4b3316a776504e659366"
+    }
+  },
+  {
+    "id": "16c295a6f8ab6be1aa96599a40c9bac545109e2060cccce22b77e9123b99a49f",
+    "text": "- 在APP中设置地毯边缘为“缓冲区”，机器人会在距离地毯10cm处停止拖地，仅进行扫地，也可开启拖布抬升功能。\n37. **老旧水泥地拖扫后仍有浮灰怎么解决？**\n- 先开启大吸力模式反复清扫2次，再用中档出水量拖地，拖布选择吸水性强的款式，拖完后及时清理拖布上的浮灰。\n38. **镜面家具旁拖地时机器人易碰撞怎么处理？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 17,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "16c295a6f8ab6be1aa96599a40c9bac545109e2060cccce22b77e9123b99a49f"
+    }
+  },
+  {
+    "id": "771c210e51afc32eb1eaa20e498b842b4819862b087e89934c4c96c0f236f91b",
+    "text": "- 在镜面家具底部设置“防撞区”，或用防撞条包裹家具底部，避免机器人因反光误判而碰撞，同时不影响拖地效果。\n39. **拖扫时机器人将杂物推来推去吸不进去怎么办？**\n- 检查吸口是否被堵塞，将吸力调至最高档，清理主刷和边刷的缠绕物，大颗粒杂物建议手动清理后再让机器人工作。\n40. **如何优化床底、沙发底的拖扫效果？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 18,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "771c210e51afc32eb1eaa20e498b842b4819862b087e89934c4c96c0f236f91b"
+    }
+  },
+  {
+    "id": "b5394923638f64317d6ebb369878d3dac25949f1a2d0d92b269d129ce983beeb",
+    "text": "- 清理床底、沙发底的缠绕物，确保机器人可顺利进入，在APP中对该区域设置“深度拖扫”，增大吸力和拖地次数。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 19,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b5394923638f64317d6ebb369878d3dac25949f1a2d0d92b269d129ce983beeb"
+    }
+  },
+  {
+    "id": "06d1f0d5810d3b3e2dc1db6f48b76f9dfa95d889d7e3003d052618ece147e679",
+    "text": "### 硬件故障与报警类\n41. **“拖地系统异常”报警怎么处理？**\n- 检查水箱、拖布是否安装到位，拖布电机是否有卡顿，清理拖地模组的杂物和毛发，重启机器人后仍报警联系售后。\n42. **“水箱未检测到”报警但已安装水箱怎么办？**\n- 检查水箱感应传感器是否被灰尘、水渍遮挡，用干软布擦拭传感器，重新安装水箱并确保卡扣扣紧。\n43. **拖布旋转时发出“咔咔”异响怎么解决？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 20,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "06d1f0d5810d3b3e2dc1db6f48b76f9dfa95d889d7e3003d052618ece147e679"
+    }
+  },
+  {
+    "id": "237e248722d1da786564e32ccb81eb1275e5a684a058d9a8ab47b9c8cd2815e6",
+    "text": "- 拆卸拖布，清理支架内缠绕的毛发、线头和细小杂物，检查拖布电机轴承是否缺油，滴少量专用润滑油（切勿过多）。\n44. **自动洗拖布机型报警“清洁仓水位异常”怎么处理？**\n- 检查清洁仓清水是否加注至刻度线，污水是否已满，清理清洁仓的水位传感器，重新加水和倾倒污水后重启。\n45. **机器人拖地时突然停机怎么办？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 21,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "237e248722d1da786564e32ccb81eb1275e5a684a058d9a8ab47b9c8cd2815e6"
+    }
+  },
+  {
+    "id": "4ae34b5abfe4ff03849dea154a8d43740371556b6fc51ee0861925d5019587f1",
+    "text": "- 检查剩余电量，电量不足会优先回充；电量充足则检查拖地模组是否卡顿，传感器是否被遮挡，清理后重试。\n46. **“拖布支架未安装”报警怎么解决？**\n- 确认拖布支架是否完全卡入机身卡槽，支架卡扣是否损坏，损坏后更换新支架，重新安装后重启机器人。\n47. **水箱出水管堵塞怎么疏通？**\n- 用牙签或细铁丝轻轻疏通出水管口，避免用力过猛损坏水管；再用清水冲洗水箱内部，确保出水顺畅。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 22,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4ae34b5abfe4ff03849dea154a8d43740371556b6fc51ee0861925d5019587f1"
+    }
+  },
+  {
+    "id": "f9fbb78701aebd38d6b855e5071c1f8356a65f19f6c67d7acfb63298c525e505",
+    "text": "48. **机器人拖地时机身晃动、偏移怎么处理？**\n- 检查拖布是否安装平整，驱动轮是否有杂物卡顿，地面是否有积水导致打滑，清理后将机器人放在平整地面重启。\n49. **自动抬升拖布功能失效怎么办？**\n- 在APP中确认该功能已开启，检查拖布抬升电机是否有卡顿，清理电机周围杂物，重启机器人后仍失效联系售后。\n50. **“清洁液浓度过高”报警怎么处理？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 23,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f9fbb78701aebd38d6b855e5071c1f8356a65f19f6c67d7acfb63298c525e505"
+    }
+  },
+  {
+    "id": "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b",
+    "text": "- 将水箱内的液体全部排空，用清水冲洗水箱多次，按比例重新混合清洁液和清水，加注后重启机器人。\n51. **拖地时机器人留下黑色划痕怎么解决？**\n- 检查拖布支架是否有磨损、掉漆，拖布内是否夹杂沙粒、硬物，及时清理拖布，更换磨损的支架配件。\n52. **机器人充电时拖地模组仍在工作怎么处理？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 24,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b"
+    }
+  },
+  {
+    "id": "0af75cf069fe10cdeaec935d5b6f34367cef80af46957a702ad26f8adbebb5be",
+    "text": "- 重启机器人，确认是否因系统卡顿导致功能异常，若仍故障，在APP中恢复出厂设置，重新设置清扫参数。\n53. **“污水仓滤网堵塞”报警如何解决？**\n- 拆卸污水仓滤网，用清水冲洗滤网表面的杂物和污渍，晾干后装回，定期清理滤网避免再次堵塞。\n54. **拖布电机不转且机身发热怎么处理？**\n- 立即关闭机器人电源，避免电机烧毁，检查电机是否被杂物卡死，无法自行清理则联系售后检测维修。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 25,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0af75cf069fe10cdeaec935d5b6f34367cef80af46957a702ad26f8adbebb5be"
+    }
+  },
+  {
+    "id": "12f77b2dc5e1cd3e450dcea8038348a90a2361b050072ea29e3d0817340598ed",
+    "text": "55. **机器人跨越门槛后拖地功能自动关闭怎么解决？**\n- 检查门槛高度是否超出机器人适配范围，开启“越障后恢复拖地”功能（部分机型支持），手动辅助机器人跨越后重启拖地。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 26,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "12f77b2dc5e1cd3e450dcea8038348a90a2361b050072ea29e3d0817340598ed"
+    }
+  },
+  {
+    "id": "55e1e9e95ec79044c1df8600084f5506ee7062f823bab5f9202196491d97a1d9",
+    "text": "### 耗材与维护类\n56. **拖布的使用寿命是多久？**\n- 可水洗拖布正常使用下3-6个月更换一次，宠物家庭或重油污区域1-2个月更换；一次性拖布为单次使用，随用随换。\n57. **水箱密封圈多久更换一次？**\n- 密封圈属于易损件，建议每6-12个月更换一次，若出现老化、开裂、漏水，立即更换。\n58. **自动洗拖布机型的清洁刷多久清理一次？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 27,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "55e1e9e95ec79044c1df8600084f5506ee7062f823bab5f9202196491d97a1d9"
+    }
+  },
+  {
+    "id": "066ebbef1676ef3c9144a1d25d19b0f3b35b54b9aad5b8274de4a2c2a0efa126",
+    "text": "- 每次倾倒污水时清理清洁刷上的毛发和杂物，每周用清水冲洗一次，出现磨损、变形及时更换。\n59. **拖地模组的轴承需要保养吗？**\n- 需要，每3个月在轴承处滴1-2滴专用润滑油，避免轴承生锈、卡顿，确保拖布旋转顺畅。\n60. **滤网可以用在拖地系统中吗？**\n- 不可，扫地滤网和拖地系统的滤网规格、功能不同，拖地滤网主要过滤污水，需使用专用滤网，避免混用损坏设备。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 28,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "066ebbef1676ef3c9144a1d25d19b0f3b35b54b9aad5b8274de4a2c2a0efa126"
+    }
+  },
+  {
+    "id": "6b052e688ab7389308fffc1c9f79217547e7b5d6c87d25784f6f66d8f64b1867",
+    "text": "61. **如何清洁拖地系统的传感器？**\n- 用干软布或无尘布轻轻擦拭传感器表面，避免用湿布、酒精擦拭，防止传感器受潮、损坏。\n62. **自动集尘+自动洗拖布机型的耗材如何搭配更换？**\n- 集尘袋1-2个月更换一次，拖布3个月更换一次，滤网1-2个月清洗一次、6个月更换一次，按使用频率灵活调整。\n63. **拖布支架的卡扣断裂了可以修复吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 29,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6b052e688ab7389308fffc1c9f79217547e7b5d6c87d25784f6f66d8f64b1867"
+    }
+  },
+  {
+    "id": "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc",
+    "text": "- 卡扣断裂后无法修复，需更换同款原装支架，避免使用非原装配件导致拖地效果变差或机身损坏。\n64. **如何保养自动洗拖布机型的水泵？**\n- 长期不用时排空清洁仓和水箱内的水分，用清水冲洗水泵管道，避免水垢、污渍堵塞，每3个月用除垢剂清洁一次。\n65. **一次性拖布可以水洗后重复使用吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 30,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+    }
+  },
+  {
+    "id": "8a378b5f2cd9ac47aab7148bf6ed7677914b3f27358b5eee40a505318dddef19",
+    "text": "- 不建议，一次性拖布的吸水性和清洁性为单次设计，水洗后会变硬、掉毛，影响拖地效果，还可能堵塞拖地模组。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 31,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "8a378b5f2cd9ac47aab7148bf6ed7677914b3f27358b5eee40a505318dddef19"
+    }
+  },
+  {
+    "id": "4ab374877dd37583623c901de6ba81a1ca78d463b3194476bfe59e9f29772dd2",
+    "text": "### 场景适配与使用技巧类\n66. **南方回南天如何用机器人拖地？**\n- 调至“干拖”模式，关闭出水量，利用拖布的吸水性清理地面潮气，同时打开空调除湿，避免拖后地面返潮。\n67. **北方冬季地暖房拖地需要注意什么？**\n- 调至低档出水量，拖扫后及时打开门窗通风，避免地暖加热导致地面积水蒸发过快，出现水渍；拖布选择薄款吸水性好的款式。\n68. **租房党没有阳台，如何晾干拖布？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 32,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4ab374877dd37583623c901de6ba81a1ca78d463b3194476bfe59e9f29772dd2"
+    }
+  },
+  {
+    "id": "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b",
+    "text": "- 拖布清洗后用干布吸干水分，放在室内通风处，或用吹风机冷风档吹干，避免在密闭、潮湿环境下存放。\n69. **有婴儿的家庭拖地需要注意什么？**\n- 仅用清水拖地，避免添加清洁液导致残留；拖地后用干布再擦拭一次，确保地面无积水、无清洁剂残留，待地面完全干燥后再让婴儿活动。\n70. **复式楼层如何使用扫拖一体机器人？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 33,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b"
+    }
+  },
+  {
+    "id": "b7f359e0e87550fe870cf146f85b82e8d28e97f5387fc22ed18544335bd46651",
+    "text": "- 为每层楼单独建图，设置专属的扫拖参数，手动将机器人搬至对应楼层后启动清扫，避免跨楼层自动清扫导致拖地系统故障。\n71. **阳台有洗衣机，如何避免机器人拖地时接触积水？**\n- 在洗衣机周围设置“禁拖区”，清理阳台地面的积水和水渍，确保机器人工作区域地面干燥。\n72. **宠物掉毛严重，如何避免毛发缠绕拖布？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 34,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b7f359e0e87550fe870cf146f85b82e8d28e97f5387fc22ed18544335bd46651"
+    }
+  },
+  {
+    "id": "79c50cece24fcc6f7a1db196b19fa568314478156fbe69e438ad1971eed9f39f",
+    "text": "- 先开启大吸力模式彻底清扫毛发，再进行拖地；选择防缠绕拖布款式，每次拖地后及时清理拖布上的毛发。\n73. **长时间出差，如何设置机器人自动扫拖？**\n- 在APP中设置“定时扫拖”，选择合适的出水量和吸力，确保水箱水量充足、尘盒为空，开启“完成后自动回充”功能。\n74. **装修后开荒清洁可以用扫拖一体机器人吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 35,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "79c50cece24fcc6f7a1db196b19fa568314478156fbe69e438ad1971eed9f39f"
+    }
+  },
+  {
+    "id": "1b8167636429d657cc61d6b6d6f284994886aa52a997281b1054e6435623b0fa",
+    "text": "- 不建议，装修后地面有大量水泥渣、沙粒、尖锐杂物，会刮伤机器人机身和地面，还会堵塞滤网、卡死机件，需手动开荒后再使用。\n75. **桌面、窗台掉落的零食渣掉至地面，如何快速清理？**\n- 开启“定点扫拖”模式，将机器人定位至掉落区域，设置大吸力+中档出水量，快速清理零食渣和污渍。\n76. **如何让机器人避开拖鞋、玩具等轻小障碍物？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 36,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1b8167636429d657cc61d6b6d6f284994886aa52a997281b1054e6435623b0fa"
+    }
+  },
+  {
+    "id": "c9867ab37946415fddd72b31bcc6d49136d0cd7f39b276135799554402bdb575",
+    "text": "- 开启“高级避障”功能，将轻小障碍物收纳好，或在障碍物周围设置“虚拟墙”，避免机器人碰撞后拖地功能异常。\n77. **卫生间门口有防滑垫，机器人拖地时怎么处理？**\n- 在防滑垫处设置“禁拖区”，机器人仅对防滑垫进行扫地，不拖地，避免防滑垫吸水后发霉、滋生细菌。\n78. **夏季地面有西瓜汁、冰淇淋渍怎么清理？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 37,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c9867ab37946415fddd72b31bcc6d49136d0cd7f39b276135799554402bdb575"
+    }
+  },
+  {
+    "id": "f8bda0c5d4c61aa3b32d8042f3e8bb82dbf39e028880036acf39b0929cfc3668",
+    "text": "- 立即用定点拖扫模式清理，加注清水配合少量果蔬清洁剂，拖完后用干拖模式吸干水分，避免污渍风干后难以清理。\n79. **书房有地毯和书桌，如何精准扫拖？**\n- 对地毯设置“禁拖区”，对书桌周围设置“定点扫拖”，调小出水量，避免水渍污染书籍和地毯。\n80. **小区灰尘大，如何减少机器人拖扫的频次？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 38,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f8bda0c5d4c61aa3b32d8042f3e8bb82dbf39e028880036acf39b0929cfc3668"
+    }
+  },
+  {
+    "id": "bc408f899a08445c6e97cf3f02cd79a68c8e60bc0a26183cad486e3eaa9c7d31",
+    "text": "- 关闭门窗减少灰尘进入，在APP中设置“大吸力+中档出水量”的组合模式，一次扫拖即可实现深度清洁，适当降低清扫频次。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 39,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "bc408f899a08445c6e97cf3f02cd79a68c8e60bc0a26183cad486e3eaa9c7d31"
+    }
+  },
+  {
+    "id": "e6252a64a872758e6f9018d3ecae89c03f4e3b920443ce9aba44421457809e00",
+    "text": "### 软件与功能设置类\n81. **APP中拖扫地图如何保存和删除？**\n- 建图完成后机器人会自动保存地图，在APP【地图管理】中可手动保存多幅地图；删除地图时选择对应地图，点击“删除”即可，删除后可重新建图。\n82. **如何共享扫拖设置给家人？**\n- 在APP中进入【设备共享】，通过手机号或二维码邀请家人加入，家人可查看和使用已设置的扫拖参数，也可自行微调。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 40,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "e6252a64a872758e6f9018d3ecae89c03f4e3b920443ce9aba44421457809e00"
+    }
+  },
+  {
+    "id": "7e2794ce67021fd54a224db069ad1dce96b466213ebe7310dc61e5a47f823729",
+    "text": "83. **机器人的扫拖记录如何查看和删除？**\n- 在APP【清扫记录】中可查看每次扫拖的面积、时长、区域和清洁效果，长按单条记录可删除，也可选择“批量删除”。\n84. **如何设置扫拖的预约时间？**\n- 在APP【定时清扫】中添加预约任务，选择扫拖模式、出水量、吸力和清扫区域，设置具体时间和重复频次，保存后机器人将按时工作。\n85. **APP推送的拖扫提醒如何关闭？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 41,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7e2794ce67021fd54a224db069ad1dce96b466213ebe7310dc61e5a47f823729"
+    }
+  },
+  {
+    "id": "2d18e3d8d9b67486b27c03f5cf00cb63445e4e1fb2f10e4bc2b5d1489e7be585",
+    "text": "- 在APP【设置】-【消息提醒】中，关闭“缺水提醒”“耗材更换提醒”“清扫完成提醒”等不必要的推送即可。\n86. **机器人系统升级后，扫拖设置会丢失吗？**\n- 不会，系统升级会保留原有设置，若出现设置异常，可在APP中恢复出厂设置，重新设置即可。\n87. **如何自定义扫拖的路线？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 42,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2d18e3d8d9b67486b27c03f5cf00cb63445e4e1fb2f10e4bc2b5d1489e7be585"
+    }
+  },
+  {
+    "id": "26944ff10116373127792a3e998e0ac6b50008dc2a35654ad5ccf409f28a14a8",
+    "text": "87. **如何自定义扫拖的路线？**\n- 支持“自定义路线”的机型，在APP中绘制扫拖路径，机器人将按绘制的路线进行清洁，适合重点区域的精准扫拖。\n88. **手机离线时，机器人能正常执行扫拖任务吗？**\n- 可以，只要机器人已连接WiFi并设置好定时扫拖任务，手机离线后机器人仍会按预设参数工作，上线后可在APP中查看清扫记录。\n89. **如何将扫拖模式恢复为默认设置？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 43,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "26944ff10116373127792a3e998e0ac6b50008dc2a35654ad5ccf409f28a14a8"
+    }
+  },
+  {
+    "id": "4f80ea9c2bce0a2a97f47b0b88eeb62b5ca77aba405e254b1ebdc6f367653283",
+    "text": "- 在APP【清扫设置】中点击“恢复默认”，所有吸力、出水量、清洁次数等参数将恢复为出厂设置，可重新自定义。\n90. **APP中如何查看拖地耗材的剩余寿命？**\n- 在APP【耗材管理】中，可查看拖布、密封圈、滤网等耗材的使用时长和剩余寿命，耗材即将到期时会推送更换提醒。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 44,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4f80ea9c2bce0a2a97f47b0b88eeb62b5ca77aba405e254b1ebdc6f367653283"
+    }
+  },
+  {
+    "id": "28b04c66101f382f1e246022a79d995d6215d415e61a8a72ca75166706d41df3",
+    "text": "### 售后与升级类\n91. **扫拖一体机器人的保修范围包括拖地模组吗？**\n- 包括，整机保修范围内（一般1-2年），拖地模组的电机、水箱、拖布支架等非易损件出现故障可免费维修或更换，易损件（拖布、密封圈）不在保修范围内。\n92. **过保后拖地系统故障，维修费用高吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 45,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "28b04c66101f382f1e246022a79d995d6215d415e61a8a72ca75166706d41df3"
+    }
+  },
+  {
+    "id": "d2195826927ec2671e20204e521c79992556d11ea3588c2aa983027c5cde84ef",
+    "text": "- 维修费用根据故障部件而定，拖布电机、水泵等核心部件费用稍高，滤网、卡扣等小配件费用较低，建议选择官方售后维修，保证配件原装。\n93. **旧款扫拖一体机器人可以升级拖布抬升功能吗？**\n- 不可以，拖布抬升功能需要硬件和系统的支持，旧款机型无对应硬件，无法通过升级系统实现，可更换新款支持该功能的机型。\n94. **机器人更换主板后，扫拖设置需要重新弄吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 46,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d2195826927ec2671e20204e521c79992556d11ea3588c2aa983027c5cde84ef"
+    }
+  },
+  {
+    "id": "b05a7cdc54a9e79d637442203a7ad5f711d52e6e8dcfb44031ee8561bc33ccfe",
+    "text": "- 需要，更换主板后机器人的系统和设置会被清空，需重新连接WiFi、建图、设置扫拖参数和定时任务。\n95. **如何查询扫拖一体机器人的原装配件型号？**\n- 查看产品说明书、机身底部的型号标签，或在品牌官方旗舰店、APP商城中输入机器人型号，即可匹配对应的原装配件。\n96. **第三方拖布可以用在原装扫拖一体机器人上吗？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 47,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b05a7cdc54a9e79d637442203a7ad5f711d52e6e8dcfb44031ee8561bc33ccfe"
+    }
+  },
+  {
+    "id": "5c6fb0b74b65ba75283c1fcb8148cbb8f2664564cf96ca973cee4fdac43737a2",
+    "text": "- 建议使用原装拖布，第三方拖布的尺寸、吸水性可能与机型不符，会影响拖地效果，甚至磨损拖地模组。\n97. **机器人使用1年后，拖地效果变差，需要升级什么配件？**\n- 优先更换拖布、滤网和主刷，清理拖地模组的杂物和水垢，若仍效果不佳，可检测电机吸力和拖布旋转频率，必要时更换电机配件。\n98. **搬家后重新使用，扫拖机器人需要做哪些检测？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 48,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5c6fb0b74b65ba75283c1fcb8148cbb8f2664564cf96ca973cee4fdac43737a2"
+    }
+  },
+  {
+    "id": "dad7b71a0db843a726a3a52872a2c370a456226f4fc71618bc4242dcebde5836",
+    "text": "- 检查机身、拖地模组是否有磕碰损坏，清理尘盒、滤网、拖布和传感器，重新建图并校准扫拖参数，测试各项功能是否正常。\n99. **扫拖一体机器人可以寄回厂家做深度保养吗？**\n- 可以，品牌官方一般支持寄回深度保养服务，包括整机清洁、耗材更换、功能校准等，具体费用和流程可咨询官方客服。\n100. **如何判断扫拖一体机器人是否需要更换新机？**",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 49,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "dad7b71a0db843a726a3a52872a2c370a456226f4fc71618bc4242dcebde5836"
+    }
+  },
+  {
+    "id": "c608a11641a5265dea67473e9dec2a97d33eeeafa97275e90bf279309afb80f3",
+    "text": "- 若机器人使用3年以上，出现吸力严重下降、拖地模组频繁故障、建图错乱且维修费用较高（超过新机价格的1/3），建议更换新机，新款机型的扫拖功能和避障效果更优。",
+    "metadata": {
+      "source": "扫拖一体机器人100问.txt",
+      "file_md5": "d294281a5769e0a3d1455fbf637ee572",
+      "chunk_index": 50,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c608a11641a5265dea67473e9dec2a97d33eeeafa97275e90bf279309afb80f3"
+    }
+  },
+  {
+    "id": "162fe3f1d6f4a076402a0832a635e67c2ce756682a322d19693d9e42ebe212ee",
+    "text": "扫地/扫拖一体机器人故障检测与修复200条\n\n1. 故障现象：机器人开机无反应，指示灯不亮；检测：检查电源适配器是否插紧、电源线是否破损，电池是否安装到位；修复：更换完好电源线，重新插拔电池，确保充电座通电，若仍无反应联系售后检测主板。\n\n2. 故障现象：开机后立即自动关机；检测：电池电量是否耗尽，机身是否过热，电池是否鼓包；修复：充满电后重试，移至通风处冷却，电池鼓包则立即更换原装电池。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 0,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "162fe3f1d6f4a076402a0832a635e67c2ce756682a322d19693d9e42ebe212ee"
+    }
+  },
+  {
+    "id": "56ec1b6d9636ca72e1e2a25960c32c1f9296493dfcf2f8834e842020e9e9f865",
+    "text": "3. 故障现象：机器人无法连接WiFi；检测：确认手机与机器人连同一2.4G网络，WiFi密码是否正确，机器人WiFi模块是否被遮挡；修复：重启路由器和机器人，重新输入WiFi密码，擦拭WiFi模块区域灰尘。\n\n4. 故障现象：APP无法控制机器人；检测：网络连接是否正常，APP是否为最新版本，机器人是否处于待机状态；修复：切换网络，更新APP，重启机器人后重新绑定设备。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 1,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "56ec1b6d9636ca72e1e2a25960c32c1f9296493dfcf2f8834e842020e9e9f865"
+    }
+  },
+  {
+    "id": "d0fa7628d56ac1a9cde362d50812471e4710491e18a44a3cc78208adbba6a93a",
+    "text": "5. 故障现象：机器人清扫时频繁碰撞家具；检测：避障摄像头/传感器是否有灰尘、水渍，防撞条是否卡顿；修复：用干布擦拭避障组件，轻按防撞条确认回弹正常，清理周围障碍物。\n\n6. 故障现象：机器人不移动或移动缓慢；检测：驱动轮、万向轮是否缠绕毛发、杂物，轮组是否卡顿，地面是否过滑；修复：清理轮组缠绕物，滴少量专用润滑油，更换干燥地面测试。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 2,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d0fa7628d56ac1a9cde362d50812471e4710491e18a44a3cc78208adbba6a93a"
+    }
+  },
+  {
+    "id": "d95f40e8a1702c62e42020e8bfba9f41d62ba60b94379bf9b033998c231d3486",
+    "text": "7. 故障现象：吸力明显下降；检测：尘盒、滤网、风道是否堵塞，主刷是否缠绕杂物，吸口是否被遮挡；修复：逐一清理堵塞部位，剪断主刷缠绕毛发，检查吸口无异物。\n\n8. 故障现象：主刷不旋转；检测：主刷是否被异物卡死，电机线路是否松动，主刷电机是否故障；修复：清理主刷杂物，重新安装主刷，若仍不转联系售后检测电机。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 3,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d95f40e8a1702c62e42020e8bfba9f41d62ba60b94379bf9b033998c231d3486"
+    }
+  },
+  {
+    "id": "dc72f753986d85ccdcfe02bc27c51464035874b59e699e9a432e7e40da951637",
+    "text": "9. 故障现象：边刷不旋转；检测：边刷是否安装到位，转轴是否缠绕毛发，边刷电机是否异常；修复：重新安装边刷，清理转轴杂物，电机异响则更换边刷电机。\n\n10. 故障现象：机器人找不到充电座；检测：充电座周围是否有遮挡，回充传感器是否有灰尘，充电座红外信号是否正常；修复：清理充电座周围3米内障碍物，擦拭回充传感器，重新摆放充电座。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 4,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "dc72f753986d85ccdcfe02bc27c51464035874b59e699e9a432e7e40da951637"
+    }
+  },
+  {
+    "id": "d6ad63444005e4ade0a26475870d126ea2218f5213957211e20435d3b79c0c84",
+    "text": "11. 故障现象：充电时指示灯闪烁，无法正常充电；检测：充电触点是否氧化、有灰尘，电源适配器是否故障，电池是否损坏；修复：用干布擦拭充电触点，更换适配电源适配器，电池损坏则更换。\n\n12. 故障现象：电池续航大幅衰减；检测：电池使用年限，是否存在过充过放，电池是否鼓包；修复：避免过充过放，定期满充满放校准，续航不足50%则更换原装电池。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 5,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d6ad63444005e4ade0a26475870d126ea2218f5213957211e20435d3b79c0c84"
+    }
+  },
+  {
+    "id": "f99bcd82735ff2a035fa1f9a76c097b94a73fc4780802faa9d8b31b7c352cc4a",
+    "text": "13. 故障现象：建图不完整、地图错乱；检测：环境是否有反光物，移动障碍物是否过多，传感器是否异常；修复：遮挡反光物，清理移动障碍物，删除旧地图重新建图。\n\n14. 故障现象：机器人清扫时频繁暂停；检测：尘盒是否满溢，电量是否不足，传感器是否被遮挡；修复：清理尘盒，充满电，擦拭传感器表面灰尘。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 6,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f99bcd82735ff2a035fa1f9a76c097b94a73fc4780802faa9d8b31b7c352cc4a"
+    }
+  },
+  {
+    "id": "06df2c4faa652f19d6320d9f5ca24308ee3519242f5d7ec16e8179e6d58820be",
+    "text": "15. 故障现象：拖地时水箱漏水；检测：水箱盖是否拧紧，密封圈是否老化、脱落，出水管是否堵塞；修复：拧紧水箱盖，更换老化密封圈，疏通出水管。\n\n16. 故障现象：拖地不出水；检测：水箱是否有水，出水量是否调至最低，出水管是否堵塞；修复：加注清水，调高出水量，用牙签轻轻疏通出水管。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 7,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "06df2c4faa652f19d6320d9f5ca24308ee3519242f5d7ec16e8179e6d58820be"
+    }
+  },
+  {
+    "id": "269d26b9c3493a51db540f84215a6474ee5d6a71dc506832285f691229c22bfd",
+    "text": "17. 故障现象：电动拖布不旋转；检测：拖布是否缠绕杂物，拖布电机是否安装到位，电机线路是否松动；修复：清理拖布杂物，重新安装拖布电机，联系售后排查线路问题。\n\n18. 故障现象：自动洗拖布功能失效；检测：清洁仓是否有水，污水仓是否满溢，清洁刷是否堵塞；修复：加注清水，倾倒污水，清理清洁刷缠绕物。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 8,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "269d26b9c3493a51db540f84215a6474ee5d6a71dc506832285f691229c22bfd"
+    }
+  },
+  {
+    "id": "b1dd960ebc86a6efb29f1b46f15fe9917b17889a91dbfb56386a5ca280cf6a3c",
+    "text": "19. 故障现象：机器人发出“滴滴滴”报警声；检测：查看机身指示灯代码，APP故障提示，排查对应部件（如尘盒、滤网、电池）；修复：按提示清理对应部件，重启机器人。\n\n20. 故障现象：防跌落功能失效，有坠楼风险；检测：底部防跌落传感器是否有灰尘，传感器是否损坏；修复：擦拭传感器，放在平整地面测试，损坏则联系售后更换。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 9,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b1dd960ebc86a6efb29f1b46f15fe9917b17889a91dbfb56386a5ca280cf6a3c"
+    }
+  },
+  {
+    "id": "5621f43611d5ec268151398cf4dd9e66eb3ab081ee7849d002f050020c1a88df",
+    "text": "21. 故障现象：机器人清扫路线混乱，无规律；检测：是否开启规划式清扫，地图是否完整，环境是否有新障碍物；修复：开启规划模式，重新建图，清理新障碍物。\n\n22. 故障现象：分区清扫无法选择区域；检测：地图是否建图成功，APP是否卡顿，分区设置是否被删除；修复：重新建图，重启APP，重新设置分区。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 10,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5621f43611d5ec268151398cf4dd9e66eb3ab081ee7849d002f050020c1a88df"
+    }
+  },
+  {
+    "id": "027a309253ae12197283dc2759af096b91d112d0f8b7d0e82f56b780e7b70adf",
+    "text": "23. 故障现象：禁区设置后机器人仍进入；检测：禁区边界是否设置准确，机器人是否识别新地图，是否开启临时禁区取消功能；修复：调整禁区范围，重新识别地图，关闭临时取消功能。\n\n24. 故障现象：机器人充电满后立即断电；检测：电池是否鼓包，主板电源管理模块是否故障；修复：更换鼓包电池，联系售后检测主板。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 11,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "027a309253ae12197283dc2759af096b91d112d0f8b7d0e82f56b780e7b70adf"
+    }
+  },
+  {
+    "id": "aae9861cde6be6990085d161361a4ed17b574c423e575f74f0eb990ffcecf21d",
+    "text": "25. 故障现象：机身发热严重，有异味；检测：电机是否过载，电池是否短路，风道是否堵塞；修复：立即关机冷却，清理风道，联系售后检测电机和电池。\n\n26. 故障现象：机器人跨越门槛失败；检测：门槛高度是否超过机器人越障能力，门槛处是否有杂物；修复：清理门槛杂物，手动辅助跨越一次，让机器人记忆位置。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 12,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "aae9861cde6be6990085d161361a4ed17b574c423e575f74f0eb990ffcecf21d"
+    }
+  },
+  {
+    "id": "c0bd4714e261acecc4b0997e15257bc31e95c3062627cf0d70157fc02ab29748",
+    "text": "27. 故障现象：尘盒安装后仍报警“尘盒未安装”；检测：尘盒是否安装到位，尘盒感应传感器是否有灰尘；修复：重新安装尘盒并扣紧，擦拭感应传感器。\n\n28. 故障现象：滤网堵塞报警，清理后仍提示；检测：滤网是否彻底清理干净，滤网是否破损，传感器是否故障；修复：更换破损滤网，擦拭传感器，重启机器人。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 13,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c0bd4714e261acecc4b0997e15257bc31e95c3062627cf0d70157fc02ab29748"
+    }
+  },
+  {
+    "id": "494f1ab7bf6d84528c2cff1eb62f463fe91abe9419250d55ba47ae3c21a48bb8",
+    "text": "29. 故障现象：机器人手动遥控无反应；检测：手机与机器人连接是否正常，是否切换至手动模式，遥控器（若有）是否没电；修复：重新连接设备，切换手动模式，更换遥控器电池。\n\n30. 故障现象：拖地后地面有明显水痕；检测：出水量是否过大，拖布是否脏污、硬化，清扫速度是否过快；修复：调小出水量，更换拖布，降低清扫速度。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 14,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "494f1ab7bf6d84528c2cff1eb62f463fe91abe9419250d55ba47ae3c21a48bb8"
+    }
+  },
+  {
+    "id": "ae11f3a530bcb46892a0420dcc24d7f7fdcb0d1e02588289afa3b6e4f08d1593",
+    "text": "31. 故障现象：机器人工作时噪音过大；检测：主刷、边刷是否缠绕杂物，轮组是否卡顿，电机是否故障；修复：清理缠绕物，润滑轮组，电机异响则联系售后。\n\n32. 故障现象：集尘功能失效（集尘款）；检测：集尘袋是否安装到位，集尘通道是否堵塞，集尘电机是否工作；修复：重新安装集尘袋，疏通集尘通道，检测集尘电机。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 15,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "ae11f3a530bcb46892a0420dcc24d7f7fdcb0d1e02588289afa3b6e4f08d1593"
+    }
+  },
+  {
+    "id": "87d4db1eeb903f1c9171bdc09b8aa1980b0c601b1956ad2c745622223b6f196a",
+    "text": "33. 故障现象：机器人机身掉漆、外壳破损；检测：是否因碰撞导致，破损处是否影响内部零件；修复：轻微破损可贴保护膜，破损严重影响零件则更换外壳。\n\n34. 故障现象：APP显示清扫完成，但地面仍脏污；检测：是否设置错误清扫模式，吸力、出水量是否不足，机器人是否漏扫；修复：调整清扫模式和参数，重新清扫漏扫区域。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 16,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "87d4db1eeb903f1c9171bdc09b8aa1980b0c601b1956ad2c745622223b6f196a"
+    }
+  },
+  {
+    "id": "944561277524395881f5ba9508c1589b50baa4607e353e503c8fab5efad80d05",
+    "text": "35. 故障现象：机器人无法跨越地毯；检测：地毯是否过厚，机器人是否开启地毯增压功能，驱动轮是否打滑；修复：开启地毯增压，清理地毯表面杂物，更换驱动轮防滑贴。\n\n36. 故障现象：拖地时拖布抬升功能失效；检测：抬升模块是否卡顿，电机是否工作，APP是否开启该功能；修复：清理抬升模块杂物，检测电机，开启抬升功能。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 17,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "944561277524395881f5ba9508c1589b50baa4607e353e503c8fab5efad80d05"
+    }
+  },
+  {
+    "id": "2eac71e28780aa154a44b6e45d398725d6f89d76a5cc4a8633f51b2b43e9dae7",
+    "text": "37. 故障现象：机器人重启后丢失地图；检测：是否恢复出厂设置，WiFi是否断开，机器人存储模块是否故障；修复：重新建图，保持WiFi连接，联系售后检测存储模块。\n\n38. 故障现象：电池充不进电，指示灯不亮；检测：电源适配器是否通电，充电触点是否氧化，电池是否损坏；修复：更换电源适配器，打磨氧化触点，更换损坏电池。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 18,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2eac71e28780aa154a44b6e45d398725d6f89d76a5cc4a8633f51b2b43e9dae7"
+    }
+  },
+  {
+    "id": "6d62eb0350418216c717964b4b01397773714f44a6d7de1d345ca1eee903ddf2",
+    "text": "39. 故障现象：机器人清扫时漏扫边角区域；检测：边刷是否磨损，沿边传感器是否有灰尘，是否开启沿边清扫模式；修复：更换边刷，擦拭传感器，开启沿边模式。\n\n40. 故障现象：拖地时清洁液残留严重；检测：清洁液是否添加过多，出水量是否过大，拖布是否未清洗干净；修复：减少清洁液用量，调小出水量，彻底清洗拖布。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 19,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6d62eb0350418216c717964b4b01397773714f44a6d7de1d345ca1eee903ddf2"
+    }
+  },
+  {
+    "id": "1f33e8796245b956f4a37715ef57fb5ea8b4fedcdac61e2ee8b5bab40fb93314",
+    "text": "41. 故障现象：机器人工作时突然停机，无法开机；检测：电池是否亏电，机身是否短路，电机是否过热保护；修复：充电后重试，移至通风处冷却，联系售后排查短路问题。\n\n42. 故障现象：WiFi模块故障报警；检测：WiFi信号是否稳定，机器人是否在信号覆盖范围，WiFi模块是否损坏；修复：重启路由器，移至信号强区域，更换WiFi模块。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 20,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1f33e8796245b956f4a37715ef57fb5ea8b4fedcdac61e2ee8b5bab40fb93314"
+    }
+  },
+  {
+    "id": "6d044d0d788704464207cd5efbd6e01b8adf05c2fb1396ea3ea8d703dc17f647",
+    "text": "43. 故障现象：拖布支架松动，拖地时晃动；检测：支架卡扣是否断裂，是否安装到位；修复：重新安装支架，卡扣断裂则更换支架。\n\n44. 故障现象：机器人在地毯上清扫时卡顿；检测：地毯纤维是否缠绕主刷，地毯是否过厚，机器人是否开启地毯模式；修复：清理主刷纤维，关闭地毯模式，手动清理厚地毯。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 21,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6d044d0d788704464207cd5efbd6e01b8adf05c2fb1396ea3ea8d703dc17f647"
+    }
+  },
+  {
+    "id": "08ef7c19825f2e2f4c7d6aafb6b174bae99546fe2681c47562495057ef59ebbf",
+    "text": "45. 故障现象：APP推送消息延迟或不推送；检测：网络是否正常，APP是否开启消息提醒，机器人是否在线；修复：切换网络，开启消息提醒，重启机器人重新连接。\n\n46. 故障现象：机器人充电时出现电火花；检测：充电触点是否有灰尘、氧化，电源适配器是否故障；修复：擦拭充电触点，更换电源适配器，立即停止充电排查。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 22,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "08ef7c19825f2e2f4c7d6aafb6b174bae99546fe2681c47562495057ef59ebbf"
+    }
+  },
+  {
+    "id": "db3feebd45bee3f22423b14dd87c9923335188a98441c10d307207258935d472",
+    "text": "47. 故障现象：拖地时机器人在同一区域反复擦拭；检测：该区域是否有顽固污渍，传感器是否误判，清扫模式是否设置重复清扫；修复：手动清理顽固污渍，重启机器人，调整清扫模式。\n\n48. 故障现象：主刷旋转时发出“咔咔”异响；检测：主刷是否夹杂硬物，滚刷轴承是否卡顿，主刷胶条是否磨损；修复：清理硬物，润滑轴承，更换磨损胶条。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 23,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "db3feebd45bee3f22423b14dd87c9923335188a98441c10d307207258935d472"
+    }
+  },
+  {
+    "id": "b62ea46bcb68029275fcc063da87fe49d870d76ffdf275f62df814a2b5bc998b",
+    "text": "49. 故障现象：机器人无法识别新添加的家具，碰撞家具；检测：避障传感器是否校准，家具是否为浅色/反光材质；修复：重新校准避障传感器，遮挡家具反光部位。\n\n50. 故障现象：污水仓滤网堵塞，排水不畅；检测：滤网是否有杂物、毛发，滤网是否破损；修复：清洗滤网，更换破损滤网。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 24,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b62ea46bcb68029275fcc063da87fe49d870d76ffdf275f62df814a2b5bc998b"
+    }
+  },
+  {
+    "id": "a2d37801bc974f58eb52442715262a450ba21f4aa09695a925a62954b81710ad",
+    "text": "51. 故障现象：机器人工作时电量消耗过快，远超正常续航；检测：是否开启大吸力/高档出水量，电池是否老化，是否频繁回充；修复：调整参数，更换电池，优化回充路径。\n\n52. 故障现象：手动移动机器人后，定位错乱；检测：是否重新建图，传感器是否被遮挡，是否开启定位校准功能；修复：开启定位校准，擦拭传感器，重新建图。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 25,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a2d37801bc974f58eb52442715262a450ba21f4aa09695a925a62954b81710ad"
+    }
+  },
+  {
+    "id": "0f15eef18ede6340956a858351daee6807f157346292638c8f247fc389344bb6",
+    "text": "53. 故障现象：拖地时拖布掉毛，污染地面；检测：拖布是否为原装，是否破损、老化；修复：更换原装拖布，避免使用破损拖布。\n\n54. 故障现象：机器人无法进入床底、沙发底清扫；检测：家具底部高度是否低于机器人高度，是否设置禁区；修复：确认高度适配，取消对应区域禁区。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 26,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0f15eef18ede6340956a858351daee6807f157346292638c8f247fc389344bb6"
+    }
+  },
+  {
+    "id": "3b2c6703aef47919947b7a34097d61d00c3bec6f712c2bd65c9a3f36e5922a6b",
+    "text": "55. 故障现象：充电座指示灯不亮，无法供电；检测：电源线是否插紧，充电座是否损坏，插座是否通电；修复：重新插拔电源线，更换插座，损坏则更换充电座。\n\n56. 故障现象：机器人清扫时将杂物推来推去，吸不进去；检测：吸力是否过低，吸口是否堵塞，主刷是否磨损；修复：调大吸力，清理吸口，更换主刷。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 27,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3b2c6703aef47919947b7a34097d61d00c3bec6f712c2bd65c9a3f36e5922a6b"
+    }
+  },
+  {
+    "id": "6ad6a3ea8104eb73eff68c2d274945d0ff9946064b41f56505b3d38541e3ba54",
+    "text": "57. 故障现象：自动洗拖布后拖布仍脏污；检测：清洁仓是否有清洁液，清洁刷是否磨损，洗拖布次数是否不足；修复：添加清洁液，更换清洁刷，增加洗拖布次数。\n\n58. 故障现象：机器人机身振动剧烈，运行不稳；检测：轮组是否磨损不均，主刷是否失衡，机身螺丝是否松动；修复：更换轮组，调整主刷平衡，拧紧机身螺丝。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 28,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6ad6a3ea8104eb73eff68c2d274945d0ff9946064b41f56505b3d38541e3ba54"
+    }
+  },
+  {
+    "id": "5cd2c00326705af4bda3d2f234476d962231dc6a00c41238d57f2a904d21b7ce",
+    "text": "59. 故障现象：APP无法查看清扫记录；检测：网络是否正常，机器人是否上传记录，APP是否为旧版本；修复：联网同步记录，更新APP，重启机器人。\n\n60. 故障现象：机器人在潮湿地面工作时故障停机；检测：是否进水短路，传感器是否受潮；修复：立即断电晾干，擦拭传感器，联系售后检测电路。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 29,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5cd2c00326705af4bda3d2f234476d962231dc6a00c41238d57f2a904d21b7ce"
+    }
+  },
+  {
+    "id": "02c393a845e5393bb6cbd39269dcf961269839372a3533b1a859d12c9401c9ef",
+    "text": "61. 故障现象：边刷磨损过快，更换后不久即损坏；检测：地面是否有尖锐杂物，边刷是否为原装，清扫环境是否多尘；修复：清理尖锐杂物，更换原装边刷，增加更换频率。\n\n62. 故障现象：机器人提示“电池故障”，无法工作；检测：电池是否鼓包、漏液，电池排线是否松动；修复：更换电池，重新插拔排线。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 30,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "02c393a845e5393bb6cbd39269dcf961269839372a3533b1a859d12c9401c9ef"
+    }
+  },
+  {
+    "id": "12c283da5d232f2f3bf96418020787fab794c5fa22bc349506ca193375349706",
+    "text": "63. 故障现象：拖地时水箱内出现水垢，堵塞管道；检测：是否使用自来水加注，水箱是否长期未清理；修复：用柠檬酸溶液浸泡水箱除垢，改用纯净水加注。\n\n64. 故障现象：机器人跨越地毯后拖地功能不恢复；检测：拖布抬升功能是否未复位，APP是否设置地毯禁拖；修复：手动复位拖布，取消地毯禁拖设置。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 31,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "12c283da5d232f2f3bf96418020787fab794c5fa22bc349506ca193375349706"
+    }
+  },
+  {
+    "id": "b4d1620900175199dbce06e7f00cbe6e1de27fdda89f3bdd7176fd20f621b30a",
+    "text": "65. 故障现象：机器人工作时主板发热，自动关机；检测：是否长时间连续工作，风道是否堵塞，主板是否故障；修复：暂停工作冷却，清理风道，联系售后检测主板。\n\n66. 故障现象：APP无法修改清扫参数（吸力、出水量）；检测：APP是否卡顿，机器人是否在线，参数是否被锁定；修复：重启APP，确保机器人在线，解锁参数设置。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 32,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b4d1620900175199dbce06e7f00cbe6e1de27fdda89f3bdd7176fd20f621b30a"
+    }
+  },
+  {
+    "id": "89a63641e0735de4aa47cd6b780a6a664ac2c2884e3c8d46e62bfda0e72a21b1",
+    "text": "67. 故障现象：机器人清扫时漏扫宠物毛发；检测：主刷是否为防缠绕款，吸力是否不足，是否开启宠物模式；修复：更换防缠绕主刷，调大吸力，开启宠物模式。\n\n68. 故障现象：自动集尘后尘盒仍有灰尘；检测：集尘通道是否堵塞，集尘电机吸力是否不足，集尘袋是否满溢；修复：疏通通道，检测电机，更换集尘袋。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 33,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "89a63641e0735de4aa47cd6b780a6a664ac2c2884e3c8d46e62bfda0e72a21b1"
+    }
+  },
+  {
+    "id": "cb1de1e65b6ed42a7f8e6acb4518d27fb1f08c0a99d93c61f0eabe2f7532f2af",
+    "text": "69. 故障现象：机器人在瓷砖地面打滑，无法正常移动；检测：驱动轮是否磨损，地面是否有水渍；修复：更换驱动轮，清理地面水渍。\n\n70. 故障现象：拖地时清洁液腐蚀地面（如木地板）；检测：清洁液是否为专用款，浓度是否过高；修复：停用腐蚀清洁液，用清水冲洗地面，更换专用清洁液并稀释。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 34,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "cb1de1e65b6ed42a7f8e6acb4518d27fb1f08c0a99d93c61f0eabe2f7532f2af"
+    }
+  },
+  {
+    "id": "5c0d46eacb27d3e3126c459abfc2d7933155980923d8ca3b71a8e69d3a2c65bb",
+    "text": "71. 故障现象：机器人无法响应语音指令；检测：是否绑定语音助手，网络是否正常，语音模块是否故障；修复：重新绑定语音助手，检查网络，联系售后检测模块。\n\n72. 故障现象：机器人工作时突然偏离清扫路线；检测：传感器是否被遮挡，地面是否有反光/深色区域，是否碰撞障碍物；修复：擦拭传感器，遮挡反光区域，清理障碍物。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 35,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5c0d46eacb27d3e3126c459abfc2d7933155980923d8ca3b71a8e69d3a2c65bb"
+    }
+  },
+  {
+    "id": "3dc9810e0031884b39127306e8a827e7039077abca790ec802b329bd7082b7ac",
+    "text": "73. 故障现象：尘盒有异味，清理后仍存在；检测：尘盒是否滋生细菌，滤网是否发霉；修复：用中性除味剂清洗尘盒，更换发霉滤网，晾干后使用。\n\n74. 故障现象：拖地时机器人机身沾有油污，难以清理；检测：是否在厨房重油污区域工作，拖布是否脏污；修复：用中性洗涤剂擦拭机身，彻底清洗拖布，手动预处理油污。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 36,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3dc9810e0031884b39127306e8a827e7039077abca790ec802b329bd7082b7ac"
+    }
+  },
+  {
+    "id": "774f8b3da337f9b38247e910a4b078e4c2fdcf80de549087edaa9625de0bca78",
+    "text": "75. 故障现象：机器人充电完成后，电量显示不准；检测：电池是否需要校准，主板电量检测模块是否故障；修复：满充满放3次校准电池，联系售后检测模块。\n\n76. 故障现象：主刷胶条脱落，影响清扫效果；检测：胶条是否老化，安装是否到位；修复：重新粘贴胶条，老化则更换主刷。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 37,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "774f8b3da337f9b38247e910a4b078e4c2fdcf80de549087edaa9625de0bca78"
+    }
+  },
+  {
+    "id": "d9f7c84149c85406542a9fb2d89b7f5239c137683c5a912581eb4c086526fc87",
+    "text": "77. 故障现象：机器人无法在复式楼层切换地图；检测：是否支持多楼层地图，地图是否单独保存；修复：为每层单独建图，手动切换地图后使用。\n\n78. 故障现象：拖地时出水量忽大忽小；检测：出水管是否堵塞，水箱水位是否过低，出水阀是否卡顿；修复：疏通出水管，加注清水，清理出水阀杂物。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 38,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d9f7c84149c85406542a9fb2d89b7f5239c137683c5a912581eb4c086526fc87"
+    }
+  },
+  {
+    "id": "6bd8c0802b18bc7b629c955e864409377a4563d65f02af088d3dce6a6e91182b",
+    "text": "79. 故障现象：机器人工作时被电线缠绕，无法脱身；检测：地面是否有散落电线，是否开启防缠绕功能；修复：清理电线，开启防缠绕功能，手动辅助脱离缠绕。\n\n80. 故障现象：污水仓污水回流，污染清洁仓；检测：污水仓是否满溢，排水管道是否堵塞；修复：倾倒污水，疏通排水管道，清理清洁仓。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 39,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6bd8c0802b18bc7b629c955e864409377a4563d65f02af088d3dce6a6e91182b"
+    }
+  },
+  {
+    "id": "723d459825b8ceb813a65119893bd4d31219d4dae18cfecdac75d6cb2d9262ab",
+    "text": "81. 故障现象：机器人指示灯闪烁，无报警声；检测：对照说明书查看指示灯代码，排查对应故障（如电量、网络）；修复：按代码提示处理，重启机器人。\n\n82. 故障现象：扫地时风道有异响，吸力不稳定；检测：风道是否有杂物卡顿，电机是否工作异常；修复：清理风道杂物，联系售后检测电机。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 40,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "723d459825b8ceb813a65119893bd4d31219d4dae18cfecdac75d6cb2d9262ab"
+    }
+  },
+  {
+    "id": "ec219bac8185ae07b1270b405a8093553a08aebcbd2abc12241498de63bd6c19",
+    "text": "83. 故障现象：拖布支架生锈，影响旋转；检测：是否在潮湿环境使用，支架是否为不锈钢材质；修复：用除锈剂清理锈迹，更换不锈钢支架，保持干燥使用。\n\n84. 故障现象：机器人无法执行定时清扫任务；检测：是否设置正确时间，WiFi是否正常，机器人是否开机；修复：校准时间，确保网络连接，保持机器人开机状态。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 41,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "ec219bac8185ae07b1270b405a8093553a08aebcbd2abc12241498de63bd6c19"
+    }
+  },
+  {
+    "id": "c4a72c6f1123b533b06790eb7067bed40b0603f8af848ea1d038a093830bae32",
+    "text": "85. 故障现象：主刷轴承生锈，旋转卡顿；检测：是否进水，是否长期未维护；修复：滴专用润滑油，无法缓解则更换主刷。\n\n86. 故障现象：拖地后地面出现条纹状污渍；检测：拖布是否左右受力不均，地面是否有顽固污渍，出水量是否不均；修复：调整拖布安装，手动清理污渍，校准出水量。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 42,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c4a72c6f1123b533b06790eb7067bed40b0603f8af848ea1d038a093830bae32"
+    }
+  },
+  {
+    "id": "b44610f4f189fd6f645771356e0a1d8aabc5f4ee07e66405df75016a841f1464",
+    "text": "87. 故障现象：机器人WiFi连接后频繁断开；检测：WiFi信号是否薄弱，机器人是否远离路由器，是否有信号干扰；修复：增强WiFi信号，移至路由器附近，避开干扰源。\n\n88. 故障现象：集尘袋漏灰，污染地面；检测：集尘袋是否安装到位，是否破损，集尘座密封是否严实；修复：重新安装集尘袋，更换破损集尘袋，检查密封件。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 43,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b44610f4f189fd6f645771356e0a1d8aabc5f4ee07e66405df75016a841f1464"
+    }
+  },
+  {
+    "id": "1fcf5070ec07f7919653c20f6585262d0170ed88c4c547a48a7069c4ff639d0a",
+    "text": "89. 故障现象：机器人工作时触碰轻小障碍物（如拖鞋）后停机；检测：避障灵敏度是否调至最高，是否开启碰撞保护；修复：调低避障灵敏度，关闭过度碰撞保护。\n\n90. 故障现象：拖地时水箱内清洁液变质，产生异味；检测：清洁液是否过期，水箱是否长期未清理；修复：更换新清洁液，彻底清洗水箱，晾干后使用。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 44,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1fcf5070ec07f7919653c20f6585262d0170ed88c4c547a48a7069c4ff639d0a"
+    }
+  },
+  {
+    "id": "89c517f591d97da3c02173883af796a4a0f29b0737a58b31aca5d87553a30e2a",
+    "text": "91. 故障现象：机器人无法自动回充，手动放回后可充电；检测：回充传感器是否故障，充电座信号是否正常；修复：擦拭传感器，调整充电座位置，检测信号。\n\n92. 故障现象：主刷拆卸后无法重新安装；检测：安装方向是否正确，卡扣是否对齐，是否有杂物阻挡；修复：调整安装方向，对齐卡扣，清理安装处杂物。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 45,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "89c517f591d97da3c02173883af796a4a0f29b0737a58b31aca5d87553a30e2a"
+    }
+  },
+  {
+    "id": "aa92f22dfb7ba39334d0f34073180a3d352228924ef93b9760cd250af6467f08",
+    "text": "93. 故障现象：拖地时机器人机身倾斜，拖地不均；检测：轮组是否磨损不均，机身是否有杂物卡住，地面是否平整；修复：更换轮组，清理机身杂物，在平整地面使用。\n\n94. 故障现象：APP登录失败，无法绑定机器人；检测：账号密码是否正确，网络是否正常，机器人是否处于配网模式；修复：重置密码，检查网络，切换机器人配网模式。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 46,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "aa92f22dfb7ba39334d0f34073180a3d352228924ef93b9760cd250af6467f08"
+    }
+  },
+  {
+    "id": "4ffb80f74364a02309802b7c90beb25195030b2041f9b698ba838e90648aba69",
+    "text": "95. 故障现象：边刷旋转时偏心，触碰机身；检测：边刷是否安装到位，转轴是否弯曲；修复：重新安装边刷，更换弯曲转轴。\n\n96. 故障现象：拖地时地面残留猫砂、狗砂，无法清理；检测：吸力是否不足，是否开启宠物模式，拖布是否过湿；修复：调大吸力，开启宠物模式，调小出水量。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 47,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4ffb80f74364a02309802b7c90beb25195030b2041f9b698ba838e90648aba69"
+    }
+  },
+  {
+    "id": "4ce61f694b6d7e420e713032dae0d8ae4f0a84fe3d504dd9a613ef1b52226b54",
+    "text": "97. 故障现象：机器人工作时电机不转，无吸力；检测：电机线路是否松动，电机是否烧毁，电源是否接通；修复：检查线路，联系售后检测电机，确认电源连接。\n\n98. 故障现象：自动洗拖布机型清洁仓加热功能失效；检测：加热模块是否故障，APP是否开启加热功能，清洁仓是否有水；修复：开启加热功能，加注清水，联系售后检测模块。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 48,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4ce61f694b6d7e420e713032dae0d8ae4f0a84fe3d504dd9a613ef1b52226b54"
+    }
+  },
+  {
+    "id": "64ab1849b01d7149b80a2df428ef89a841949e37fe4e8cd97ceb4e64ce51afb4",
+    "text": "99. 故障现象：机器人清扫时覆盖面积不足，漏扫大片区域；检测：地图是否完整，是否开启边界清扫，机器人是否电量不足；修复：重新建图，开启边界清扫，充满电后清扫。\n\n100. 故障现象：电池漏液，腐蚀机身内部；检测：漏液是否严重，是否影响主板；修复：立即停止使用，清理漏液，联系售后检测主板，更换电池。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 49,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "64ab1849b01d7149b80a2df428ef89a841949e37fe4e8cd97ceb4e64ce51afb4"
+    }
+  },
+  {
+    "id": "8198a93910a76407c6ed9d41daede558b76ceb0e1e57593e6fa7f01cb3bd82f0",
+    "text": "101. 故障现象：机器人在木地板上工作时刮伤地面；检测：轮组是否有尖锐杂物，主刷是否有硬物，地面是否有沙粒；修复：清理轮组和主刷硬物，提前清理地面沙粒。\n\n102. 故障现象：APP无法删除旧地图；检测：地图是否被锁定，APP是否卡顿，机器人是否在线；修复：解锁地图，重启APP，确保机器人在线后删除。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 50,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "8198a93910a76407c6ed9d41daede558b76ceb0e1e57593e6fa7f01cb3bd82f0"
+    }
+  },
+  {
+    "id": "50ba734ef6d5eea02d9d6673e98b6b8ceb4c0708865b6e6d70ba03ad4a7974f4",
+    "text": "103. 故障现象：拖地时拖布硬化，清洁效果差；检测：拖布是否长期未清洗，是否在潮湿环境存放；修复：用温水浸泡拖布，清洗后晾干，更换老化拖布。\n\n104. 故障现象：机器人工作时突然发出烧焦味；检测：电机是否过载，电线是否短路，电池是否故障；修复：立即关机，断开电源，联系售后全面检测。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 51,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "50ba734ef6d5eea02d9d6673e98b6b8ceb4c0708865b6e6d70ba03ad4a7974f4"
+    }
+  },
+  {
+    "id": "34411239f578e58829628e574d08e300430f0c740d81fe5ea50873b2476d54ec",
+    "text": "105. 故障现象：避障传感器误判，避开无障碍物区域；检测：传感器是否有灰尘，是否校准，环境光线是否过强；修复：擦拭传感器，重新校准，避开强光环境。\n\n106. 故障现象：集尘座出风口堵塞，集尘效率下降；检测：出风口是否有毛发、杂物，滤网是否堵塞；修复：清理出风口杂物，清洗滤网。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 52,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "34411239f578e58829628e574d08e300430f0c740d81fe5ea50873b2476d54ec"
+    }
+  },
+  {
+    "id": "0337fe2a3f81aae39f9135af2b543231b09d7ecc06f1509d44d0d4a7b34427a8",
+    "text": "107. 故障现象：机器人无法执行定点清扫，定位不准；检测：地图是否完整，定点位置是否设置准确，传感器是否正常；修复：重新建图，调整定点位置，擦拭传感器。\n\n108. 故障现象：拖地时水箱水位下降过快，与清扫面积不符；检测：是否有漏水，出水量是否调至高档；修复：检查水箱漏水点，调小出水量。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 53,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0337fe2a3f81aae39f9135af2b543231b09d7ecc06f1509d44d0d4a7b34427a8"
+    }
+  },
+  {
+    "id": "b19a2f82b75e6f5ab71ddad80aa1430d2ae098fe87a1581074fa2a48208e085d",
+    "text": "109. 故障现象：主刷旋转速度变慢，清扫无力；检测：主刷是否缠绕杂物，电机是否老化，电压是否稳定；修复：清理杂物，联系售后检测电机，确保充电稳定。\n\n110. 故障现象：机器人机身硅胶配件（密封圈、防撞条）老化开裂；检测：是否长期在高温/潮湿环境使用；修复：更换老化配件，避免恶劣环境存放。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 54,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b19a2f82b75e6f5ab71ddad80aa1430d2ae098fe87a1581074fa2a48208e085d"
+    }
+  },
+  {
+    "id": "500be4e993fa5498add181264727d2c4c75340ee6a3205d651ab70f52cecf9d7",
+    "text": "111. 故障现象：APP显示机器人在线，但无法发送指令；检测：网络是否卡顿，指令是否被拦截，机器人是否处于工作状态；修复：切换网络，关闭拦截软件，暂停机器人工作后重发指令。\n\n112. 故障现象：拖地时机器人在地毯上停留过久，浸湿地毯；检测：是否开启地毯禁拖，拖布抬升功能是否正常；修复：开启地毯禁拖，检查拖布抬升功能。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 55,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "500be4e993fa5498add181264727d2c4c75340ee6a3205d651ab70f52cecf9d7"
+    }
+  },
+  {
+    "id": "18ee98079b18f1dbb9f89e3e0b501917c225233f62ad73268e10b096df8d0ac6",
+    "text": "113. 故障现象：机器人驱动轮不转，单侧或双侧；检测：驱动轮是否缠绕杂物，电机是否故障，线路是否松动；修复：清理杂物，联系售后检测电机和线路。\n\n114. 故障现象：尘盒滤网变形，影响过滤效果；检测：是否安装不当，是否长期堵塞未清理；修复：正确安装滤网，定期清理，变形严重则更换。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 56,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "18ee98079b18f1dbb9f89e3e0b501917c225233f62ad73268e10b096df8d0ac6"
+    }
+  },
+  {
+    "id": "40856ef16a9ccec7c003eaac86733a083443d910e3443b36efcec3d74ee3017c",
+    "text": "115. 故障现象：自动洗拖布后清洁仓有残留毛发；检测：清洁刷是否清理干净，清洁仓底部是否有杂物；修复：彻底清理清洁刷，冲洗清洁仓底部。\n\n116. 故障现象：机器人工作时受遥控器（其他设备）干扰，动作异常；检测：是否有同频率干扰源，机器人是否关闭红外接收；修复：避开干扰源，关闭不必要的红外接收功能。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 57,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "40856ef16a9ccec7c003eaac86733a083443d910e3443b36efcec3d74ee3017c"
+    }
+  },
+  {
+    "id": "b5e2180e87249734ace3555b9b70343f9f9849dc075699b4ddccb65f41d85f2b",
+    "text": "117. 故障现象：拖地时地面有泡沫，清洁液过多；检测：清洁液是否添加过量，是否未稀释；修复：用清水重新拖地，按比例稀释清洁液。\n\n118. 故障现象：机器人无法识别充电座，碰撞充电座；检测：充电座是否摆放平整，回充传感器是否故障；修复：调整充电座位置，擦拭传感器，检测传感器功能。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 58,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b5e2180e87249734ace3555b9b70343f9f9849dc075699b4ddccb65f41d85f2b"
+    }
+  },
+  {
+    "id": "0b5069f39963962af715132c73d5094c25c4f41001330a946a373eb9b3748e31",
+    "text": "119. 故障现象：主刷两端卡扣断裂，无法固定；检测：是否碰撞导致，卡扣是否老化；修复：更换主刷，避免机器人碰撞硬物。\n\n120. 故障现象：拖地时拖布粘贴不牢固，脱落；检测：粘扣是否老化，拖布是否清洁，支架是否平整；修复：更换粘扣，清洁拖布和支架，确保安装平整。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 59,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0b5069f39963962af715132c73d5094c25c4f41001330a946a373eb9b3748e31"
+    }
+  },
+  {
+    "id": "be2329e9c3f2121a46badceadfb7aba6fff02eb08c05d916eb16873f5667bb65",
+    "text": "121. 故障现象：机器人工作时电量显示跳变（如从80%降至20%）；检测：电池是否老化，电量检测模块是否故障；修复：更换电池，联系售后校准检测模块。\n\n122. 故障现象：APP无法添加新的清扫任务；检测：任务是否重复，机器人是否在线，APP是否有缓存；修复：删除重复任务，确保机器人在线，清理APP缓存。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 60,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "be2329e9c3f2121a46badceadfb7aba6fff02eb08c05d916eb16873f5667bb65"
+    }
+  },
+  {
+    "id": "805b0171d41f6ab829347835c2e8b4d1315cfff7f7fb389cceb8b6c29386d62c",
+    "text": "123. 故障现象：机器人在长毛地毯上缠绕后停机；检测：是否开启防缠绕功能，主刷是否为防缠绕款；修复：开启防缠绕功能，更换防缠绕主刷，手动清理缠绕物。\n\n124. 故障现象：拖地时出水管漏水，而非水箱；检测：出水管是否破损，接口是否松动；修复：更换出水管，拧紧接口。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 61,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "805b0171d41f6ab829347835c2e8b4d1315cfff7f7fb389cceb8b6c29386d62c"
+    }
+  },
+  {
+    "id": "9f8bc6449604744e0ab432be049b519f0f7b82f5f8b6d5adbb098f79db1dbcf9",
+    "text": "125. 故障现象：机器人指示灯常亮，但无任何动作；检测：是否处于待机状态，是否有故障未提示，主板是否卡顿；修复：切换工作模式，重启机器人，联系售后检测主板。\n\n126. 故障现象：集尘电机工作时噪音过大；检测：电机是否卡顿，集尘通道是否堵塞；修复：清理电机杂物，疏通集尘通道。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 62,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "9f8bc6449604744e0ab432be049b519f0f7b82f5f8b6d5adbb098f79db1dbcf9"
+    }
+  },
+  {
+    "id": "4c8fd89be77eca2a2f5c52cba770f3dd8276434c5473f1e977dbde4d77c3bce6",
+    "text": "127. 故障现象：拖地时地面残留清洁液痕迹，难以清除；检测：拖布是否过湿，是否未进行干拖收尾；修复：调小出水量，开启干拖模式收尾。\n\n128. 故障现象：机器人无法跨越高度≤2cm的门槛；检测：驱动轮动力是否不足，门槛是否有杂物；修复：清理门槛杂物，联系售后检测驱动轮动力。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 63,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4c8fd89be77eca2a2f5c52cba770f3dd8276434c5473f1e977dbde4d77c3bce6"
+    }
+  },
+  {
+    "id": "7df1f4cf4e6dfc676d365dbc0229ee4741bd85d55a3a4460c70dc02b65c5c5ae",
+    "text": "129. 故障现象：尘盒安装后漏灰，污染机身；检测：尘盒密封圈是否老化，安装是否到位；修复：更换密封圈，重新安装尘盒，确保密封严实。\n\n130. 故障现象：自动洗拖布机型污水仓无法倾倒污水；检测：污水仓卡扣是否卡住，是否有杂物堵塞排水口；修复：松开卡扣，清理排水口杂物。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 64,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7df1f4cf4e6dfc676d365dbc0229ee4741bd85d55a3a4460c70dc02b65c5c5ae"
+    }
+  },
+  {
+    "id": "9bee220780f94b1b38eb8a923e731192eea90bcd93d2f7039840192b4e936dc2",
+    "text": "131. 故障现象：机器人工作时碰撞后无法恢复正常清扫；检测：防撞条是否卡住，传感器是否误判，是否开启碰撞后暂停功能；修复：复位防撞条，擦拭传感器，关闭碰撞暂停功能。\n\n132. 故障现象：拖地时拖布电机发热严重；检测：电机是否过载，是否长时间连续工作，是否有杂物卡顿；修复：暂停工作冷却，清理杂物，避免长时间拖地。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 65,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "9bee220780f94b1b38eb8a923e731192eea90bcd93d2f7039840192b4e936dc2"
+    }
+  },
+  {
+    "id": "30bb22ade1df2865d9354b854796d386b323b971f233291b74db7b282410590f",
+    "text": "133. 故障现象：APP无法同步机器人状态（如电量、清扫进度）；检测：网络是否正常，机器人是否在线，APP是否需要更新；修复：联网同步，重启机器人，更新APP。\n\n134. 故障现象：主刷胶条磨损后，清扫时产生异响；检测：胶条是否完全磨损，主刷是否与地面摩擦；修复：更换主刷，避免胶条磨损后继续使用。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 66,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "30bb22ade1df2865d9354b854796d386b323b971f233291b74db7b282410590f"
+    }
+  },
+  {
+    "id": "a37d5ab8b412d6a059d8376a04eb651fa46fef4c4cc9bdf3000d0f8b64cf0511",
+    "text": "135. 故障现象：机器人在瓷砖缝隙处卡顿，无法移动；检测：缝隙是否过宽，驱动轮是否卡入杂物；修复：清理缝隙杂物，手动辅助机器人脱离卡顿位置。\n\n136. 故障现象：拖地时水箱盖松动，脱落；检测：水箱盖卡扣是否断裂，是否安装到位；修复：更换水箱盖，正确安装并扣紧。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 67,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a37d5ab8b412d6a059d8376a04eb651fa46fef4c4cc9bdf3000d0f8b64cf0511"
+    }
+  },
+  {
+    "id": "6af07cc95364ffece10f259dfc804b892f56f5c2aad50d32cf061829c3fdc047",
+    "text": "137. 故障现象：机器人工作时突然断网，无法恢复；检测：WiFi信号是否中断，机器人WiFi模块是否故障；修复：重启路由器，重启机器人，联系售后检测模块。\n\n138. 故障现象：边刷旋转时刷毛变形，无法清扫边角；检测：边刷是否过热，是否碰撞硬物，是否老化；修复：更换边刷，避免边刷碰撞硬物。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 68,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6af07cc95364ffece10f259dfc804b892f56f5c2aad50d32cf061829c3fdc047"
+    }
+  },
+  {
+    "id": "1c72d16bbcf4ed645a23a105ae27e616ffab3e88bc78ca8a59487a251a4bf173",
+    "text": "139. 故障现象：拖地时地面有宠物尿液残留，异味明显；检测：是否开启定点清扫，清洁液是否为除味款；修复：开启定点清扫，使用宠物专用除味清洁液。\n\n140. 故障现象：机器人充电时充电座发热严重；检测：充电座是否通风良好，是否为原装充电座，是否有短路；修复：移至通风处充电，更换原装充电座，排查短路问题。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 69,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1c72d16bbcf4ed645a23a105ae27e616ffab3e88bc78ca8a59487a251a4bf173"
+    }
+  },
+  {
+    "id": "48bebbc561a4f0ee39ec1aec30ede83c033dc8cb4757c7d618f7ec6e633892e2",
+    "text": "141. 故障现象：主刷无法拆卸，卡死在滚刷仓；检测：是否有杂物卡住，卡扣是否断裂，是否长期未拆卸清理；修复：清理杂物，更换断裂卡扣，滴润滑油后尝试拆卸。\n\n142. 故障现象：拖地时机器人移动速度过快，拖地不均；检测：清扫速度是否调至高档，是否开启快速清扫模式；修复：调低清扫速度，关闭快速模式。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 70,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "48bebbc561a4f0ee39ec1aec30ede83c033dc8cb4757c7d618f7ec6e633892e2"
+    }
+  },
+  {
+    "id": "d1711a10a0c8badbecd763e8e9fd9aa10d7d90813d5844eb4a458e57ec6b5f64",
+    "text": "143. 故障现象：APP推送错误故障提示（如无故障却提示滤网堵塞）；检测：传感器是否误判，APP是否卡顿，是否需要更新；修复：擦拭传感器，重启APP，更新APP版本。\n\n144. 故障现象：机器人在阳光直射下工作时，建图错乱；检测：避障传感器是否受强光干扰，是否有反光物；修复：避开阳光直射，遮挡反光物，重新建图。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 71,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d1711a10a0c8badbecd763e8e9fd9aa10d7d90813d5844eb4a458e57ec6b5f64"
+    }
+  },
+  {
+    "id": "307c3ea045115c5645bbf69b02bb1e403a5543ac83302c32bc5bc6d0caf733db",
+    "text": "145. 故障现象：集尘袋安装后无法密封，漏灰；检测：集尘袋是否为原装，安装是否到位，密封件是否完好；修复：更换原装集尘袋，重新安装，检查密封件。\n\n146. 故障现象：拖地时拖布支架摩擦地面，产生异响；检测：支架是否变形，拖布是否安装到位，地面是否有凸起；修复：校正支架，重新安装拖布，清理地面凸起物。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 72,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "307c3ea045115c5645bbf69b02bb1e403a5543ac83302c32bc5bc6d0caf733db"
+    }
+  },
+  {
+    "id": "2a1c4c7bd87e22e120d249ec0535b82c41ec376741c970a2759d809ffa282e5e",
+    "text": "147. 故障现象：机器人工作时电池温度过高，触发保护；检测：是否在高温环境工作，是否长时间连续工作；修复：移至阴凉处冷却，分批次清扫，避免长时间工作。\n\n148. 故障现象：APP无法共享设备给家人；检测：共享权限是否开启，家人账号是否正确，网络是否正常；修复：开启共享权限，核对账号，确保网络通畅。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 73,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2a1c4c7bd87e22e120d249ec0535b82c41ec376741c970a2759d809ffa282e5e"
+    }
+  },
+  {
+    "id": "ea51c448edce238c74a22177c7a7d268a29e275c40aaa407d5c10d6a2f83d7e3",
+    "text": "149. 故障现象：边刷电机工作时发出“嗡嗡”声，不旋转；检测：电机是否卡顿，线路是否松动，电机是否烧毁；修复：清理电机杂物，检查线路，更换烧毁电机。\n\n150. 故障现象：拖地时地面有水泥渣、沙粒，刮伤拖布；检测：是否提前清理地面硬物，是否在装修后未开荒使用；修复：手动清理硬物，开荒后再使用机器人。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 74,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "ea51c448edce238c74a22177c7a7d268a29e275c40aaa407d5c10d6a2f83d7e3"
+    }
+  },
+  {
+    "id": "8e91db5fee37bf35c5fbc52f91a9ff2042cc58b1c621b9df10d27aeee7844c32",
+    "text": "151. 故障现象：机器人无法开机，电池有电；检测：电源按键是否故障，主板是否短路，电机是否卡死；修复：检查电源按键，联系售后检测主板，清理电机杂物。\n\n152. 故障现象：APP清扫记录显示错误（如清扫面积与实际不符）；检测：地图是否准确，定位是否偏差，APP是否缓存过多；修复：重新建图，校准定位，清理APP缓存。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 75,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "8e91db5fee37bf35c5fbc52f91a9ff2042cc58b1c621b9df10d27aeee7844c32"
+    }
+  },
+  {
+    "id": "4b4f433cc5faca41bae9b7a099e9ad94c788ade9a28de5107bdb07061d219e10",
+    "text": "153. 故障现象：拖地时水箱内清水变浑浊过快；检测：地面是否过脏，拖布是否未清洗，是否有污水回流；修复：提前清理地面，清洗拖布，检查污水回流问题。\n\n154. 故障现象：机器人工作时万向轮不转，影响转向；检测：万向轮是否缠绕杂物，轴承是否生锈，是否磨损；修复：清理杂物，滴润滑油，更换磨损万向轮。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 76,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4b4f433cc5faca41bae9b7a099e9ad94c788ade9a28de5107bdb07061d219e10"
+    }
+  },
+  {
+    "id": "b0abc32cbdba2a7310365a0d85f6b759ea5570a0d34f5eba0579cc369894b53f",
+    "text": "155. 故障现象：自动洗拖布机型清洁仓水泵不工作，不出水；检测：水泵是否堵塞，线路是否松动，水泵是否故障；修复：疏通水泵，检查线路，联系售后更换水泵。\n\n156. 故障现象：机器人工作时碰撞后改变清扫方向，漏扫区域；检测：是否开启碰撞后复位功能，避障传感器是否正常；修复：开启复位功能，擦拭传感器。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 77,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b0abc32cbdba2a7310365a0d85f6b759ea5570a0d34f5eba0579cc369894b53f"
+    }
+  },
+  {
+    "id": "7cd4c8e5eae10e30f5e1b39a7981f0710d402350ece88aba4623bb3bebd00559",
+    "text": "157. 故障现象：拖地时拖布发霉，产生异味；检测：拖布是否未晾干存放，是否在潮湿环境使用；修复：更换发霉拖布，清洗后彻底晾干，避免潮湿存放。\n\n158. 故障现象：机器人无法识别WiFi名称（中文名称）；检测：WiFi名称是否含特殊字符，机器人是否支持中文WiFi；修复：修改WiFi名称为英文/数字，重新连接。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 78,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7cd4c8e5eae10e30f5e1b39a7981f0710d402350ece88aba4623bb3bebd00559"
+    }
+  },
+  {
+    "id": "3a083760ac32d587a2785895d7535a4bccade962c615dfa9ea55960281180ad0",
+    "text": "159. 故障现象：主刷清扫时将地毯纤维带出，损坏地毯；检测：主刷是否为地毯专用款，吸力是否过大；修复：更换地毯专用主刷，调小吸力。\n\n160. 故障现象：拖地时机器人在门槛处漏水；检测：水箱是否倾斜，密封圈是否破损，出水量是否过大；修复：调整机器人位置，更换密封圈，调小出水量。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 79,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3a083760ac32d587a2785895d7535a4bccade962c615dfa9ea55960281180ad0"
+    }
+  },
+  {
+    "id": "369c3df197d7a13ee04732b8ed3fae18ce57d074ba67501e8521e82bc3d43f51",
+    "text": "161. 故障现象：机器人工作时主板故障，自动重启；检测：是否长时间连续工作，是否有短路，主板是否老化；修复：暂停工作冷却，排查短路，联系售后检测主板。\n\n162. 故障现象：APP无法修改机器人名称、备注；检测：机器人是否在线，APP是否有缓存，是否为最新版本；修复：确保机器人在线，清理缓存，更新APP。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 80,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "369c3df197d7a13ee04732b8ed3fae18ce57d074ba67501e8521e82bc3d43f51"
+    }
+  },
+  {
+    "id": "df4b89ecea1867a951d85f0cdb7cc538d0dddda8825d18f23592a2f12c940d81",
+    "text": "163. 故障现象：边刷安装后松动，旋转时晃动；检测：卡扣是否断裂，安装是否到位，边刷是否为原装；修复：更换卡扣，重新安装，使用原装边刷。\n\n164. 故障现象：拖地时地面有果汁、油渍残留，无法清理；检测：是否开启多次清扫，清洁液是否为去油款；修复：开启多次清扫，使用专用去油清洁液，手动预处理。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 81,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "df4b89ecea1867a951d85f0cdb7cc538d0dddda8825d18f23592a2f12c940d81"
+    }
+  },
+  {
+    "id": "f477873d0d833c0b1cb63b008bb46991da96c86381a73b7e53f9ab98b78b71db",
+    "text": "165. 故障现象：机器人充电时电池鼓包，有安全隐患；检测：是否过充，电池是否老化，充电适配器是否故障；修复：立即停止充电，更换原装电池和适配器。\n\n166. 故障现象：主刷滚刷仓内壁磨损，漏灰；检测：是否长期清扫硬物，仓壁是否老化；修复：避免清扫硬物，联系售后更换滚刷仓。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 82,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f477873d0d833c0b1cb63b008bb46991da96c86381a73b7e53f9ab98b78b71db"
+    }
+  },
+  {
+    "id": "d3840c6bacbba3134c484d1d52f711a5755ca80d3d8869a5e69db88c915e5201",
+    "text": "167. 故障现象：拖地时机器人无法识别地毯，浸湿地毯；检测：地毯识别传感器是否有灰尘，是否开启地毯识别功能；修复：擦拭传感器，开启地毯识别功能。\n\n168. 故障现象：机器人工作时断连后，重新连接丢失清扫进度；检测：是否开启断点续扫功能，地图是否保存；修复：开启断点续扫，确保地图保存。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 83,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d3840c6bacbba3134c484d1d52f711a5755ca80d3d8869a5e69db88c915e5201"
+    }
+  },
+  {
+    "id": "db42d37ff97679224f4671086eb48b7d99971aca7ea7d8318716771956e2c7d1",
+    "text": "169. 故障现象：尘盒把手断裂，无法取出；检测：是否碰撞导致，把手是否老化；修复：更换尘盒，避免碰撞尘盒把手。\n\n170. 故障现象：自动洗拖布机型清洁仓滤网堵塞，不出水；检测：滤网是否有杂物、毛发，是否破损；修复：清洗滤网，更换破损滤网。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 84,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "db42d37ff97679224f4671086eb48b7d99971aca7ea7d8318716771956e2c7d1"
+    }
+  },
+  {
+    "id": "e9f438bb82e5772c3268cbec9f2a9974282e301f6718cd7bee36c380f512dba7",
+    "text": "171. 故障现象：机器人工作时受蓝牙设备干扰，动作异常；检测：是否有近距离蓝牙设备，机器人是否关闭蓝牙干扰防护；修复：远离蓝牙设备，开启干扰防护功能。\n\n172. 故障现象：拖地时拖布吸收过多水分，地面干燥缓慢；检测：出水量是否过大，拖布是否为吸水性过强款；修复：调小出水量，更换薄款拖布。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 85,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "e9f438bb82e5772c3268cbec9f2a9974282e301f6718cd7bee36c380f512dba7"
+    }
+  },
+  {
+    "id": "7e540da40aaf820e58c67d063bee8e1b96e0259cd3771301836df1533cb3b618",
+    "text": "173. 故障现象：机器人无法在低温环境（＜5℃）开机工作；检测：电池是否低温保护，机身是否结冰；修复：移至室温环境静置30分钟，解冻后充电开机。\n\n174. 故障现象：APP无法查看机器人位置，定位丢失；检测：地图是否完整，传感器是否正常，是否开启定位功能；修复：重新建图，擦拭传感器，开启定位功能。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 86,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7e540da40aaf820e58c67d063bee8e1b96e0259cd3771301836df1533cb3b618"
+    }
+  },
+  {
+    "id": "23a3717a3869af1f59bf1ef7d4cb669c6a19ed7452599d489fbe960955516a2a",
+    "text": "175. 故障现象：边刷刷毛脱落，影响清扫；检测：边刷是否为原装，是否老化，是否碰撞硬物；修复：更换原装边刷，避免碰撞。\n\n176. 故障现象：拖地时地面有洗衣粉残留，产生泡沫；检测：是否误加洗衣粉，清洁液是否为泡沫型；修复：用清水反复拖地，更换无泡沫清洁液。\n\n177. 故障现象：机器人工作时电机轴承异响，吸力正常；检测：轴承是否生锈，是否缺油；修复：滴专用润滑油，无法缓解则更换电机。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 87,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "23a3717a3869af1f59bf1ef7d4cb669c6a19ed7452599d489fbe960955516a2a"
+    }
+  },
+  {
+    "id": "f2b6cfac7def0e3293321ca31bc6d853287be98137409de966e57db9c1cb4659",
+    "text": "178. 故障现象：APP无法设置清扫频次（如每日/每周）；检测：APP是否卡顿，机器人是否在线，是否开启定时功能；修复：重启APP，确保在线，开启定时功能后设置频次。\n\n179. 故障现象：机器人在潮湿环境下，传感器失灵；检测：传感器是否受潮，是否有水渍；修复：用干布擦拭传感器，移至干燥环境使用。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 88,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f2b6cfac7def0e3293321ca31bc6d853287be98137409de966e57db9c1cb4659"
+    }
+  },
+  {
+    "id": "0d60751ac35c4a1e8afd8bbb248e8b3e91830f2d621e70f6e38ff7750b1d806f",
+    "text": "180. 故障现象：集尘款机器人集尘后，尘盒仍有大量灰尘；检测：集尘通道是否堵塞，集尘电机吸力是否不足；修复：疏通通道，联系售后检测电机吸力。\n\n181. 故障现象：机器人工作时突然向一侧偏移，无法直线清扫；检测：驱动轮是否磨损不均，传感器是否被遮挡，地面是否不平；修复：更换驱动轮，擦拭传感器，在平整地面使用。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 89,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0d60751ac35c4a1e8afd8bbb248e8b3e91830f2d621e70f6e38ff7750b1d806f"
+    }
+  },
+  {
+    "id": "188409dbd781c4dad7e04bd2aa26d587c3b6fb15b04967b25279c617582dd865",
+    "text": "182. 故障现象：拖地时水箱内出现异味，污染清洁液；检测：水箱是否长期未清理，清洁液是否过期；修复：清洗水箱，更换新清洁液。\n\n183. 故障现象：机器人无法响应APP的回充指令；检测：是否在清扫中，网络是否正常，充电座是否正常；修复：暂停清扫，检查网络，确保充电座通电无遮挡。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 90,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "188409dbd781c4dad7e04bd2aa26d587c3b6fb15b04967b25279c617582dd865"
+    }
+  },
+  {
+    "id": "997b149914e9b570591c4a5726b50d91af4ebc802ae34c708a68999a4dd57237",
+    "text": "184. 故障现象：主刷胶条与地面贴合不紧密，漏扫灰尘；检测：胶条是否磨损，主刷是否安装到位；修复：更换主刷，重新安装确保贴合。\n\n185. 故障现象：机器人工作时被地毯边缘卡住，无法脱离；检测：地毯边缘是否卷起，机器人是否开启地毯模式；修复：抚平地毯边缘，关闭地毯模式，手动辅助脱离。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 91,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "997b149914e9b570591c4a5726b50d91af4ebc802ae34c708a68999a4dd57237"
+    }
+  },
+  {
+    "id": "5d43e168070d74f2d8313d05db99ca563a7d7153ac31219933a8c5cd7fd42135",
+    "text": "186. 故障现象：拖地时出水量正常，但地面仍干燥，无拖地效果；检测：拖布是否未湿润，拖布是否堵塞出水管；修复：湿润拖布，清理拖布堵塞物。\n\n187. 故障现象：APP账号被盗，机器人被他人控制；检测：账号是否泄露，是否开启双重认证；修复：修改密码，开启双重认证，解绑陌生设备。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 92,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5d43e168070d74f2d8313d05db99ca563a7d7153ac31219933a8c5cd7fd42135"
+    }
+  },
+  {
+    "id": "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032",
+    "text": "188. 故障现象：边刷电机线路破损，通电后短路；检测：线路是否被缠绕物刮伤，是否老化；修复：立即断电，联系售后更换线路，避免触电。\n\n189. 故障现象：拖地时地面有划痕，怀疑拖布夹砂粒；检测：拖布是否有砂粒、硬物，地面是否有尖锐杂物；修复：清理拖布和地面硬物，更换拖布。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 93,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032"
+    }
+  },
+  {
+    "id": "2e23f352a0fecfe90767ecc7bfdf0350a8134101350accda38e4f0e05907642e",
+    "text": "190. 故障现象：机器人充电时指示灯正常，但电池充不满；检测：电池是否老化，充电适配器是否功率不足，是否有过充保护；修复：更换电池，使用原装适配器，校准电池。\n\n191. 故障现象：主刷清扫时将灰尘弹起，而非吸入；检测：吸力是否过低，主刷旋转方向是否错误，吸口是否堵塞；修复：调大吸力，检查主刷安装方向，清理吸口。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 94,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2e23f352a0fecfe90767ecc7bfdf0350a8134101350accda38e4f0e05907642e"
+    }
+  },
+  {
+    "id": "70a5fddcbc3acfa765872ba62cbef7cf4a847b15dfe84bfb4c041c5648573669",
+    "text": "192. 故障现象：拖地时机器人在卫生间门口漏水，污染地板；检测：是否设置卫生间禁拖，水箱是否漏水，地面是否有积水；修复：设置禁拖区，检修水箱，清理积水。\n\n193. 故障现象：机器人工作时内存不足，无法建图；检测：是否存储过多旧地图，是否有缓存垃圾；修复：删除旧地图，清理机器人缓存。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 95,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "70a5fddcbc3acfa765872ba62cbef7cf4a847b15dfe84bfb4c041c5648573669"
+    }
+  },
+  {
+    "id": "f877e5440fd15c92c0d577f2530d29a5b5c55257dc504791e071c6e7d3cb4b9e",
+    "text": "194. 故障现象：边刷旋转时与机身摩擦，产生异响；检测：边刷是否安装过紧，是否变形，机身是否有杂物；修复：调整边刷安装松紧度，更换变形边刷，清理机身杂物。\n\n195. 故障现象：拖地时清洁液与地面材质反应，变色发黄；检测：清洁液是否适配地面材质，是否为劣质产品；修复：停用该清洁液，用清水冲洗地面，更换适配清洁液。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 96,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f877e5440fd15c92c0d577f2530d29a5b5c55257dc504791e071c6e7d3cb4b9e"
+    }
+  },
+  {
+    "id": "69f3ebe18553ee1e770935212485d823cfce57bb5c6b653a58e0391f4d883662",
+    "text": "196. 故障现象：机器人工作时突然停止清扫，自动回充；检测：是否电量不足，是否设置清扫完成自动回充，是否有故障；修复：充满电，调整回充设置，排查故障提示。\n\n197. 故障现象：主刷滚刷仓密封不严，漏灰到机身底部；检测：密封件是否老化、脱落，滚刷仓是否变形；修复：更换密封件，联系售后校正滚刷仓。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 97,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "69f3ebe18553ee1e770935212485d823cfce57bb5c6b653a58e0391f4d883662"
+    }
+  },
+  {
+    "id": "4aa23cb88f6fddd57be1381a9720329b747c81fed5f07ed3b4474f3bfd2a127c",
+    "text": "198. 故障现象：拖地时拖布旋转不均匀，部分区域未拖到；检测：拖布电机是否故障，支架是否松动，地面是否不平；修复：检测电机，紧固支架，在平整地面使用。\n\n199. 故障现象：机器人无法恢复出厂设置，按钮无反应；检测：是否按对复位组合键，是否长按足够时间，主板是否故障；修复：按说明书操作复位，联系售后检测主板。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 98,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4aa23cb88f6fddd57be1381a9720329b747c81fed5f07ed3b4474f3bfd2a127c"
+    }
+  },
+  {
+    "id": "5c8133460cd60b3fafef61c787f590697e65d1d85445738e705f8395259ec81a",
+    "text": "200. 故障现象：所有功能正常，但清扫后地面仍有细小灰尘；检测：滤网是否过脏，吸力是否不足，是否开启精扫模式；修复：清洗/更换滤网，调大吸力，开启精扫模式。",
+    "metadata": {
+      "source": "故障排除.txt",
+      "file_md5": "928c24dbdeeb1c0a109f5620c8bac429",
+      "chunk_index": 99,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5c8133460cd60b3fafef61c787f590697e65d1d85445738e705f8395259ec81a"
+    }
+  },
+  {
+    "id": "726d50746eb7f91470ea6134f6c3e834924aa40d4741ca2fda8bd9e1d4555170",
+    "text": "# 扫地机器人+扫拖一体机器人 维护保养200条（纯保养维度，分通用基础/扫地专属/扫拖一体拖地专属/耗材专项/环境适配/长期存放/故障预防，覆盖全机型日常维护）\n## 通用基础维护（50条）\n1. 每日使用后，用干软布擦拭机器人机身外壳，去除灰尘、水渍，避免污渍附着硬化。\n2. 每次清扫完成，及时清理机身防撞条缝隙的毛发、线头，防止卡扣卡顿影响回弹。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 0,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "726d50746eb7f91470ea6134f6c3e834924aa40d4741ca2fda8bd9e1d4555170"
+    }
+  },
+  {
+    "id": "1ca599c3ea7b5320a40aec938aa1b330ea027c74fbabdd3232b64ad8872d6a8b",
+    "text": "3. 每日检查机器人底部驱动轮、万向轮，用镊子挑出缠绕的毛发、杂物，保证轮组转动顺畅。\n4. 日常使用时，避免机器人碰撞尖锐硬物（如桌角、金属架），防止机身外壳、传感器损坏。\n5. 每天清洁机器人充电触点，用干布擦拭机身和充电座的金属触点，避免氧化导致接触不良。\n6. 机器人工作时，避免用手触碰旋转的主刷、边刷，防止夹伤和配件损坏。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 1,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1ca599c3ea7b5320a40aec938aa1b330ea027c74fbabdd3232b64ad8872d6a8b"
+    }
+  },
+  {
+    "id": "339f3f573a7e41786f35cc7b85678bd3ee7789ea3806dfb99550a6fc75adc037",
+    "text": "7. 每日检查机身底部防跌落、沿边传感器，用干布轻擦表面，无灰尘、水渍遮挡。\n8. 清洁机器人时，全程断开电源，切勿用水直接冲洗机身（防水机型仅可擦拭，不可浸泡）。\n9. 每日清理尘盒卡扣处的杂物，保证尘盒安装到位，避免漏灰、报警。\n10. 每次使用后，将机器人放回充电座，保证随时补电，避免亏电存放。\n11. 每周检查机器人机身螺丝，若有松动及时拧紧，防止配件脱落。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 2,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "339f3f573a7e41786f35cc7b85678bd3ee7789ea3806dfb99550a6fc75adc037"
+    }
+  },
+  {
+    "id": "642b59c77f8db779173bd13d04b235481eddbc53b95ac0c640796ed1bbaede8f",
+    "text": "12. 每周用软毛刷清理机器人散热口，避免灰尘堵塞导致电机过热保护。\n13. 每周轻按防撞条多次，检查回弹是否正常，若卡顿及时拆解清理内部杂物。\n14. 每周擦拭机器人APP连接指示灯、按键，避免灰尘覆盖影响操作和显示。\n15. 每月对万向轮、驱动轮转轴处滴1-2滴专用润滑油，避免生锈、异响（切勿滴多，防止粘灰）。\n16. 每月检查机器人电池仓，确认电池无鼓包、漏液，排线连接牢固无松动。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 3,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "642b59c77f8db779173bd13d04b235481eddbc53b95ac0c640796ed1bbaede8f"
+    }
+  },
+  {
+    "id": "2e75c78b42abc036e8e36468d1d1e6081dbf73cd6dd79876cbc0e6c7cb556cc9",
+    "text": "17. 每月用干布擦拭机器人避障摄像头/传感器，避免灰尘、指纹影响识别精度。\n18. 每月对机器人机身进行一次全面除尘，包括底部、背部、充电口等死角。\n19. 机器人出现轻微异响时，立即停机检查，切勿强行使用导致故障扩大。\n20. 更换任何配件前，务必断开电源，确认配件型号与机型匹配，避免混用。\n21. 避免机器人在高温（＞40℃）、低温（＜0℃）环境下长时间工作，防止电池、电机损坏。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 4,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2e75c78b42abc036e8e36468d1d1e6081dbf73cd6dd79876cbc0e6c7cb556cc9"
+    }
+  },
+  {
+    "id": "39a1d2d38e53c329a5da9b85db6417e97e11f50c1a19b4950fb04795f4e11dfa",
+    "text": "22. 避免机器人接触腐蚀性液体（如酒精、消毒液、洗洁精），防止机身、配件老化。\n23. 机器人工作完成后，若机身沾有油污，用中性洗涤剂稀释后轻擦，再用干布擦干。\n24. 每日检查充电座摆放是否平整，周围无杂物遮挡，保证机器人回充顺畅。\n25. 每周清理充电座红外感应区，用干布擦拭，避免灰尘影响回充信号接收。\n26. 充电座电源线避免挤压、缠绕，每周检查插头、线体无破损，防止短路。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 5,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "39a1d2d38e53c329a5da9b85db6417e97e11f50c1a19b4950fb04795f4e11dfa"
+    }
+  },
+  {
+    "id": "54bb8172e9421e1e0c7c5c1d3f7b90abf8d31f67e127048d36b4c30156a8c32f",
+    "text": "27. 机器人不可长时间在阳光直射处工作/存放，防止外壳褪色、传感器感光异常。\n28. 每月检查机器人主刷、边刷卡扣，确认无断裂、松动，保证配件安装牢固。\n29. 日常移动机器人时，轻拿轻放，切勿拖拽、摔落，防止内部零件移位。\n30. 每周检查机器人尘盒出风口，确保无堵塞，保证吸力正常。\n31. 机器人工作时，若遇到大颗粒垃圾（如石子、瓶盖），及时手动清理，避免卡死机件。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 6,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "54bb8172e9421e1e0c7c5c1d3f7b90abf8d31f67e127048d36b4c30156a8c32f"
+    }
+  },
+  {
+    "id": "b9befff0cafec419534bab0d31d858faaa45c8e6add85cd1d25f2aecbd9c3ace",
+    "text": "32. 每月用软毛刷清理机器人吸口处的杂物，防止吸口堵塞影响吸尘效果。\n33. 每日检查机器人是否有明显划痕、变形，若因碰撞导致变形及时联系售后校正。\n34. 避免在机器人机身粘贴粘性过强的贴纸，拆除时易残留胶渍，腐蚀外壳。\n35. 每周擦拭机器人集尘口（集尘款），保证密封严实，避免漏灰。\n36. 机器人使用时，避免地面有大量积水，防止水渍进入机身内部短路。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 7,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b9befff0cafec419534bab0d31d858faaa45c8e6add85cd1d25f2aecbd9c3ace"
+    }
+  },
+  {
+    "id": "dfd18a99db667a53ee8d6cbac10205ae67866296423c0ba579b76faa58d71830",
+    "text": "37. 每月检查机器人拖地模组接口（扫拖一体），保证无灰尘、杂物，连接顺畅。\n38. 日常使用后，将机器人的清扫模式调至“待机”，减少电量消耗。\n39. 每周检查充电座电源适配器，无发热、异响，避免长时间超负荷工作。\n40. 机器人若不慎沾到宠物粪便，立即用湿巾清理干净，再用中性洗涤剂擦拭，避免滋生细菌。\n41. 每日检查机器人边刷的旋转情况，若卡顿立即停机清理，防止电机烧毁。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 8,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "dfd18a99db667a53ee8d6cbac10205ae67866296423c0ba579b76faa58d71830"
+    }
+  },
+  {
+    "id": "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829",
+    "text": "42. 避免机器人在高落差区域（如楼梯口）工作，即使有防跌落功能，也需做好防护。\n43. 每月对机器人进行一次“空转测试”，无负载开机运行1分钟，检查有无异响、卡顿。\n44. 机器人机身的硅胶配件（如密封圈、防撞条），每周用干布擦拭，避免老化开裂。\n45. 每日清理机器人滚刷仓入口处的杂物，防止进入仓内缠绕主刷。\n46. 避免用硬毛刷、钢丝球清理机器人配件，防止刮伤表面、损坏传感器。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 9,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+    }
+  },
+  {
+    "id": "0c1d11b50ddcc8e9c48cb9c3afe4a9aa7bd01d66dbc7c9e2495dc0f5223f5a2f",
+    "text": "47. 每周检查机器人APP连接状态，确保网络正常，及时接收耗材、故障提醒。\n48. 机器人充电时，保证充电环境通风良好，无易燃、易爆物品。\n49. 每月检查机器人的防缠绕梳齿（若有），确保无变形、断裂，正常梳理毛发。\n50. 日常使用遵循“轻用轻放、及时清理”原则，减少配件磨损，延长整机寿命。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 10,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0c1d11b50ddcc8e9c48cb9c3afe4a9aa7bd01d66dbc7c9e2495dc0f5223f5a2f"
+    }
+  },
+  {
+    "id": "12004389baccad84d10f22a58bc9db849a3bddb4887532c333d65e336257ca9e",
+    "text": "## 扫地功能专属维护（30条）\n1. 每次清扫完成后，立即清理主刷上的毛发、线头，用剪刀剪断缠绕物，切勿强行拉扯。\n2. 每日清理边刷上的灰尘、杂物，保证边刷旋转时能正常将边角灰尘扫入吸口。\n3. 每周拆解主刷滚刷仓，用软毛刷清理仓内的灰尘、毛发，无死角残留。\n4. 主刷使用时若出现“打滑”，检查滚刷胶条是否磨损，及时清洁或更换。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 11,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "12004389baccad84d10f22a58bc9db849a3bddb4887532c333d65e336257ca9e"
+    }
+  },
+  {
+    "id": "060c36437e13f58924b921902a1aafad54f4baed58761b9d77614099437b0bee",
+    "text": "5. 每周清理机器人风道，用软毛刷从尘盒出风口向吸口方向清扫，保证风道通畅。\n6. 集尘款机器人，每日检查集尘通道，无毛发、杂物堵塞，确保集尘顺畅。\n7. 每次清理尘盒后，用干布擦拭尘盒内部，避免灰尘结块，不可用水浸泡（防水尘盒除外）。\n8. 尘盒滤网需与尘盒配套安装，不可缺失，防止灰尘进入电机导致损坏。\n9. 扫地时若吸力下降，优先检查尘盒、滤网、风道是否堵塞，逐一清理后重试。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 12,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "060c36437e13f58924b921902a1aafad54f4baed58761b9d77614099437b0bee"
+    }
+  },
+  {
+    "id": "aa2aa59d373c962d0ab4bfce4bae2e665ea1812857fdba4ccd27d09a3d291c32",
+    "text": "10. 每周检查机器人吸口滚刷（无主刷机型），确保无缠绕、磨损，转动顺畅。\n11. 集尘款机器人，每日检查集尘袋安装是否到位，密封严实，避免漏灰。\n12. 机器人在长毛地毯上清扫后，立即清理主刷上的地毯纤维，防止缠绕硬化。\n13. 每月检查主刷电机的工作状态，运行时无异常发热、异响，如有及时停机。\n14. 清理主刷时，注意保护滚刷两端的轴承，避免进水、进灰导致卡顿。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 13,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "aa2aa59d373c962d0ab4bfce4bae2e665ea1812857fdba4ccd27d09a3d291c32"
+    }
+  },
+  {
+    "id": "abacd604b6ff13fed11a5354cf38f352c1d8421a0369ec6f7a55891cfdfc6c9d",
+    "text": "15. 边刷磨损至刷毛长度＜1cm时，立即更换，避免影响边角清扫效果。\n16. 每周用软毛刷清理机器人的灰尘传感器，避免误判环境灰尘量导致吸力异常。\n17. 集尘款机器人，每周清理集尘座的出风口，无堵塞，保证集尘吸力正常。\n18. 机器人在水泥地、地砖等粗糙地面清扫后，及时清理机身底部的泥沙，防止磨损轮组。\n19. 每次清扫完成，将尘盒内的垃圾倾倒干净，避免长时间存放滋生细菌、产生异味。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 14,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "abacd604b6ff13fed11a5354cf38f352c1d8421a0369ec6f7a55891cfdfc6c9d"
+    }
+  },
+  {
+    "id": "bbd8833ff5f30605764d53e4aa744446f77088208bf55799f7b597fd6a357c76",
+    "text": "20. 每月检查机器人的吸力调节模块，确保各档位吸力切换正常，无卡顿。\n21. 清理毛发时，若主刷有防缠绕设计，利用梳齿快速剥离毛发，提高清理效率。\n22. 机器人若支持“地毯增压”，使用后检查增压模块是否复位，无卡顿、异响。\n23. 每周检查边刷卡扣，确保边刷安装牢固，旋转时无松动、偏移。\n24. 尘盒若有异味，用活性炭包放入尘盒内吸附，或用中性除味剂轻擦，晾干后使用。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 15,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "bbd8833ff5f30605764d53e4aa744446f77088208bf55799f7b597fd6a357c76"
+    }
+  },
+  {
+    "id": "bf343497263c580b5429c5097404d787ae31c89f33da6efdde96916bc45f1a9d",
+    "text": "25. 机器人在有宠物的环境使用后，立即清理主刷、尘盒，避免宠物毛发结块。\n26. 每月拆解机器人的吸口组件，清理内部的细小杂物，保证吸口通畅。\n27. 集尘款机器人，更换集尘袋时，先关闭电源，避免集尘过程中漏灰。\n28. 主刷滚刷若为可拆卸设计，每周拆卸清洗一次（非防水款用干布擦拭），晾干后安装。\n29. 机器人清扫大颗粒垃圾后，立即检查吸口、滚刷仓，无残留，防止卡机。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 16,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "bf343497263c580b5429c5097404d787ae31c89f33da6efdde96916bc45f1a9d"
+    }
+  },
+  {
+    "id": "023d2ea3f7b14ebd72e984735ca425dfaa95a8c95ebc00a676416b0d133e8325",
+    "text": "30. 每月检查机器人的电机散热风扇，无灰尘堵塞，保证电机正常散热。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 17,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "023d2ea3f7b14ebd72e984735ca425dfaa95a8c95ebc00a676416b0d133e8325"
+    }
+  },
+  {
+    "id": "a4858f5732708105a1b1bc49d8af96b4cb2d03fff4ee27db9171b82d427fd347",
+    "text": "## 扫拖一体拖地功能专属维护（40条）\n1. 每次拖地完成后，立即拆卸拖布，用清水冲洗干净，拧干后放在通风处晾干，避免发霉。\n2. 每日清理拖布支架，用软毛刷挑出缠绕的毛发、线头，保证支架干净无杂物。\n3. 每次使用水箱前，检查水箱内无杂质、水垢，加水时用清水，避免自来水直接加注产生水垢。\n4. 拖地完成后，将水箱内剩余的清水排空，用干布擦拭水箱内部和出水口，防止水垢堵塞。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 18,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a4858f5732708105a1b1bc49d8af96b4cb2d03fff4ee27db9171b82d427fd347"
+    }
+  },
+  {
+    "id": "2ae06691e83590d291650f92ecf49cc557e52aed41fbf1ac5b46f1a7e089c361",
+    "text": "5. 每周用柠檬酸溶液（1:50稀释）浸泡水箱10分钟，清理水垢，再用清水冲洗干净，晾干。\n6. 自动洗拖布机型，每次使用后倾倒污水仓，用清水冲洗污水仓和滤网，无污渍残留。\n7. 自动洗拖布机型，每日清理清洁仓的清洁刷，挑出毛发、杂物，保证洗拖布效果。\n8. 拖布支架的转轴处，每月滴1滴专用润滑油，避免生锈、卡顿，确保拖布旋转顺畅。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 19,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "2ae06691e83590d291650f92ecf49cc557e52aed41fbf1ac5b46f1a7e089c361"
+    }
+  },
+  {
+    "id": "cd4b1902356a1486dba9a24272880d4b03bba4d029e78b132066e1ddd0d2eed8",
+    "text": "9. 每次安装拖布前，检查拖布是否干净、无硬化，确保拖地时无二次污染。\n10. 水箱密封圈每周用干布擦拭，检查无老化、开裂、变形，保证水箱密封严实不漏水。\n11. 自动洗拖布机型，每周清理清洁仓的水位传感器，用干布轻擦，避免污渍遮挡导致误判。\n12. 拖地时若出水量异常，立即清理水箱出水口和出水管，用牙签轻轻疏通，避免堵塞。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 20,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "cd4b1902356a1486dba9a24272880d4b03bba4d029e78b132066e1ddd0d2eed8"
+    }
+  },
+  {
+    "id": "1717b8e5444d959f62dae0f27d202ae9f4ecff7a94fc9fec282f74099340be5a",
+    "text": "13. 电动拖布机型，每次使用后检查拖布电机，无异常发热、异响，及时清理电机周围杂物。\n14. 拖布若有异味，用温水+中性洗涤剂浸泡15分钟，刷洗干净后用开水烫一遍，晾干后使用。\n15. 每次安装水箱前，检查机身水箱接口，无灰尘、杂物，保证连接顺畅不漏水。\n16. 自动抬升拖布机型，每日检查抬升模块，确保无卡顿、偏移，拖布抬升、放下正常。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 21,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1717b8e5444d959f62dae0f27d202ae9f4ecff7a94fc9fec282f74099340be5a"
+    }
+  },
+  {
+    "id": "5429737413ef828c3eba82f7f58b6fbe43ace960ee1b456c91bcbc0819d45fca",
+    "text": "17. 一次性拖布使用后立即丢弃，不可重复使用，避免掉毛、堵塞拖地模组。\n18. 每周擦拭拖地模组的底部，去除水渍、污渍，防止滋生细菌、产生异味。\n19. 自动洗拖布机型，每月用除垢剂清理清洁仓的水泵管道，避免水垢堵塞导致不出水。\n20. 水箱添加清洁液时，严格按比例稀释，不可直接加注浓清洁液，防止腐蚀水箱和管道。\n21. 拖地完成后，用干布擦拭机器人机身底部的拖地模组接口，无水渍、灰尘残留。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 22,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5429737413ef828c3eba82f7f58b6fbe43ace960ee1b456c91bcbc0819d45fca"
+    }
+  },
+  {
+    "id": "1da6712799089e9741bd88f72cc1aeccf5470f76fff0697e16e12e2ba1f455a3",
+    "text": "22. 每周检查拖布的粘贴/卡扣设计，确保无松动、脱落，拖布安装牢固。\n23. 自动洗拖布机型，每次使用后清理清洁仓的排水口，无杂物堵塞，保证排水顺畅。\n24. 拖布在使用过程中若出现“掉毛”，立即更换，避免毛絮留在地面，影响清洁效果。\n25. 每月检查水箱的出水阀，确保开合正常，无卡顿、漏水，出水顺畅。\n26. 拖地模组的塑料配件，避免接触高温、腐蚀性液体，防止老化、变形。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 23,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1da6712799089e9741bd88f72cc1aeccf5470f76fff0697e16e12e2ba1f455a3"
+    }
+  },
+  {
+    "id": "f9871e998de90626ee6ff18b53d45c29d169e2ce7c517258a8be1c5bc389d678",
+    "text": "27. 自动洗拖布机型，每周检查污水仓滤网，无堵塞、破损，确保过滤效果，避免污水回流。\n28. 每次拖地前，将拖布轻轻拍打，去除浮灰，再安装使用，避免浮灰污染地面。\n29. 水箱长期不用时，用干布擦拭密封圈，在密封圈处涂一层薄硅胶油，防止老化。\n30. 电动拖布机型，每月检查拖布的旋转速度，确保无变慢、卡顿，如有及时清理或维修。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 24,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f9871e998de90626ee6ff18b53d45c29d169e2ce7c517258a8be1c5bc389d678"
+    }
+  },
+  {
+    "id": "913995a8d97c88b8398f0fb63a24bbb4fec93dcc78c2d48561ee2765f24bae3b",
+    "text": "31. 拖地时若地面出现划痕，立即检查拖布内是否夹杂沙粒、硬物，清理后再使用。\n32. 自动洗拖布机型，每日检查清洁仓的清水加注口，无灰尘、杂物堵塞，加注顺畅。\n33. 每周清理拖布支架上的污渍、水垢，用软毛刷轻刷，避免硬化后难以清理。\n34. 拖地完成后，将拖布支架拆卸下来，放在通风处晾干，避免与机身贴合滋生细菌。\n35. 每月检查拖地模组的电线排线，确保无破损、松动，防止短路、接触不良。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 25,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "913995a8d97c88b8398f0fb63a24bbb4fec93dcc78c2d48561ee2765f24bae3b"
+    }
+  },
+  {
+    "id": "535b724c715229e902e14c849bd1215c6865b56fd90118473652c3b4b21894ad",
+    "text": "36. 水箱若不慎进入杂物，立即排空清水，用镊子将杂物夹出，再用清水冲洗干净。\n37. 自动洗拖布机型，使用后用干布擦拭清洁仓外壳，去除水渍、污渍，保持干净。\n38. 拖布使用3-5次后，用高温蒸汽消毒一次，杀灭细菌、螨虫，尤其适合宠物/婴儿家庭。\n39. 每月检查自动抬升拖布机型的电机，运行时无异常发热，如有及时联系售后检测。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 26,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "535b724c715229e902e14c849bd1215c6865b56fd90118473652c3b4b21894ad"
+    }
+  },
+  {
+    "id": "9195eb36ee234ed6617df7c14800b019c0948119cf90dacce988e4a28890c92c",
+    "text": "40. 拖地模组的所有配件，拆卸清理后需晾干再安装，避免进水导致电机、电路损坏。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 27,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "9195eb36ee234ed6617df7c14800b019c0948119cf90dacce988e4a28890c92c"
+    }
+  },
+  {
+    "id": "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944",
+    "text": "## 耗材专项维护与更换（30条）\n1. HEPA滤网：每周用软毛刷轻刷表面灰尘，每1-2个月用清水冲洗（不可揉搓），阴凉处晾干，3-6个月更换新滤网。\n2. 主刷：普通家庭3-6个月更换，宠物家庭/长毛地毯环境1-3个月更换，出现磨损、变形、开裂立即更换。\n3. 边刷：刷毛磨损至＜1cm、变形或断裂时更换，一般2-3个月更换一次，多尘环境1个月更换。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 28,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+    }
+  },
+  {
+    "id": "c17c66d3ffbdb498a8947765a1a38a430b4f0188f3ddfb0695b0466bbb6bb952",
+    "text": "4. 尘盒滤网（初效）：每日清理表面灰尘，每月用清水冲洗，晾干后使用，6个月更换一次。\n5. 拖布（可水洗）：正常使用3-6个月更换，宠物/重油污环境1-2个月更换，出现硬化、掉毛、破损立即更换。\n6. 水箱密封圈：每6-12个月更换一次，若出现老化、开裂、漏水，无需等待，立即更换。\n7. 集尘袋（集尘款）：普通家庭1-2个月更换，多尘/宠物家庭半个月-1个月更换，集尘量达80%时及时更换。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 29,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c17c66d3ffbdb498a8947765a1a38a430b4f0188f3ddfb0695b0466bbb6bb952"
+    }
+  },
+  {
+    "id": "b6a0ccf20233b759ce4165ea539b3cddf805feb62ebc5880e4424935e7e0ff14",
+    "text": "8. 清洁刷（自动洗拖布款）：每周清理毛发，每月用清水冲洗，3-6个月更换，出现磨损、变形立即更换。\n9. 万向轮/驱动轮：轮面磨损严重、转动卡顿或异响时更换，一般1-2年更换一次，粗糙地面6-12个月更换。\n10. 滚刷胶条（主刷配件）：出现磨损、开裂、脱落时更换，一般与主刷同步更换。\n11. 污水仓滤网（扫拖一体）：每周用清水冲洗，晾干后使用，6个月更换一次，破损立即更换。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 30,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b6a0ccf20233b759ce4165ea539b3cddf805feb62ebc5880e4424935e7e0ff14"
+    }
+  },
+  {
+    "id": "7f59695a5436c5dfd8ad95f320096280bb9626c739f2b3bac565e066a2136035",
+    "text": "12. 电池：正常使用2-3年更换，若续航衰减至原续航50%以下、充不进电或鼓包，立即更换原装电池。\n13. 一次性拖布：单次使用，随用随换，不可重复使用。\n14. 防缠绕梳齿：出现变形、断裂时更换，一般6-12个月检查一次，宠物家庭3个月检查一次。\n15. 充电触点铜片：若出现氧化、生锈，用除锈剂轻擦，无法修复时更换触点配件。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 31,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7f59695a5436c5dfd8ad95f320096280bb9626c739f2b3bac565e066a2136035"
+    }
+  },
+  {
+    "id": "80a5f8152d4774c0926c74decbb51915159395eb3795d897d54d1340a082e566",
+    "text": "16. 拖地模组清洁刷（扫拖一体）：与拖布同步更换，出现磨损、掉毛立即更换。\n17. 风道滤网：每3-6个月清理一次，1-2年更换一次，堵塞严重时提前更换。\n18. 边刷卡扣：出现断裂、松动无法固定边刷时，立即更换同款原装卡扣。\n19. 拖布支架：卡扣断裂、变形或转轴卡顿无法修复时，更换原装支架。\n20. 集尘座滤网（集尘款）：每月清理，每6个月更换一次，破损或堵塞严重时提前更换。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 32,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "80a5f8152d4774c0926c74decbb51915159395eb3795d897d54d1340a082e566"
+    }
+  },
+  {
+    "id": "7ba15c444cd99f0f06b50042fc469495de2874ce816079b3b1fabe12d0951dbe",
+    "text": "21. 吸口滚刷（无主刷机型）：与主刷更换周期一致，3-6个月更换，宠物家庭1-3个月更换。\n22. 水箱出水阀：出现漏水、开合卡顿无法修复时，更换原装出水阀配件。\n23. 防撞条：出现开裂、脱落、回弹异常时，更换原装防撞条，不可用普通胶条替代。\n24. 清洁液：开封后3个月内用完，密封存放于阴凉干燥处，避免阳光直射。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 33,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7ba15c444cd99f0f06b50042fc469495de2874ce816079b3b1fabe12d0951dbe"
+    }
+  },
+  {
+    "id": "1d53c7d8512e0d1466cb6167139d3542581c890bdc124bcda9d88ba28e052419",
+    "text": "25. 润滑油：使用机器人专用润滑油，不可用机油、黄油等替代，防止粘灰、损坏配件。\n26. 拖布粘扣：粘扣粘性下降无法固定拖布时，更换粘扣配件，或直接更换拖布支架。\n27. 机器人脚垫：磨损严重导致机身晃动时，更换脚垫，保证机身工作平稳。\n28. 电源线（充电座）：出现破损、老化、发热时，立即更换原装电源线，不可用非原装线替代。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 34,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1d53c7d8512e0d1466cb6167139d3542581c890bdc124bcda9d88ba28e052419"
+    }
+  },
+  {
+    "id": "1b87afae203b5c6250ad749b0adc3b588a237c1ebd2db4c3a4c215238c1e9398",
+    "text": "29. 洗拖布水泵滤网（扫拖一体）：每周清理，6个月更换一次，堵塞导致不出水时提前更换。\n30. 所有耗材优先选择**原装配件**，非原装配件尺寸、规格不符，易导致设备故障、清洁效果下降。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 35,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1b87afae203b5c6250ad749b0adc3b588a237c1ebd2db4c3a4c215238c1e9398"
+    }
+  },
+  {
+    "id": "a56ca64f1b52c0eb2b5f515b7f6bf8cc07f81a318f49d1fcbe2e0c9be09c512d",
+    "text": "## 环境适配维护（20条）\n1. 木地板环境：拖地时调至低档出水量，使用干拖模式，避免地面积水，每周对机器人轮组进行除尘，防止泥沙磨损地板。\n2. 瓷砖/大理石环境：拖地后及时清理机器人底部水渍，每月对拖布支架进行除垢，防止水垢附着。\n3. 长毛地毯环境：清扫后立即清理主刷、边刷上的地毯纤维，关闭拖地功能，防止拖布浸湿地毯导致发霉。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 36,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a56ca64f1b52c0eb2b5f515b7f6bf8cc07f81a318f49d1fcbe2e0c9be09c512d"
+    }
+  },
+  {
+    "id": "6689b4a7dd9e712fa7375f6772a7f2e12f5b8ff149596eba3c6133e4b792f0b0",
+    "text": "4. 短毛地毯环境：使用地毯增压功能后，检查主刷是否复位，每周清理地毯边缘的灰尘，避免机器人漏扫。\n5. 水泥地/老旧地砖环境：清扫后立即清理机身底部、轮组的泥沙，防止磨损配件，减少拖地频次，避免灰尘结块。\n6. 宠物家庭：每次清扫后全面清理主刷、尘盒、拖布，每周对机器人进行除味消毒，耗材更换周期缩短50%。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 37,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "6689b4a7dd9e712fa7375f6772a7f2e12f5b8ff149596eba3c6133e4b792f0b0"
+    }
+  },
+  {
+    "id": "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268",
+    "text": "7. 有婴儿/小孩的家庭：拖地仅用清水，避免添加清洁液，拖布每次使用后高温消毒，机器人机身每日擦拭。\n8. 多尘/风沙大的环境：每日清理尘盒、滤网，每周更换边刷，关闭拖地功能，防止灰尘与水渍混合结块。\n9. 南方回南天/潮湿环境：减少拖地频次，使用干拖模式，机器人机身、耗材每日晾干，每周对机器人进行除湿处理。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 38,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+    }
+  },
+  {
+    "id": "4cb9df59edad9fe80f726a5afbf11471182457310adc99c12a6ce2d7902789f4",
+    "text": "10. 北方干燥/多灰环境：增大吸力档位，每日清理尘盒，每月对风道、滤网进行深度清洁，拖地时调至中档出水量。\n11. 厨房重油污环境：拖地后立即清理拖布、水箱，用中性洗涤剂清洗拖布，每周对水箱进行除垢，避免油污堵塞。\n12. 卫生间环境：仅进行扫地，不拖地，防止机器人接触积水，清理后擦拭机身底部，确保无水渍。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 39,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4cb9df59edad9fe80f726a5afbf11471182457310adc99c12a6ce2d7902789f4"
+    }
+  },
+  {
+    "id": "cfa1125d2193fb8e4f38644c1ab10c507573ad4846f4e94bffba8fee9fa52f23",
+    "text": "13. 阳台封闭环境：拖地后及时开窗通风，清理机器人轮组的泥沙，避免阳台灰尘与水渍混合。\n14. 复式/多层楼层：为每层楼单独建图，更换楼层使用前，清理机器人底部、传感器，校准扫拖参数。\n15. 有镜面/玻璃家具的环境：清扫前清理机器人避障传感器，避免反光导致建图错乱，每周擦拭传感器。\n16. 家具底部低矮环境：机器人进入后，手动辅助清理死角，每周清理机器人底部传感器，避免灰尘遮挡。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 40,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "cfa1125d2193fb8e4f38644c1ab10c507573ad4846f4e94bffba8fee9fa52f23"
+    }
+  },
+  {
+    "id": "1fb4bb4c88b79ac48c01c4aeb24fe70e3b4dacaec241634aadd395a1e28ab16a",
+    "text": "17. 有门槛/台阶的环境：机器人跨越后，检查轮组、拖地模组是否卡顿，手动辅助清理门槛处的灰尘。\n18. 夏季高温环境：避免机器人在阳光直射处工作，充电环境通风良好，每周检查电池温度，防止过热。\n19. 冬季低温环境：机器人工作前在室温环境静置30分钟，避免电池续航衰减，充电时保证环境温度≥5℃。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 41,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "1fb4bb4c88b79ac48c01c4aeb24fe70e3b4dacaec241634aadd395a1e28ab16a"
+    }
+  },
+  {
+    "id": "3c7fb56eac4f35aa30cf6992939e6752f7feef667c71a68f173469151d4bacc9",
+    "text": "20. 装修后清洁环境：先手动开荒，清理水泥渣、沙粒、尖锐杂物后，再使用机器人，避免卡死机件、刮伤配件。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 42,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3c7fb56eac4f35aa30cf6992939e6752f7feef667c71a68f173469151d4bacc9"
+    }
+  },
+  {
+    "id": "bb287b2416f08ab8eed93570d034f3d0e5031bee13b973b297dcc048d03d99e4",
+    "text": "## 长期存放维护（20条）\n1. 存放前，将机器人完全充满电（电量至80%-90%），避免亏电存放导致电池损坏。\n2. 存放前，全面清理机器人机身、尘盒、滤网、主刷、边刷、拖布等所有配件，无灰尘、污渍残留。\n3. 扫拖一体机器人存放前，排空水箱、污水仓内的所有水分，用干布擦拭干净，晾干后再存放。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 43,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "bb287b2416f08ab8eed93570d034f3d0e5031bee13b973b297dcc048d03d99e4"
+    }
+  },
+  {
+    "id": "b4b7bddf1f9cad6e370f575fdf18f20f32d6c08f21f84b598046a1e153612f89",
+    "text": "4. 拆卸所有可拆卸配件（如拖布、拖布支架、集尘袋、滤网），清洗晾干后单独存放，避免与机身贴合滋生细菌。\n5. 存放前，对机器人电池仓、充电触点、传感器进行一次全面擦拭，保证无灰尘、水渍。\n6. 存放时，将机器人放在**阴凉、干燥、通风**的环境，避免高温、低温、潮湿、阳光直射。\n7. 存放温度控制在5℃-35℃，相对湿度≤60%，远离易燃、易爆、腐蚀性物品。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 44,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b4b7bddf1f9cad6e370f575fdf18f20f32d6c08f21f84b598046a1e153612f89"
+    }
+  },
+  {
+    "id": "7ce2629005a3dfc85defd60c53f5e8c1c55dbc5d38d5910c3fb18fce795f2b57",
+    "text": "8. 存放时，机器人与充电座断开连接，不可长期插电充电，防止电池过充损坏。\n9. 配件单独存放于密封袋中，放入干燥剂，防止受潮、发霉、老化。\n10. 水箱密封圈存放前，涂一层薄硅胶油，放在密封袋中，防止老化开裂。\n11. 长期存放（＞1个月），每1-2个月给机器人补电一次，将电量充至80%-90%，避免电池亏电。\n12. 存放时，机器人机身保持平放，不可倒置、侧放，防止内部零件移位、电池漏液。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 45,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7ce2629005a3dfc85defd60c53f5e8c1c55dbc5d38d5910c3fb18fce795f2b57"
+    }
+  },
+  {
+    "id": "cf27bd4bd54c915b6316b40b11db09a19a3e9499463dc5c8f3e40f360d408c75",
+    "text": "13. 避免机器人在存放过程中被重物挤压，机身外壳、配件防止变形。\n14. 充电座与机器人分开存放，充电座电源线缠绕整齐，插头做好防护，避免进灰。\n15. 长期存放后重新使用前，先检查机器人电池是否鼓包、漏液，机身配件是否松动、老化。\n16. 重新使用前，对机器人所有配件进行一次全面清洗、晾干，更换过期、老化的耗材。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 46,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "cf27bd4bd54c915b6316b40b11db09a19a3e9499463dc5c8f3e40f360d408c75"
+    }
+  },
+  {
+    "id": "10898031ab3f9426590e0e274deb73183dcb34954121f4bfcd92bdd92d944fe7",
+    "text": "17. 重新使用前，将机器人开机空转1-2分钟，检查有无异响、卡顿，测试各项功能是否正常。\n18. 重新使用前，连接充电座充电30分钟，激活电池，校准电量显示。\n19. 重新使用前，删除旧地图，让机器人重新建图，校准扫拖、避障、回充功能。\n20. 若机器人存放于车库、储物间等阴暗环境，存放前对机器人进行一次消毒，存放时放入防虫、防鼠配件。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 47,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "10898031ab3f9426590e0e274deb73183dcb34954121f4bfcd92bdd92d944fe7"
+    }
+  },
+  {
+    "id": "25b201fa5a3bc41e928d643ee9571d2528836fb0311db008627c2fa3d20c907c",
+    "text": "## 故障预防维护（20条）\n1. 定期更新机器人固件和APP，保证系统功能正常，减少软件故障导致的操作异常。\n2. 避免机器人长时间连续工作，大户型分批次清扫，防止电机、电池过热导致故障。\n3. 每次使用前，检查地面是否有尖锐硬物、电线、绳子等，避免卡死机件、缠绕配件。\n4. 严格按机型说明使用，不可超重负载，避免机器人在超出清扫面积的环境工作。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 48,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "25b201fa5a3bc41e928d643ee9571d2528836fb0311db008627c2fa3d20c907c"
+    }
+  },
+  {
+    "id": "939978c36e94ef2a6f23b364e94b17b06cf9f42d775fd5ca7a780253c62df6a1",
+    "text": "5. 充电时遵循“浅充浅放”，避免电池过充、过放，延长电池使用寿命，减少电池故障。\n6. 滤网、尘盒堵塞时及时清理，避免吸力下降导致电机超负荷工作，烧毁电机。\n7. 拖布、水箱漏水时立即停机，清理后再使用，避免水渍进入机身内部导致电路短路。\n8. 机器人出现轻微异响、卡顿时，立即停机检查，切勿强行使用，防止故障扩大。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 49,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "939978c36e94ef2a6f23b364e94b17b06cf9f42d775fd5ca7a780253c62df6a1"
+    }
+  },
+  {
+    "id": "c3481a61e1a185ee4b50899ec142dad1531f17f6bd87dceb32d8dec83a629007",
+    "text": "9. 避免自行拆解机器人内部零件（如电机、主板、电池），故障后联系官方售后维修。\n10. 每月对机器人进行一次全面的功能测试，包括扫拖、避障、回充、定点清扫等，及时发现潜在故障。\n11. 耗材到期及时更换，避免老化、磨损的耗材导致机器人工作异常，损坏其他配件。\n12. 机器人连接WiFi时，仅使用2.4G网络，避免5G网络导致的连接不稳定、功能异常。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 50,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c3481a61e1a185ee4b50899ec142dad1531f17f6bd87dceb32d8dec83a629007"
+    }
+  },
+  {
+    "id": "f241c1fad380f447529ad37d9f9b4859ea3567975bba41cbf546c6d6ec56ea14",
+    "text": "13. 定期清理机器人的缓存（APP端），避免缓存过多导致APP卡顿、指令发送失败。\n14. 避免机器人在潮湿环境下充电，防止充电触点氧化、短路，导致充电故障。\n15. 机器人若不慎进水，立即断开电源，放在通风处晾干，切勿开机，联系售后检测。\n16. 每周检查机器人的排线、电线，无破损、松动，防止短路、接触不良导致的故障。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 51,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f241c1fad380f447529ad37d9f9b4859ea3567975bba41cbf546c6d6ec56ea14"
+    }
+  },
+  {
+    "id": "83e242e78b84512d9b82b678248afef483b0e294a2957ca31e3bea79a57f0ddc",
+    "text": "17. 自动洗拖布机型，避免清洁仓内无水干烧，防止水泵、加热模块（若有）损坏。\n18. 集尘款机器人，避免集尘袋满溢后继续使用，防止灰尘进入电机，导致吸力下降、电机故障。\n19. 机器人回充时，保证充电座周围无遮挡，避免机器人反复尝试回充导致电机、电池损耗。\n20. 建立机器人维护档案，记录耗材更换时间、故障处理情况，定期总结维护经验，提前预防同类故障。",
+    "metadata": {
+      "source": "维护保养.txt",
+      "file_md5": "fc539588792a89ff842cf241cf822de1",
+      "chunk_index": 52,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "83e242e78b84512d9b82b678248afef483b0e294a2957ca31e3bea79a57f0ddc"
+    }
+  },
+  {
+    "id": "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142",
+    "text": "扫地/扫拖一体机器人选购指南200条\n\n1. 选购核心：优先明确使用场景，独居小户型侧重轻便灵活，多口之家带宠物需强化吸力和防缠绕功能。\n\n2. 吸力参数：家用建议选择≥3000Pa吸力机型，地毯场景需≥4000Pa，吸力可调节更适配不同地面。\n\n3. 导航技术：激光导航定位精准、抗干扰强，适合复杂户型；视觉导航性价比高，避免强光环境使用。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 0,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+    }
+  },
+  {
+    "id": "30122daea9dac69d046139931be130c5e63391d0413dc72b0887e43554f26c00",
+    "text": "4. 避障能力：3D结构光避障识别精度优于红外，可有效避开细小杂物，带宠物家庭优先选此配置。\n\n5. 续航时长：小户型（≤80㎡）需≥60分钟，大户型（≥120㎡）建议≥120分钟，支持断点续扫更实用。\n\n6. 水箱容量：清水箱≥300ml、污水箱≥250ml适配大户型，小户型可选择200ml左右容量，减少机身重量。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 1,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "30122daea9dac69d046139931be130c5e63391d0413dc72b0887e43554f26c00"
+    }
+  },
+  {
+    "id": "8a09bab7f4c3aa34057ccfb9c7ead697580073f9dad667e73a2b275b00946daf",
+    "text": "7. 拖布类型：电动旋转拖布清洁力优于静压拖布，顽固污渍场景必备，木地板建议选可抬升拖布款。\n\n8. 集尘功能：懒人首选自动集尘款，集尘袋容量≥2.5L可减少更换频率，注意选择密封防漏灰设计。\n\n9. 自动洗拖布：优先选热风烘干款，避免拖布发霉异味，清洗转速≥150转/分钟清洁更彻底。\n\n10. 品牌选择：一线品牌（科沃斯、石头）品控和售后更完善，小众品牌需确认本地是否有维修网点。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 2,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "8a09bab7f4c3aa34057ccfb9c7ead697580073f9dad667e73a2b275b00946daf"
+    }
+  },
+  {
+    "id": "3666cdd8debd07bbc561e105637f397e0c503683d9c93b48c48ff680c84e058c",
+    "text": "11. 机身高度：床底/沙发底高度≤8cm，需选机身高度≤7.5cm机型，避免无法进入清扫死角。\n\n12. 越障能力：门槛高度≤2cm选越障≥2cm机型，地毯场景需强化驱动轮动力，避免卡困。\n\n13. 过滤系统：HEPA滤网等级≥H13可过滤细小灰尘和过敏原，过敏体质家庭必备，注意滤网是否可水洗。\n\n14. 主刷设计：防缠绕主刷（带硅胶条）适合长发/宠物家庭，无主刷款适合短毛地毯和硬质地面。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 3,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3666cdd8debd07bbc561e105637f397e0c503683d9c93b48c48ff680c84e058c"
+    }
+  },
+  {
+    "id": "7fbea4ea49015c2763a7e7b99acf38404167ddf36bfa4cbb3f33a537fc7c8ab6",
+    "text": "15. 边刷配置：双边刷清扫覆盖率优于单边刷，边角清洁更到位，可调节转速款适配不同地面。\n\n16. APP功能：支持分区清扫、禁区设置、定时任务为基础功能，高阶可选语音控制、多楼层地图。\n\n17. 网络适配：确认支持2.4G/5G双频WiFi，单2.4G机型需确保路由器信号覆盖无死角。\n\n18. 噪音控制：工作噪音≤55dB更适合卧室使用，地毯模式噪音会升高，优先选降噪电机机型。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 4,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7fbea4ea49015c2763a7e7b99acf38404167ddf36bfa4cbb3f33a537fc7c8ab6"
+    }
+  },
+  {
+    "id": "0f0d206bff7b8a32f5395ee528091cc7804d9c4418719fe6ee0b674a1b9caaac",
+    "text": "19. 电池类型：锂电池续航和寿命优于镍镉电池，容量≥5200mAh适配大户型，支持快充功能更便捷。\n\n20. 充电效率：快充模式（2小时内充满）适合频繁使用，普通充电（3-4小时）性价比更高。\n\n21. 材质选择：机身外壳优先ABS耐磨材质，拖布支架选不锈钢防生锈，密封圈选食品级硅胶。\n\n22. 清洁模式：必备自动、沿边、定点模式，高阶可选地毯增压、静音、精扫模式，适配不同场景。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 5,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0f0d206bff7b8a32f5395ee528091cc7804d9c4418719fe6ee0b674a1b9caaac"
+    }
+  },
+  {
+    "id": "a797d7b40fe76184e6f854cf5a65fc55ed29cd53e044981758193baf5d970f3a",
+    "text": "23. 污水箱设计：带浮球感应可防止污水回流，易拆卸清洗款更省心，避免残留异味。\n\n24. 水箱密封：选择双重密封圈设计，防止渗水损坏机身内部零件，试用时可倾斜机身测试。\n\n25. 语音控制：支持小爱同学、天猫精灵等主流语音助手，懒人操作更便捷，确认语音识别精度。\n\n26. 多楼层地图：复式户型必备，可存储≥3张地图，切换楼层时定位精准不跑偏。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 6,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a797d7b40fe76184e6f854cf5a65fc55ed29cd53e044981758193baf5d970f3a"
+    }
+  },
+  {
+    "id": "83f9b27e3183d30e848787597f2be019ec41d0311c3b37f4135933870fff36c9",
+    "text": "27. 童锁功能：有小孩家庭需开启童锁，防止误触操作，确保机身按键和APP均可设置。\n\n28. 售后政策：优先选整机保修≥2年、核心部件（电机、电池）保修≥3年的机型，售后响应时效≤24小时。\n\n29. 配件成本：确认滤网、拖布、边刷等易损件价格，选择通用性强、性价比高的机型，降低长期使用成本。\n\n30. 重量控制：机身重量≤5kg更便于手动搬运，清洁充电座和移动至不同楼层更省力。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 7,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "83f9b27e3183d30e848787597f2be019ec41d0311c3b37f4135933870fff36c9"
+    }
+  },
+  {
+    "id": "b6d2b764e78d0ca46c4ca19630da78c3301a583e1c387ad032f0af8fd143ec71",
+    "text": "31. 地面适配：木地板需选拖布可抬升、出水量可调款，瓷砖地面优先强吸力+旋转拖布组合。\n\n32. 宠物专属：带宠物家庭额外关注防毛发缠绕、除味功能，可选带宠物模式的机型，强化毛发清扫。\n\n33. 粉尘处理：细粉尘多的场景（如装修后）选密封尘盒+高效过滤，避免二次扬尘。\n\n34. 操作难度：长辈使用优先选按键简洁、APP界面直观的机型，避免复杂设置。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 8,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "b6d2b764e78d0ca46c4ca19630da78c3301a583e1c387ad032f0af8fd143ec71"
+    }
+  },
+  {
+    "id": "e8f817828699ce4d9a24718987f02f70b06620110d96e3627f8d26c3df89fc68",
+    "text": "35. 固件更新：支持OTA在线升级，可优化导航算法、新增功能，确保长期使用体验迭代。\n\n36. 充电座设计：充电触点带防氧化涂层，防滑底座避免移位，支持自动回充精准度≥95%。\n\n37. 机身按键：至少配备开机、回充、清扫快捷键，按键反馈清晰，防水设计便于清洁机身。\n\n38. 防跌落功能：底部≥4组防跌落传感器，检测范围广，避免从楼梯、高台坠落损坏。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 9,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "e8f817828699ce4d9a24718987f02f70b06620110d96e3627f8d26c3df89fc68"
+    }
+  },
+  {
+    "id": "5742ba248d4f8bad57b3e437cf0b1a56325a2f723c2b27ae861b43b559975c43",
+    "text": "39. 驱动轮材质：橡胶材质防滑性优于塑料，带纹路设计增强抓地力，适配地毯和湿滑地面。\n\n40. 万向轮设计：可360°旋转无卡顿，带防缠绕盖，避免毛发缠绕影响转向。\n\n41. 清洁覆盖率：选购时可参考实测覆盖率≥98%，避免漏扫大片区域，优先选规划式清扫机型。\n\n42. 出水量调节：至少分3档调节，木地板用低档、瓷砖用中档、顽固污渍用高档，精准适配场景。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 10,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5742ba248d4f8bad57b3e437cf0b1a56325a2f723c2b27ae861b43b559975c43"
+    }
+  },
+  {
+    "id": "975e5f8952e735b679fc34e855f322c6785bc740d5bdda4a7f71c223b8229f54",
+    "text": "43. 清洁液适配：支持添加专用清洁液，避免使用腐蚀性强的清洁剂，部分机型带清洁液自动配比功能。\n\n44. 机身防水：机身防水等级≥IPX4，可应对潮湿地面和轻微洒水，避免进水短路。\n\n45. 散热设计：电机散热孔位置合理，避免被杂物遮挡，长时间工作不发热保护电机寿命。\n\n46. 地图编辑：支持手动绘制清扫区域、删除错误地图，可调整禁区范围，适配复杂户型。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 11,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "975e5f8952e735b679fc34e855f322c6785bc740d5bdda4a7f71c223b8229f54"
+    }
+  },
+  {
+    "id": "a2e526003f75e9bf2f72e100f963e6fdfe4b40331d29e2bb235a72a5bb778bb5",
+    "text": "47. 断点续扫：电量耗尽充电后可恢复清扫进度，避免重复清扫，节省时间和电量。\n\n48. 能耗控制：节能模式下续航可延长30%以上，日常清洁选节能模式，顽固污渍切换强力模式。\n\n49. 外观设计：机身颜色与家居风格适配，简约哑光材质耐脏易清洁，避免高光材质留指纹。\n\n50. 包装保护：开箱检查包装是否完好，配件是否齐全（充电座、电源线、滤网、拖布等），有无磕碰痕迹。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 12,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "a2e526003f75e9bf2f72e100f963e6fdfe4b40331d29e2bb235a72a5bb778bb5"
+    }
+  },
+  {
+    "id": "87421b3bcd55d0f926a4b14c38d1a1a4023a9f0a81b0e2b7b2067b9ae4929e28",
+    "text": "51. 实测体验：条件允许可现场试用，测试导航精准度、避障效果、吸力大小和拖地效果。\n\n52. 口碑参考：优先查看真实用户评价，重点关注续航、避障、售后等长期使用反馈，避开差评集中机型。\n\n53. 价格区间：预算3000元内选基础款（激光导航+旋转拖布），5000元以上可选自动集尘+热风烘干款。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 13,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "87421b3bcd55d0f926a4b14c38d1a1a4023a9f0a81b0e2b7b2067b9ae4929e28"
+    }
+  },
+  {
+    "id": "235ea73fe41c630320bedc3d325b300def6dd6a7137221d3df1a6422077fe673",
+    "text": "54. 促销时机：618、双11等大促节点价格优惠幅度大，部分机型可叠加优惠券和赠品，降低入手成本。\n\n55. 翻新机鉴别：通过序列号查询出厂日期，检查机身螺丝是否有拆卸痕迹，优先选官方渠道购买。\n\n56. 区域清扫：支持自定义区域大小，最小可清扫≤1㎡区域，适合清理局部污渍。\n\n57. 定时清扫：可设置每日固定时间清扫，支持每周循环设置，满足规律清洁需求。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 14,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "235ea73fe41c630320bedc3d325b300def6dd6a7137221d3df1a6422077fe673"
+    }
+  },
+  {
+    "id": "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d",
+    "text": "58. 电量提醒：APP和机身指示灯双重提醒低电量，剩余电量≥20%时自动回充，避免中途停机。\n\n59. 电机类型：无刷电机噪音小、寿命长（≥5000小时），优于有刷电机，优先选择无刷电机机型。\n\n60. 尘盒容量：≥500ml可减少清理频率，宠物家庭建议选≥600ml，密封尘盒防异味扩散。\n\n61. 滤网更换：可水洗滤网更经济环保，建议每月清洗1-2次，不可水洗滤网每3个月更换一次。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 15,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+    }
+  },
+  {
+    "id": "c3048b4c74167dee84c08e26bfd11d9e3ff37fb4f852208dbc8002a85ae425c9",
+    "text": "62. 拖布更换：魔术贴设计便于拆卸更换，拖布材质选超细纤维，吸水强、去污力好，不易掉毛。\n\n63. 边刷寿命：优质边刷使用寿命≥3个月，选择可单独更换单边的机型，避免浪费。\n\n64. 导航算法：优先选SLAM算法机型，建图速度快、精度高，复杂户型不易迷路。\n\n65. 避障范围：3D避障识别距离≥30cm，可提前规避障碍物，减少碰撞和卡困。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 16,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c3048b4c74167dee84c08e26bfd11d9e3ff37fb4f852208dbc8002a85ae425c9"
+    }
+  },
+  {
+    "id": "630621bbc1ffa6175a9f92fcf9d1c41537c9bd883a637f9c2a1e7c9072f8d513",
+    "text": "66. 地毯识别：自动识别地毯并开启增压模式，离开地毯后恢复正常吸力，节省电量。\n\n67. 防缠绕技术：主刷带自动切割毛发功能，适合长发家庭，避免手动拆解清理。\n\n68. 机身接口：预留充电接口便于应急充电，部分机型带USB接口，可临时给其他设备供电。\n\n69. 清洁日志：APP可查看清扫时间、面积、路径，便于了解清洁情况，优化清扫计划。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 17,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "630621bbc1ffa6175a9f92fcf9d1c41537c9bd883a637f9c2a1e7c9072f8d513"
+    }
+  },
+  {
+    "id": "7786967bedde9746373fa75d607aad022be840f09da9ec64cddf4ccca47fc2ea",
+    "text": "70. 故障自检：机身可自动检测故障并在APP提示，便于快速排查问题，减少售后沟通成本。\n\n71. 异地控制：支持远程控制清扫，出差时可开启清扫，回家即可享受干净环境。\n\n72. 多设备联动：可与智能家居设备联动（如智能音箱、摄像头），实现场景化清洁。\n\n73. 机身尺寸：宽度≤35cm便于在家具缝隙中穿梭，长度≤35cm提升转向灵活性。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 18,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "7786967bedde9746373fa75d607aad022be840f09da9ec64cddf4ccca47fc2ea"
+    }
+  },
+  {
+    "id": "d314c780cb3877e2e4cc0a936c336ef5f35e695818ccc6d41b20b506daca3a8f",
+    "text": "74. 充电功率：充电功率≥15W充电速度更快，功率≤10W更节能，根据使用需求选择。\n\n75. 电池循环寿命：≥500次循环后容量衰减≤20%，优质电池可使用2-3年无需更换。\n\n76. 防氧化处理：充电触点、螺丝等金属部件带防氧化处理，延长机身使用寿命，避免生锈。\n\n77. 清洁模式记忆：可记忆上次使用的清洁模式和参数，下次开机直接沿用，无需重复设置。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 19,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d314c780cb3877e2e4cc0a936c336ef5f35e695818ccc6d41b20b506daca3a8f"
+    }
+  },
+  {
+    "id": "3e44a9a457e19436666c7f5946b3be8a2144f2577721bf8b5a56a93db797d7d7",
+    "text": "78. 静音设计：采用降噪风道和减震脚垫，工作时噪音≤50dB，不影响日常休息和办公。\n\n79. 湿拖禁区：可设置湿拖禁区，避免在地毯、木质地板边缘等区域湿拖，防止受潮损坏。\n\n80. 干拖功能：单独开启干拖模式，适合日常除尘，避免湿拖后地面潮湿。\n\n81. 顽固污渍处理：支持定点重复清扫（≥3次），旋转拖布加压设计，轻松去除顽固污渍。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 20,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3e44a9a457e19436666c7f5946b3be8a2144f2577721bf8b5a56a93db797d7d7"
+    }
+  },
+  {
+    "id": "d52dbd2ad0133b36795d7a4f7f4aab4a0017d6ea8f17615daf3e5568f5162147",
+    "text": "82. 机身散热孔：散热孔带防尘网，防止灰尘进入电机，影响散热和使用寿命。\n\n83. 移动速度：清洁速度≥0.3m/s效率更高，支持调速功能，静音模式可降低速度减少噪音。\n\n84. 回充精准度：在复杂环境下回充精准度≥90%，避免找不到充电座导致电量耗尽。\n\n85. 配件收纳：部分机型带配件收纳盒，便于存放滤网、拖布等易损件，整洁不丢失。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 21,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d52dbd2ad0133b36795d7a4f7f4aab4a0017d6ea8f17615daf3e5568f5162147"
+    }
+  },
+  {
+    "id": "5ad87751558c91a6c36abfda38aef2654323efa1f2c50e73654339c41ac6d942",
+    "text": "86. 清洁液容量：清洁液盒容量≥100ml，可使用1-2周，避免频繁添加。\n\n87. 机身指示灯：不同颜色指示灯区分工作、充电、故障状态，直观了解机身情况。\n\n88. 防倾倒设计：机身重心偏低，避免在斜坡或不平整地面倾倒，保护机身和家具。\n\n89. 软件稳定性：APP无频繁卡顿、闪退，连接稳定性≥95%，避免控制失效。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 22,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5ad87751558c91a6c36abfda38aef2654323efa1f2c50e73654339c41ac6d942"
+    }
+  },
+  {
+    "id": "d54c44341e3ad7492c2144b9fa2b381eaba055569658faa87ac487dc6dabd671",
+    "text": "90. 语言支持：APP支持多语言切换，适合外籍人士使用，界面简洁易懂。\n\n91. 灰尘感应：带灰尘感应传感器，可自动检测地面灰尘浓度，调整吸力大小，节能高效。\n\n92. 边角清扫：边刷可伸缩设计，贴近墙角清扫，减少边角清洁死角。\n\n93. 机身防护：边角带防撞缓冲垫，减少碰撞时对机身和家具的损伤。\n\n94. 安装难度：充电座无需复杂安装，通电即可使用，部分机型带定位贴，便于固定位置。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 23,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d54c44341e3ad7492c2144b9fa2b381eaba055569658faa87ac487dc6dabd671"
+    }
+  },
+  {
+    "id": "5c1c8e25fdd019edc41a070e802b32d2cf692d766aeb64930a4193f5fab2007c",
+    "text": "95. 便携性：机身带提手设计，搬运更方便，适合经常移动使用的场景。\n\n96. 水质适配：水箱支持自来水和纯净水，部分机型带水质过滤，避免水垢堵塞管道。\n\n97. 清洁面积：单次清扫面积≥100㎡适配大户型，小户型选择≥60㎡即可满足需求。\n\n98. 电机功率：吸尘电机功率≥300W吸力更足，拖布电机功率≥20W旋转更有力。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 24,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5c1c8e25fdd019edc41a070e802b32d2cf692d766aeb64930a4193f5fab2007c"
+    }
+  },
+  {
+    "id": "08bf22be0440220541772e4edfbacb41b3a9923e069b69d93ad61400d4641ee5",
+    "text": "99. 线缆长度：充电座电源线长度≥1.5m，便于灵活摆放充电位置，避免电源接口不足。\n\n100. 质保范围：明确质保范围，人为损坏（如跌落、进水）不在质保内，购买时可额外购买意外险。\n\n101. 二手保值率：一线品牌机型二手保值率更高，后续更换新机时可减少损失。\n\n102. 清洁顺序：支持自定义清洁顺序（如从里到外、从左到右），适配不同户型清洁习惯。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 25,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "08bf22be0440220541772e4edfbacb41b3a9923e069b69d93ad61400d4641ee5"
+    }
+  },
+  {
+    "id": "96c5282434d7f2ed6f6fb068928dbc31976018d2619ec82eeb6497e5d76490bf",
+    "text": "103. 防毛发缠绕边刷：边刷带硅胶防缠绕条，减少毛发缠绕，清洁更省心。\n\n104. 机身重量分布：重量均匀分布，避免单侧偏重导致移动卡顿或清扫不均。\n\n105. 滤网材质：HEPA滤网选玻璃纤维材质，过滤效果优于无纺布，使用寿命更长。\n\n106. 拖布压力：电动拖布压力≥5N，可增强清洁力，避免拖布轻贴地面清洁不彻底。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 26,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "96c5282434d7f2ed6f6fb068928dbc31976018d2619ec82eeb6497e5d76490bf"
+    }
+  },
+  {
+    "id": "d4e0ce94f781bb60db8297d71dc9a2be5dcdfcfc70614f7f0c82ae1e13418fc4",
+    "text": "107. 集尘电机：自动集尘款电机吸力≥2000Pa，确保尘盒灰尘完全吸入集尘袋。\n\n108. 集尘袋材质：无纺布集尘袋防漏灰、容量大，可降解材质更环保，根据需求选择。\n\n109. 热风烘干温度：自动洗拖布款烘干温度≥50℃，烘干时间≤2小时，避免拖布潮湿发霉。\n\n110. 烘干噪音：热风烘干时噪音≤50dB，避免噪音过大影响生活。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 27,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d4e0ce94f781bb60db8297d71dc9a2be5dcdfcfc70614f7f0c82ae1e13418fc4"
+    }
+  },
+  {
+    "id": "517a07d24d2d2f7ed2852f128a720b6c245e1fbe78fdf98b069ffe5df71b1d62",
+    "text": "111. 导航传感器：激光传感器带防尘盖，避免灰尘遮挡影响定位精准度。\n\n112. 避障传感器数量：≥6组避障传感器，识别范围更广，避障效果更稳定。\n\n113. 机身固件：出厂固件版本稳定，避免购买后频繁更新固件解决bug。\n\n114. 清洁模式切换：可通过机身按键、APP、语音三种方式切换，操作更灵活。\n\n115. 低电量续航：剩余电量≤10%时可续航≥10分钟，确保能返回充电座。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 28,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "517a07d24d2d2f7ed2852f128a720b6c245e1fbe78fdf98b069ffe5df71b1d62"
+    }
+  },
+  {
+    "id": "c494bcee5141373a185ce29286c2b9a1eb8d966c7028bdccdfac31ef53766a43",
+    "text": "116. 电池保护：支持过充、过放、短路保护，延长电池寿命，避免安全隐患。\n\n117. 尘盒拆卸：一键拆卸尘盒，无需工具，清洁更便捷，避免残留灰尘。\n\n118. 拖布支架拆卸：拖布支架可快速拆卸，便于清洗和更换，避免残留污渍。\n\n119. 边刷安装：卡扣式安装边刷，无需螺丝，更换更快捷，避免安装不当损坏转轴。\n\n120. 充电座清洁：充电座表面易清洁，充电触点可擦拭，避免氧化影响充电效果。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 29,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c494bcee5141373a185ce29286c2b9a1eb8d966c7028bdccdfac31ef53766a43"
+    }
+  },
+  {
+    "id": "f6bdf3a25d155c7d73d45dcbb674fcf1d45c3376d0bc1987278acb919493a367",
+    "text": "121. 地面坡度适配：可在≤15°坡度地面正常工作，避免在斜坡上打滑或下滑。\n\n122. 清洁液类型：专用清洁液可增强去污和除味效果，避免使用家用洗洁精损伤拖布和地面。\n\n123. 机身指示灯亮度：指示灯亮度适中，夜间不刺眼，同时能清晰识别状态。\n\n124. 防误触按键：机身按键带防误触设计，避免搬运时误触开启清扫。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 30,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f6bdf3a25d155c7d73d45dcbb674fcf1d45c3376d0bc1987278acb919493a367"
+    }
+  },
+  {
+    "id": "8825be05284444bccc282d4b1f4342403efab138b0aeb756a6d8d9c36c4276ea",
+    "text": "125. 多账号共享：APP支持多账号共享控制，家人可同时操作，权限可设置。\n\n126. 清扫路径可视化：APP实时显示清扫路径，便于查看漏扫区域，手动补充清扫。\n\n127. 电机散热效率：长时间工作（≥2小时）电机温度≤60℃，避免过热保护影响清洁。\n\n128. 驱动轮寿命：驱动轮使用寿命≥1000小时，磨损后可单独更换，无需更换整机。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 31,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "8825be05284444bccc282d4b1f4342403efab138b0aeb756a6d8d9c36c4276ea"
+    }
+  },
+  {
+    "id": "4f047e438fd62ad147474afe918cf5dbf67dbe7ab85c77852d27f6782452cff8",
+    "text": "129. 万向轮寿命：万向轮使用寿命≥800小时，转动灵活无卡顿，定期润滑可延长寿命。\n\n130. 尘盒密封垫：密封垫柔软有弹性，确保尘盒闭合后无漏灰，定期清洁避免老化。\n\n131. 水箱水位显示：透明水箱便于查看水位，部分机型带水位传感器，APP提示加水。\n\n132. 污水箱水位显示：透明污水箱可查看脏污程度，及时倾倒，避免污水溢出。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 32,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4f047e438fd62ad147474afe918cf5dbf67dbe7ab85c77852d27f6782452cff8"
+    }
+  },
+  {
+    "id": "3a76f40bf29f6b550df5126a6a66b5a97e306761ad95636cbee99e4cec49b8a8",
+    "text": "133. 清洁效率：每小时清扫面积≥20㎡，效率更高，适合大面积快速清洁。\n\n134. 地毯深度清洁：支持地毯深度清扫模式，主刷高速旋转+大吸力，去除地毯深层灰尘。\n\n135. 硬质地面清洁：针对瓷砖、大理石等硬质地面，优化拖布转速和出水量，清洁更彻底。\n\n136. 宠物粪便处理：带宠物粪便识别功能，避免碾压扩散，部分机型可自动避开并提示清理。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 33,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3a76f40bf29f6b550df5126a6a66b5a97e306761ad95636cbee99e4cec49b8a8"
+    }
+  },
+  {
+    "id": "0543e5da9e49d8f8cfd995408b4962337e20bcbcc2b863d9e0ca26b3f2d00035",
+    "text": "137. 机身缝隙密封：机身缝隙带密封胶条，防止灰尘和水汽进入内部，保护电路。\n\n138. 按键反馈：机身按键按压反馈清晰，力度适中，避免按压过紧损坏按键。\n\n139. APP推送：支持清洁完成、故障提醒、低电量等推送，及时掌握机身状态。\n\n140. 网络稳定性：WiFi连接稳定，距离路由器≥10米仍可正常控制，无频繁断连。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 34,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0543e5da9e49d8f8cfd995408b4962337e20bcbcc2b863d9e0ca26b3f2d00035"
+    }
+  },
+  {
+    "id": "ad199c65f11b10d811c1e4d25af2ea3efc2a2ec7359ba2c9dac876e00bf7d2a9",
+    "text": "141. 充电座定位：充电座带定位灯，便于机器人在光线较暗环境下找到充电座。\n\n142. 机身材质耐刮性：ABS材质耐刮性强，避免被家具、尖锐杂物刮伤，影响外观。\n\n143. 拖布吸水性：超细纤维拖布吸水率≥300%，快速吸收地面水分，减少水痕。\n\n144. 拖布去污力：拖布可去除地面≥90%污渍，顽固污渍经2-3次擦拭可清除。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 35,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "ad199c65f11b10d811c1e4d25af2ea3efc2a2ec7359ba2c9dac876e00bf7d2a9"
+    }
+  },
+  {
+    "id": "5df1cfeb14898ea72fa72343d627b60e4de63c96e4cb118227284fb8ed1547bd",
+    "text": "145. 主刷转速：主刷转速≥2000转/分钟，转速可调节，适配不同地面和灰尘类型。\n\n146. 边刷转速：边刷转速≥1500转/分钟，确保边角灰尘被清扫干净，不残留。\n\n147. 集尘频率：自动集尘款每清扫1-2次自动集尘，避免尘盒满溢影响清洁。\n\n148. 集尘噪音：自动集尘时噪音≤60dB，避免噪音过大影响生活。\n\n149. 烘干效果：拖布烘干后含水率≤10%，避免潮湿滋生细菌和异味。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 36,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "5df1cfeb14898ea72fa72343d627b60e4de63c96e4cb118227284fb8ed1547bd"
+    }
+  },
+  {
+    "id": "d8e08183d1ce4befed676a77e2b0ca99d0fefa66f4358950b0e2d51390d54270",
+    "text": "150. 固件升级提醒：APP提示固件更新，可选择自动或手动升级，优化使用体验。\n\n151. 清扫模式切换速度：模式切换响应时间≤2秒，操作流畅无延迟。\n\n152. 定位误差：导航定位误差≤5cm，确保清扫路径精准，无重复和漏扫。\n\n153. 避障误差：避障识别误差≤3cm，避免误判碰撞或过度避让漏扫。\n\n154. 电池充电循环：满充满放一次为一个循环，优质电池循环寿命≥800次。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 37,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "d8e08183d1ce4befed676a77e2b0ca99d0fefa66f4358950b0e2d51390d54270"
+    }
+  },
+  {
+    "id": "c7ad28569e1c9a65d26bc7f95135ac8a1292f8bb3c56fee896fadefad356d7ea",
+    "text": "155. 电机启动噪音：电机启动时噪音≤55dB，避免突然噪音惊吓家人和宠物。\n\n156. 机身振动：工作时机身振动≤0.5mm，避免振动过大导致移位或损坏家具。\n\n157. 清洁液残留：拖布清洁后无清洁液残留，避免地面发黏，影响行走体验。\n\n158. 尘盒异味：密封尘盒+活性炭滤网可吸附异味，避免灰尘异味扩散。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 38,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c7ad28569e1c9a65d26bc7f95135ac8a1292f8bb3c56fee896fadefad356d7ea"
+    }
+  },
+  {
+    "id": "3daca91664c710668ffaa51181b554c49c7ac61d0ab6ef2fae77ac576f6b9ea9",
+    "text": "159. 边刷材质：尼龙+硅胶混合材质边刷，耐磨且不易变形，清洁效果优于纯尼龙边刷。\n\n160. 主刷材质：橡胶+尼龙组合主刷，防缠绕且去污力强，适配不同地面。\n\n161. 充电座占地面积：充电座尺寸≤30cm×20cm，节省空间，便于摆放。\n\n162. 机身底部设计：底部平整无凸起，避免勾住地毯边缘或电线。\n\n163. 防毛发缠绕电机：电机带防毛发缠绕设计，减少毛发进入电机影响运转。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 39,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "3daca91664c710668ffaa51181b554c49c7ac61d0ab6ef2fae77ac576f6b9ea9"
+    }
+  },
+  {
+    "id": "4f4a8188315b7ba989067d1f43791e5bbe4055cefcfe615dde3b4a53209eab58",
+    "text": "164. 清洁日志保存：APP保存近30天清扫日志，便于查看清洁记录和统计。\n\n165. 故障代码查询：APP提供故障代码查询和解决方案，简单故障可自行排查。\n\n166. 远程诊断：售后可通过APP远程诊断故障，无需上门即可解决部分问题。\n\n167. 配件兼容性：易损件与同品牌多款机型兼容，购买更方便，成本更低。\n\n168. 机身颜色耐脏性：深色机身（黑色、灰色）耐脏性优于浅色，避免明显污渍。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 40,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "4f4a8188315b7ba989067d1f43791e5bbe4055cefcfe615dde3b4a53209eab58"
+    }
+  },
+  {
+    "id": "f8a732e8ff3e0a0b80a9cfd4d1f9834c40620b9400dddf87a47f465df89cc0fe",
+    "text": "169. 拖布烘干功率：烘干功率≥30W，烘干速度快，能耗合理。\n\n170. 集尘袋更换：集尘袋带撕拉设计，更换时无灰尘溢出，清洁卫生。\n\n171. 导航避障协同：导航与避障功能协同工作，遇到障碍物时快速调整路径，不影响清扫效率。\n\n172. 低噪音模式：低噪音模式下噪音≤45dB，适合夜间或婴儿休息时使用。\n\n173. 强力模式：强力模式吸力提升50%以上，适合处理顽固污渍和深层灰尘。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 41,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "f8a732e8ff3e0a0b80a9cfd4d1f9834c40620b9400dddf87a47f465df89cc0fe"
+    }
+  },
+  {
+    "id": "aec278ca96711a3c5e8eec5550e2fae3cfdcf2ff9363576cff73926054c8474e",
+    "text": "174. 机身防水等级：IPX5级防水可应对泼溅水，适合卫生间门口等潮湿区域清洁。\n\n175. 充电座防水：充电座防水等级≥IPX3，避免潮湿环境短路。\n\n176. 电机保护：电机带过热、过载保护，避免长时间高负荷工作损坏。\n\n177. 尘盒过滤层数：≥3层过滤（初效+HEPA+活性炭），过滤效果更彻底，减少二次扬尘。\n\n178. 拖布固定方式：魔术贴+卡扣双重固定，避免拖地时拖布脱落。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 42,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "aec278ca96711a3c5e8eec5550e2fae3cfdcf2ff9363576cff73926054c8474e"
+    }
+  },
+  {
+    "id": "20b5dce877063188a87eb732607ec5c008188ace24181053071ccba77cda2512",
+    "text": "179. 边刷高度调节：边刷高度可调节，适配不同地面高度，避免刮伤地面。\n\n180. 主刷高度调节：主刷高度自动调节，根据地面材质切换，保护木地板不被刮伤。\n\n181. 清扫预约：可预约未来7天清扫计划，每日不同时间、模式均可设置。\n\n182. 临时暂停：支持临时暂停清扫，恢复后继续原路径清扫，无需重新开始。\n\n183. 机身自检：开机自动自检，检测电机、传感器、电池等部件是否正常，异常提示。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 43,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "20b5dce877063188a87eb732607ec5c008188ace24181053071ccba77cda2512"
+    }
+  },
+  {
+    "id": "c508f7a4b90bfb9bced62a225c39e0fdf745d04967f7011847c456510590dee6",
+    "text": "184. 灰尘盒警示：尘盒满溢时APP和机身指示灯双重警示，及时清理。\n\n185. 污水盒警示：污水盒满溢时自动停止湿拖，避免污水溢出污染地面。\n\n186. 拖布清洁提醒：拖布使用≥3次后APP提醒清洗，保持清洁效果。\n\n187. 滤网清洁提醒：滤网使用≥1个月APP提醒清洁或更换，确保过滤效果。\n\n188. 边刷清洁提醒：边刷使用≥2个月APP提醒清洁或更换，避免毛发缠绕影响效果。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 44,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c508f7a4b90bfb9bced62a225c39e0fdf745d04967f7011847c456510590dee6"
+    }
+  },
+  {
+    "id": "fd33758cc27a1fc3fe6e2c9fc2cd581089696da9437b6d5a29475f7d2cecf68b",
+    "text": "189. 机身清洁难度：机身表面光滑无死角，用湿抹布即可清洁，无残留污渍。\n\n190. 充电座清洁难度：充电座无复杂结构，擦拭即可清洁，避免灰尘堆积影响充电。\n\n191. 多模式组合：支持干扫+湿拖组合模式，一次完成除尘和拖地，高效便捷。\n\n192. 单独吸尘模式：可关闭湿拖功能，单独开启吸尘，适合干燥天气清洁。\n\n193. 单独湿拖模式：可关闭吸尘功能，单独开启湿拖，适合二次清洁或抛光地面。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 45,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "fd33758cc27a1fc3fe6e2c9fc2cd581089696da9437b6d5a29475f7d2cecf68b"
+    }
+  },
+  {
+    "id": "0e87c3c0773b373468cdb68a0885e2efd592b5af9d875b966d1c1a253d6090b5",
+    "text": "194. 语音反馈：执行指令后有语音反馈，确认操作成功，盲人用户也可使用。\n\n195. 场景模式：预设客厅、卧室、厨房等场景模式，一键切换适配不同区域清洁需求。\n\n196. 能耗显示：APP显示实时能耗和累计能耗，了解使用成本，优化清洁计划。\n\n197. 机身耐用性：正常使用情况下机身寿命≥5年，核心部件寿命≥8年。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 46,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "0e87c3c0773b373468cdb68a0885e2efd592b5af9d875b966d1c1a253d6090b5"
+    }
+  },
+  {
+    "id": "c0d33551a070475990242952332d5b8cf7f723cd20810169bef92853483550fd",
+    "text": "198. 售后配件供应：售后配件供应周期≥5年，避免机型淘汰后无法购买易损件。\n\n199. 个性化设置：可自定义吸力、出水量、清扫速度等参数，适配个人清洁习惯。\n\n200. 综合性价比：结合价格、性能、售后、配件成本综合评估，不盲目追求高价，选择适配自身需求的机型。",
+    "metadata": {
+      "source": "选购指南.txt",
+      "file_md5": "94bd6c0b4283b8524f4e8dfc5b72f8ab",
+      "chunk_index": 47,
+      "parser_profile": "3c8d2b60ba0c56bc",
+      "eval_id": "c0d33551a070475990242952332d5b8cf7f723cd20810169bef92853483550fd"
+    }
+  }
+]

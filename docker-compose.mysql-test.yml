@@ -1,0 +1,20 @@
+# 只创建专用测试库；3308绑定本机，不复用或清空已有3306数据库。
+services:
+  memory-test-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: agent_memory_test_cache
+      MYSQL_USER: tester
+      MYSQL_PASSWORD: local-test-only
+      MYSQL_ROOT_PASSWORD: local-root-test-only
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - memory_mysql_test_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  memory_mysql_test_data:

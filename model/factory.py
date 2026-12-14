@@ -22,12 +22,17 @@ class ChatModelFactory(BaseModelFactory):
         """读取 rag.yml 模型名和环境中的凭据/地址，返回 OpenAI 兼容聊天客户端。
 
         模块底部创建 chat_model，供 Agent、摘要和 JSON 提取器复用；调用对象后才发起推理。
+        timeout按秒限制单次HTTP等待，max_retries限制SDK额外重试次数；超过上限仍向上抛错。
+        这里只重试模型请求，不重跑整轮聊天或工具业务，外层服务另有整轮截止时间。
         """
         # 🚨 换成 ChatOpenAI
         return ChatOpenAI(
             model=rag_conf["chat_model_name"],
             api_key=os.getenv("DASHSCOPE_API_KEY"),
-            base_url=os.getenv("DASHSCOPE_BASE_URL")
+            base_url=os.getenv("DASHSCOPE_BASE_URL"),
+            # 沿用SDK的暂时性错误判断与退避，不在工具外再叠加一套相同重试。
+            timeout=rag_conf.get("chat_timeout_seconds", 20),
+            max_retries=rag_conf.get("chat_max_retries", 2),
         )
 
 class EmbeddingsFactory(BaseModelFactory):

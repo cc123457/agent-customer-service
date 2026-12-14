@@ -1,0 +1,1625 @@
+{
+  "date": "2026-11-28",
+  "status": "verified",
+  "regression": {
+    "tests": 384,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 383
+  },
+  "production_claim": false,
+  "model_calls": 0,
+  "default_fact_cache_enabled": false,
+  "code_size": {
+    "old_core_lines": 854,
+    "new_core_lines": 215,
+    "scope": [
+      "memory/fact_cache.py",
+      "memory/fact_cache_directory.py",
+      "db/cache_registry.py"
+    ]
+  },
+  "aggregation": "各模式三轮读取P95的中位数，不是合并样本P95；全部单轮与阶段原始结果保留。",
+  "interpretation": "MySQL/SQLite热点暖读更快且SELECT减半；冷读更慢，SQLite混合负载不稳定。未测CPU、磁盘、实际用户流量或费用。",
+  "aggregate": {
+    "sqlite": {
+      "sql_only": {
+        "cold": {
+          "median_of_run_p95_ms": 14.3887,
+          "run_p95_ms": [
+            16.1567,
+            14.3887,
+            14.2746
+          ],
+          "sql_selects": [
+            128,
+            128,
+            128
+          ],
+          "correct": 96,
+          "operations": 96
+        },
+        "warm": {
+          "median_of_run_p95_ms": 14.2265,
+          "run_p95_ms": [
+            14.8128,
+            14.2265,
+            13.9917
+          ],
+          "sql_selects": [
+            1920,
+            1920,
+            1920
+          ],
+          "correct": 1440,
+          "operations": 1440
+        },
+        "mixed": {
+          "median_of_run_p95_ms": 50.1204,
+          "run_p95_ms": [
+            50.1204,
+            48.4215,
+            64.2581
+          ],
+          "sql_selects": [
+            3140,
+            3140,
+            3140
+          ],
+          "correct": 1536,
+          "operations": 1536
+        }
+      },
+      "cache_aside": {
+        "cold": {
+          "median_of_run_p95_ms": 22.4515,
+          "run_p95_ms": [
+            45.4574,
+            22.4316,
+            22.4515
+          ],
+          "sql_selects": [
+            128,
+            128,
+            128
+          ],
+          "correct": 96,
+          "operations": 96
+        },
+        "warm": {
+          "median_of_run_p95_ms": 8.1861,
+          "run_p95_ms": [
+            8.1873,
+            7.7647,
+            8.1861
+          ],
+          "sql_selects": [
+            960,
+            960,
+            960
+          ],
+          "correct": 1440,
+          "operations": 1440
+        },
+        "mixed": {
+          "median_of_run_p95_ms": 58.484,
+          "run_p95_ms": [
+            58.484,
+            47.8366,
+            60.6113
+          ],
+          "sql_selects": [
+            2272,
+            2272,
+            2272
+          ],
+          "correct": 1536,
+          "operations": 1536
+        }
+      }
+    },
+    "mysql": {
+      "sql_only": {
+        "cold": {
+          "median_of_run_p95_ms": 32.0403,
+          "run_p95_ms": [
+            30.3696,
+            33.2594,
+            32.0403
+          ],
+          "sql_selects": [
+            128,
+            128,
+            128
+          ],
+          "correct": 96,
+          "operations": 96
+        },
+        "warm": {
+          "median_of_run_p95_ms": 27.6046,
+          "run_p95_ms": [
+            28.5674,
+            26.7567,
+            27.6046
+          ],
+          "sql_selects": [
+            1920,
+            1920,
+            1920
+          ],
+          "correct": 1440,
+          "operations": 1440
+        },
+        "mixed": {
+          "median_of_run_p95_ms": 15.7452,
+          "run_p95_ms": [
+            14.7605,
+            15.7625,
+            15.7452
+          ],
+          "sql_selects": [
+            3140,
+            3140,
+            3140
+          ],
+          "correct": 1536,
+          "operations": 1536
+        }
+      },
+      "cache_aside": {
+        "cold": {
+          "median_of_run_p95_ms": 42.3868,
+          "run_p95_ms": [
+            54.4909,
+            32.7779,
+            42.3868
+          ],
+          "sql_selects": [
+            128,
+            128,
+            128
+          ],
+          "correct": 96,
+          "operations": 96
+        },
+        "warm": {
+          "median_of_run_p95_ms": 12.4906,
+          "run_p95_ms": [
+            14.3099,
+            11.5206,
+            12.4906
+          ],
+          "sql_selects": [
+            960,
+            960,
+            960
+          ],
+          "correct": 1440,
+          "operations": 1440
+        },
+        "mixed": {
+          "median_of_run_p95_ms": 11.6114,
+          "run_p95_ms": [
+            11.6114,
+            11.562,
+            12.2714
+          ],
+          "sql_selects": [
+            2272,
+            2272,
+            2272
+          ],
+          "correct": 1536,
+          "operations": 1536
+        }
+      }
+    },
+    "mysql-scale": {
+      "sql_only": {
+        "cold": {
+          "median_of_run_p95_ms": 59.7068,
+          "run_p95_ms": [
+            62.1158,
+            59.7068,
+            55.1169
+          ],
+          "sql_selects": [
+            512,
+            512,
+            512
+          ],
+          "correct": 384,
+          "operations": 384
+        },
+        "warm": {
+          "median_of_run_p95_ms": 55.7595,
+          "run_p95_ms": [
+            55.7595,
+            58.9692,
+            54.1153
+          ],
+          "sql_selects": [
+            3584,
+            3584,
+            3584
+          ],
+          "correct": 2688,
+          "operations": 2688
+        },
+        "mixed": {
+          "median_of_run_p95_ms": 38.5921,
+          "run_p95_ms": [
+            37.6913,
+            38.5921,
+            41.2069
+          ],
+          "sql_selects": [
+            6259,
+            6259,
+            6259
+          ],
+          "correct": 3072,
+          "operations": 3072
+        }
+      },
+      "cache_aside": {
+        "cold": {
+          "median_of_run_p95_ms": 94.4916,
+          "run_p95_ms": [
+            110.09,
+            92.1728,
+            94.4916
+          ],
+          "sql_selects": [
+            512,
+            512,
+            512
+          ],
+          "correct": 384,
+          "operations": 384
+        },
+        "warm": {
+          "median_of_run_p95_ms": 29.3497,
+          "run_p95_ms": [
+            29.3497,
+            31.151,
+            28.9495
+          ],
+          "sql_selects": [
+            1792,
+            1792,
+            1792
+          ],
+          "correct": 2688,
+          "operations": 2688
+        },
+        "mixed": {
+          "median_of_run_p95_ms": 24.6988,
+          "run_p95_ms": [
+            22.6965,
+            24.6988,
+            26.3277
+          ],
+          "sql_selects": [
+            4520,
+            4520,
+            4520
+          ],
+          "correct": 3072,
+          "operations": 3072
+        }
+      }
+    }
+  },
+  "benchmark": {
+    "sqlite": {
+      "created_at": "2026-11-28T15:00:27.003874+00:00",
+      "status": "completed",
+      "run_id": "a587247064464791b9b13098d5491eda",
+      "workload": {
+        "users": 32,
+        "workers": 8,
+        "operations": 512,
+        "rounds": 3,
+        "hot_access_fraction": 0.8,
+        "hot_user_fraction": 0.1,
+        "mixed_write_fraction": 0.1
+      },
+      "source_sha256": {
+        "memory/fact_cache.py": "982cf1aa67084349da43eb96cda3c97e38846e672e225dc154c6d1aeb54f578b",
+        "db/memory_repository.py": "fcf64b77166911cb26928d061a87c8f78024530f4c979cb42e5267026ecd75bc",
+        "db/fact_cache_outbox.py": "c0a4689d3c5f5c2378c13e760262cb601550f9ba3ad00521f11132bfba055120",
+        "scripts/benchmark_fact_cache.py": "50924a38a0f8e0076cf646ad9f8ddefe1b31c3752ff4ca7744e9b000560cb0c8"
+      },
+      "results": [
+        {
+          "round": 1,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 11.4094,
+              "read_p95_ms": 16.1567,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.05054650001693517,
+              "operations_per_second": 633.0804306782601
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 1920,
+              "fact_selects": 480,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 11.133,
+              "read_p95_ms": 14.8128,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.6845438999589533,
+              "operations_per_second": 701.1968115248443
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 3140,
+              "fact_selects": 616,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.0596,
+              "read_p95_ms": 50.1204,
+              "write_p95_ms": 111.8156,
+              "writes": 52,
+              "wall_seconds": 3.0043010999215767,
+              "operations_per_second": 170.42233217348456
+            }
+          }
+        },
+        {
+          "round": 1,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 32,
+                "sql_loads": 32,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 15.2989,
+              "read_p95_ms": 45.4574,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.08351700007915497,
+              "operations_per_second": 383.1555248592662
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 960,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 480,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.9145,
+              "read_p95_ms": 8.1873,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.3193334999959916,
+              "operations_per_second": 1503.130739512219
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 2272,
+              "fact_selects": 156,
+              "cache": {
+                "hits": 460,
+                "misses": 52,
+                "sql_loads": 52,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 2.1067,
+              "read_p95_ms": 58.484,
+              "write_p95_ms": 170.5651,
+              "writes": 52,
+              "wall_seconds": 3.511359900003299,
+              "operations_per_second": 145.81245289026594
+            }
+          }
+        },
+        {
+          "round": 2,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 32,
+                "sql_loads": 32,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 15.3106,
+              "read_p95_ms": 22.4316,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.06717649998608977,
+              "operations_per_second": 476.357059486967
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 960,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 480,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.8383,
+              "read_p95_ms": 7.7647,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.3101850999519229,
+              "operations_per_second": 1547.4631117819572
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 2272,
+              "fact_selects": 156,
+              "cache": {
+                "hits": 460,
+                "misses": 52,
+                "sql_loads": 52,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 2.4573,
+              "read_p95_ms": 47.8366,
+              "write_p95_ms": 149.0822,
+              "writes": 52,
+              "wall_seconds": 3.2925418000668287,
+              "operations_per_second": 155.5029612652474
+            }
+          }
+        },
+        {
+          "round": 2,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 11.036,
+              "read_p95_ms": 14.3887,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.050573799991980195,
+              "operations_per_second": 632.7386908848938
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 1920,
+              "fact_selects": 480,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 11.0065,
+              "read_p95_ms": 14.2265,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.6726114000193775,
+              "operations_per_second": 713.6364325465961
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 3140,
+              "fact_selects": 616,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.3172,
+              "read_p95_ms": 48.4215,
+              "write_p95_ms": 126.8456,
+              "writes": 52,
+              "wall_seconds": 3.140653199981898,
+              "operations_per_second": 163.02341181858316
+            }
+          }
+        },
+        {
+          "round": 3,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 10.7963,
+              "read_p95_ms": 14.2746,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.048225299920886755,
+              "operations_per_second": 663.5521199970921
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 1920,
+              "fact_selects": 480,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 10.7643,
+              "read_p95_ms": 13.9917,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.6594146999996156,
+              "operations_per_second": 727.9182584195952
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 3140,
+              "fact_selects": 616,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.2101,
+              "read_p95_ms": 64.2581,
+              "write_p95_ms": 168.8248,
+              "writes": 52,
+              "wall_seconds": 3.5812232999596745,
+              "operations_per_second": 142.96790708520334
+            }
+          }
+        },
+        {
+          "round": 3,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 32,
+                "sql_loads": 32,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 14.2684,
+              "read_p95_ms": 22.4515,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.06607390008866787,
+              "operations_per_second": 484.30620800433456
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 960,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 480,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.7861,
+              "read_p95_ms": 8.1861,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.309854399994947,
+              "operations_per_second": 1549.1146809850939
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 2272,
+              "fact_selects": 156,
+              "cache": {
+                "hits": 460,
+                "misses": 52,
+                "sql_loads": 52,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 2.5712,
+              "read_p95_ms": 60.6113,
+              "write_p95_ms": 175.9769,
+              "writes": 52,
+              "wall_seconds": 3.7295864999759942,
+              "operations_per_second": 137.2806341945134
+            }
+          }
+        }
+      ],
+      "limitations": [
+        "本机合成仓库读取，非聊天端到端耗时、线上命中率或最大容量。",
+        "冷读指结果缓存为空；数据库连接池及系统缓冲可能已暖。",
+        "读取计时不含线程排队、结果校验；混合写另计，阶段吞吐含全部操作。",
+        "暖读和混合阶段按80%请求访问10%用户生成热点，顺序轮间交替。",
+        "混合阶段同用户操作串行以核对答案，不能据此推断同用户并发容量。",
+        "SQL计数来自游标事件；混合阶段包含写事务SELECT，不测CPU、磁盘或账单。",
+        "不请求模型或Embedding；保留合成SQL记录，仅清理本次Redis随机前缀。"
+      ],
+      "database": {
+        "backend": "sqlite",
+        "server_version": [
+          3,
+          53,
+          1
+        ]
+      },
+      "own_redis_keys_cleaned": true
+    },
+    "mysql": {
+      "created_at": "2026-11-28T15:01:47.222718+00:00",
+      "status": "completed",
+      "run_id": "0bebdf362b414709888b8b20777066f7",
+      "workload": {
+        "users": 32,
+        "workers": 8,
+        "operations": 512,
+        "rounds": 3,
+        "hot_access_fraction": 0.8,
+        "hot_user_fraction": 0.1,
+        "mixed_write_fraction": 0.1
+      },
+      "source_sha256": {
+        "memory/fact_cache.py": "982cf1aa67084349da43eb96cda3c97e38846e672e225dc154c6d1aeb54f578b",
+        "db/memory_repository.py": "fcf64b77166911cb26928d061a87c8f78024530f4c979cb42e5267026ecd75bc",
+        "db/fact_cache_outbox.py": "c0a4689d3c5f5c2378c13e760262cb601550f9ba3ad00521f11132bfba055120",
+        "scripts/benchmark_fact_cache.py": "50924a38a0f8e0076cf646ad9f8ddefe1b31c3752ff4ca7744e9b000560cb0c8"
+      },
+      "results": [
+        {
+          "round": 1,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 23.1474,
+              "read_p95_ms": 30.3696,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.09974530001636595,
+              "operations_per_second": 320.81712115507725
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 1920,
+              "fact_selects": 480,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 23.5911,
+              "read_p95_ms": 28.5674,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 1.4346551999915391,
+              "operations_per_second": 334.57516482206375
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 3140,
+              "fact_selects": 616,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 10.4644,
+              "read_p95_ms": 14.7605,
+              "write_p95_ms": 214.1902,
+              "writes": 52,
+              "wall_seconds": 4.165809000027366,
+              "operations_per_second": 122.9052988259031
+            }
+          }
+        },
+        {
+          "round": 1,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 32,
+                "sql_loads": 32,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 27.8263,
+              "read_p95_ms": 54.4909,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.13572509994264692,
+              "operations_per_second": 235.770686582822
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 960,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 480,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 9.2966,
+              "read_p95_ms": 14.3099,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.5880529000423849,
+              "operations_per_second": 816.2530955385191
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 2272,
+              "fact_selects": 156,
+              "cache": {
+                "hits": 460,
+                "misses": 52,
+                "sql_loads": 52,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.2062,
+              "read_p95_ms": 11.6114,
+              "write_p95_ms": 177.7312,
+              "writes": 52,
+              "wall_seconds": 3.583483799942769,
+              "operations_per_second": 142.87772139731092
+            }
+          }
+        },
+        {
+          "round": 2,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 32,
+                "sql_loads": 32,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 27.0748,
+              "read_p95_ms": 32.7779,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.11721180006861687,
+              "operations_per_second": 273.0100551417767
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 960,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 480,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 8.5274,
+              "read_p95_ms": 11.5206,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.552048199926503,
+              "operations_per_second": 869.4892947099635
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 2272,
+              "fact_selects": 156,
+              "cache": {
+                "hits": 460,
+                "misses": 52,
+                "sql_loads": 52,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.1775,
+              "read_p95_ms": 11.562,
+              "write_p95_ms": 151.6193,
+              "writes": 52,
+              "wall_seconds": 3.785454099997878,
+              "operations_per_second": 135.2545788364696
+            }
+          }
+        },
+        {
+          "round": 2,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 23.911,
+              "read_p95_ms": 33.2594,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.10202200000640005,
+              "operations_per_second": 313.657838485744
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 1920,
+              "fact_selects": 480,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 23.0293,
+              "read_p95_ms": 26.7567,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 1.4063486000522971,
+              "operations_per_second": 341.3094022222872
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 3140,
+              "fact_selects": 616,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 10.5463,
+              "read_p95_ms": 15.7625,
+              "write_p95_ms": 119.8154,
+              "writes": 52,
+              "wall_seconds": 4.040549600031227,
+              "operations_per_second": 126.7154349487612
+            }
+          }
+        },
+        {
+          "round": 3,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 23.2931,
+              "read_p95_ms": 32.0403,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.10025699995458126,
+              "operations_per_second": 319.17970829465014
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 1920,
+              "fact_selects": 480,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 23.1854,
+              "read_p95_ms": 27.6046,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 1.4214804999064654,
+              "operations_per_second": 337.67610602578395
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 3140,
+              "fact_selects": 616,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 11.0903,
+              "read_p95_ms": 15.7452,
+              "write_p95_ms": 246.0577,
+              "writes": 52,
+              "wall_seconds": 5.074026899994351,
+              "operations_per_second": 100.9060476207901
+            }
+          }
+        },
+        {
+          "round": 3,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 32,
+              "correct": 32,
+              "error_types": {},
+              "sql_selects": 128,
+              "fact_selects": 32,
+              "cache": {
+                "hits": 0,
+                "misses": 32,
+                "sql_loads": 32,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 27.8978,
+              "read_p95_ms": 42.3868,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.12495500000659376,
+              "operations_per_second": 256.09219317603447
+            },
+            "warm": {
+              "operations": 480,
+              "correct": 480,
+              "error_types": {},
+              "sql_selects": 960,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 480,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 9.3537,
+              "read_p95_ms": 12.4906,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.5816614999203011,
+              "operations_per_second": 825.2222298807284
+            },
+            "mixed": {
+              "operations": 512,
+              "correct": 512,
+              "error_types": {},
+              "sql_selects": 2272,
+              "fact_selects": 156,
+              "cache": {
+                "hits": 460,
+                "misses": 52,
+                "sql_loads": 52,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 4.3063,
+              "read_p95_ms": 12.2714,
+              "write_p95_ms": 322.7203,
+              "writes": 52,
+              "wall_seconds": 3.2331931000808254,
+              "operations_per_second": 158.35738359926623
+            }
+          }
+        }
+      ],
+      "limitations": [
+        "本机合成仓库读取，非聊天端到端耗时、线上命中率或最大容量。",
+        "冷读指结果缓存为空；数据库连接池及系统缓冲可能已暖。",
+        "读取计时不含线程排队、结果校验；混合写另计，阶段吞吐含全部操作。",
+        "暖读和混合阶段按80%请求访问10%用户生成热点，顺序轮间交替。",
+        "混合阶段同用户操作串行以核对答案，不能据此推断同用户并发容量。",
+        "SQL计数来自游标事件；混合阶段包含写事务SELECT，不测CPU、磁盘或账单。",
+        "不请求模型或Embedding；保留合成SQL记录，仅清理本次Redis随机前缀。"
+      ],
+      "database": {
+        "backend": "mysql",
+        "server_version": [
+          8,
+          4,
+          13
+        ]
+      },
+      "own_redis_keys_cleaned": true
+    },
+    "mysql-scale": {
+      "created_at": "2026-11-28T15:05:27.757288+00:00",
+      "status": "completed",
+      "run_id": "b7777da1f3f749869d87b72bea59a129",
+      "workload": {
+        "users": 128,
+        "workers": 16,
+        "operations": 1024,
+        "rounds": 3,
+        "hot_access_fraction": 0.8,
+        "hot_user_fraction": 0.1,
+        "mixed_write_fraction": 0.1
+      },
+      "source_sha256": {
+        "memory/fact_cache.py": "982cf1aa67084349da43eb96cda3c97e38846e672e225dc154c6d1aeb54f578b",
+        "db/memory_repository.py": "fcf64b77166911cb26928d061a87c8f78024530f4c979cb42e5267026ecd75bc",
+        "db/fact_cache_outbox.py": "c0a4689d3c5f5c2378c13e760262cb601550f9ba3ad00521f11132bfba055120",
+        "scripts/benchmark_fact_cache.py": "50924a38a0f8e0076cf646ad9f8ddefe1b31c3752ff4ca7744e9b000560cb0c8"
+      },
+      "results": [
+        {
+          "round": 1,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 128,
+              "correct": 128,
+              "error_types": {},
+              "sql_selects": 512,
+              "fact_selects": 128,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 45.3185,
+              "read_p95_ms": 62.1158,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.4200424998998642,
+              "operations_per_second": 304.731068952581
+            },
+            "warm": {
+              "operations": 896,
+              "correct": 896,
+              "error_types": {},
+              "sql_selects": 3584,
+              "fact_selects": 896,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 44.2602,
+              "read_p95_ms": 55.7595,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 2.696341300033964,
+              "operations_per_second": 332.30214587029974
+            },
+            "mixed": {
+              "operations": 1024,
+              "correct": 1024,
+              "error_types": {},
+              "sql_selects": 6259,
+              "fact_selects": 1230,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 26.0513,
+              "read_p95_ms": 37.6913,
+              "write_p95_ms": 205.7032,
+              "writes": 103,
+              "wall_seconds": 5.62329330004286,
+              "operations_per_second": 182.09969591879462
+            }
+          }
+        },
+        {
+          "round": 1,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 128,
+              "correct": 128,
+              "error_types": {},
+              "sql_selects": 512,
+              "fact_selects": 128,
+              "cache": {
+                "hits": 0,
+                "misses": 128,
+                "sql_loads": 128,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 55.2949,
+              "read_p95_ms": 110.09,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.5211673999438062,
+              "operations_per_second": 245.6024686382942
+            },
+            "warm": {
+              "operations": 896,
+              "correct": 896,
+              "error_types": {},
+              "sql_selects": 1792,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 896,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 19.1632,
+              "read_p95_ms": 29.3497,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 1.1354404999874532,
+              "operations_per_second": 789.1210503852037
+            },
+            "mixed": {
+              "operations": 1024,
+              "correct": 1024,
+              "error_types": {},
+              "sql_selects": 4520,
+              "fact_selects": 309,
+              "cache": {
+                "hits": 921,
+                "misses": 103,
+                "sql_loads": 103,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 8.9092,
+              "read_p95_ms": 22.6965,
+              "write_p95_ms": 202.0314,
+              "writes": 103,
+              "wall_seconds": 4.397606999962591,
+              "operations_per_second": 232.85391350539302
+            }
+          }
+        },
+        {
+          "round": 2,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 128,
+              "correct": 128,
+              "error_types": {},
+              "sql_selects": 512,
+              "fact_selects": 128,
+              "cache": {
+                "hits": 0,
+                "misses": 128,
+                "sql_loads": 128,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 54.6762,
+              "read_p95_ms": 92.1728,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.4928790000267327,
+              "operations_per_second": 259.6986278438675
+            },
+            "warm": {
+              "operations": 896,
+              "correct": 896,
+              "error_types": {},
+              "sql_selects": 1792,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 896,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 18.3732,
+              "read_p95_ms": 31.151,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 1.099309999961406,
+              "operations_per_second": 815.0567174240717
+            },
+            "mixed": {
+              "operations": 1024,
+              "correct": 1024,
+              "error_types": {},
+              "sql_selects": 4520,
+              "fact_selects": 309,
+              "cache": {
+                "hits": 921,
+                "misses": 103,
+                "sql_loads": 103,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 9.3723,
+              "read_p95_ms": 24.6988,
+              "write_p95_ms": 208.4054,
+              "writes": 103,
+              "wall_seconds": 4.347003399976529,
+              "operations_per_second": 235.56457305865666
+            }
+          }
+        },
+        {
+          "round": 2,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 128,
+              "correct": 128,
+              "error_types": {},
+              "sql_selects": 512,
+              "fact_selects": 128,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 43.9414,
+              "read_p95_ms": 59.7068,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.39085929992143065,
+              "operations_per_second": 327.4835727990358
+            },
+            "warm": {
+              "operations": 896,
+              "correct": 896,
+              "error_types": {},
+              "sql_selects": 3584,
+              "fact_selects": 896,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 45.9975,
+              "read_p95_ms": 58.9692,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 2.8104187999852,
+              "operations_per_second": 318.81369424539804
+            },
+            "mixed": {
+              "operations": 1024,
+              "correct": 1024,
+              "error_types": {},
+              "sql_selects": 6259,
+              "fact_selects": 1230,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 27.5229,
+              "read_p95_ms": 38.5921,
+              "write_p95_ms": 201.8699,
+              "writes": 103,
+              "wall_seconds": 5.531465199892409,
+              "operations_per_second": 185.1227410813174
+            }
+          }
+        },
+        {
+          "round": 3,
+          "mode": "sql_only",
+          "phases": {
+            "cold": {
+              "operations": 128,
+              "correct": 128,
+              "error_types": {},
+              "sql_selects": 512,
+              "fact_selects": 128,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 43.5883,
+              "read_p95_ms": 55.1169,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.38754489994607866,
+              "operations_per_second": 330.2843103284532
+            },
+            "warm": {
+              "operations": 896,
+              "correct": 896,
+              "error_types": {},
+              "sql_selects": 3584,
+              "fact_selects": 896,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 44.2385,
+              "read_p95_ms": 54.1153,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 2.676856000092812,
+              "operations_per_second": 334.72103092916984
+            },
+            "mixed": {
+              "operations": 1024,
+              "correct": 1024,
+              "error_types": {},
+              "sql_selects": 6259,
+              "fact_selects": 1230,
+              "cache": {
+                "hits": 0,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 28.4058,
+              "read_p95_ms": 41.2069,
+              "write_p95_ms": 216.9031,
+              "writes": 103,
+              "wall_seconds": 5.6531508000334725,
+              "operations_per_second": 181.1379240040681
+            }
+          }
+        },
+        {
+          "round": 3,
+          "mode": "cache_aside",
+          "phases": {
+            "cold": {
+              "operations": 128,
+              "correct": 128,
+              "error_types": {},
+              "sql_selects": 512,
+              "fact_selects": 128,
+              "cache": {
+                "hits": 0,
+                "misses": 128,
+                "sql_loads": 128,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 53.9245,
+              "read_p95_ms": 94.4916,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 0.49150520004332066,
+              "operations_per_second": 260.4245082019849
+            },
+            "warm": {
+              "operations": 896,
+              "correct": 896,
+              "error_types": {},
+              "sql_selects": 1792,
+              "fact_selects": 0,
+              "cache": {
+                "hits": 896,
+                "misses": 0,
+                "sql_loads": 0,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 18.2967,
+              "read_p95_ms": 28.9495,
+              "write_p95_ms": null,
+              "writes": 0,
+              "wall_seconds": 1.085318599944003,
+              "operations_per_second": 825.564032576452
+            },
+            "mixed": {
+              "operations": 1024,
+              "correct": 1024,
+              "error_types": {},
+              "sql_selects": 4520,
+              "fact_selects": 309,
+              "cache": {
+                "hits": 921,
+                "misses": 103,
+                "sql_loads": 103,
+                "bypasses": 0,
+                "errors": 0
+              },
+              "read_p50_ms": 10.5433,
+              "read_p95_ms": 26.3277,
+              "write_p95_ms": 218.9387,
+              "writes": 103,
+              "wall_seconds": 4.347860899986699,
+              "operations_per_second": 235.51811420718005
+            }
+          }
+        }
+      ],
+      "limitations": [
+        "本机合成仓库读取，非聊天端到端耗时、线上命中率或最大容量。",
+        "冷读指结果缓存为空；数据库连接池及系统缓冲可能已暖。",
+        "读取计时不含线程排队、结果校验；混合写另计，阶段吞吐含全部操作。",
+        "暖读和混合阶段按80%请求访问10%用户生成热点，顺序轮间交替。",
+        "混合阶段同用户操作串行以核对答案，不能据此推断同用户并发容量。",
+        "SQL计数来自游标事件；混合阶段包含写事务SELECT，不测CPU、磁盘或账单。",
+        "不请求模型或Embedding；保留合成SQL记录，仅清理本次Redis随机前缀。"
+      ],
+      "database": {
+        "backend": "mysql",
+        "server_version": [
+          8,
+          4,
+          13
+        ]
+      },
+      "own_redis_keys_cleaned": true
+    }
+  }
+}

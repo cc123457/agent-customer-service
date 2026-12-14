@@ -1,13 +1,14 @@
-"""限流器：优先 Redis（ZSET 滑动窗口），无 Redis 时降级内存（固定窗口）。
+"""限流器：优先Redis原子滑动窗口，无Redis时使用线程安全的本进程滑动窗口。
 
 is_allowed 接口保持一致。
 """
 import time
 from collections import defaultdict, deque
+from threading import Lock
 
 
-# 滑动窗口限流 Lua 脚本：删旧 + 计数 + 判断 + 记录，整体在 Redis 服务端原子执行，
-# 消除 pipeline 无法覆盖的 check-then-act 竞态。
+# KEYS[1]是限流键；ARGV依次是窗口起点Unix纳秒、次数上限、当前Unix纳秒、过期秒数。
+# 返回1放行、0拒绝；单键的删旧/计数/记录/设期限在Redis内原子执行，不包含SQL或HTTP。
 _RATE_LIMIT_LUA = """
 local key = KEYS[1]
 local window_start = tonumber(ARGV[1])
@@ -29,10 +30,12 @@ return 1
 
 class RateLimiter:
     def __init__(self, max_requests: int = 10, window_seconds: int = 60, redis_client=None):
+        """保存限额、秒级窗口和可选Redis；内存兜底使用线程锁，只保护本进程。"""
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self._redis = redis_client
         self._hits = defaultdict(deque)   # 内存兜底：{key: deque[时间戳]}
+        self._lock = Lock()
 
     def is_allowed(self, key: str) -> bool:
         """判断某个 key 是否允许本次请求；允许则记录，超限返回 False"""
@@ -41,15 +44,16 @@ class RateLimiter:
         return self._memory_is_allowed(key)
 
     def _memory_is_allowed(self, key: str) -> bool:
-        """固定窗口（内存版）：踢掉窗口外老时间戳，计数超限则拒绝"""
-        now = time.time()
-        q = self._hits[key]
-        while q and now - q[0] > self.window_seconds:
-            q.popleft()
-        if len(q) >= self.max_requests:
-            return False
-        q.append(now)
-        return True
+        """本进程滑动窗口：原子清理/判断/记录，超限返回False；同步登录线程不会重复放行。"""
+        with self._lock:
+            now = time.monotonic()
+            q = self._hits[key]
+            while q and now - q[0] >= self.window_seconds:
+                q.popleft()
+            if len(q) >= self.max_requests:
+                return False
+            q.append(now)
+            return True
 
     def _redis_is_allowed(self, key: str) -> bool:
         """滑动窗口（Redis 版）：Lua 脚本整体原子执行，无 check-then-act 竞态"""

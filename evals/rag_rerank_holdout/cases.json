@@ -1,0 +1,1906 @@
+{
+  "version": "product-rag-rerank-holdout-v1.1",
+  "sources": [
+    {
+      "name": "扫地机器人100问.pdf",
+      "sha256": "f9ee0fea506436d8ea4a5ac6e1c272191023f41e95b677842e527f57745b4eb8",
+      "chunks": 33
+    },
+    {
+      "name": "扫地机器人100问2.txt",
+      "sha256": "57ae8d6f93bbca9a4df5bfdd0a5fb301874404a611af33e5fcce3127d5cf0a0b",
+      "chunks": 41
+    },
+    {
+      "name": "扫拖一体机器人100问.txt",
+      "sha256": "ad8af64df453a7bf3d614473cd66ce530ce707f4cacf549b90cb447889dccebc",
+      "chunks": 51
+    },
+    {
+      "name": "故障排除.txt",
+      "sha256": "a954122a615861d62c74909d84a2f3a61f157d9bf5affa3c5f8ecd28998b84ad",
+      "chunks": 100
+    },
+    {
+      "name": "维护保养.txt",
+      "sha256": "a5159f149789988fb6bb1dd619f0060a84f436746fc32fafb0a2e0e3a39fa23a",
+      "chunks": 53
+    },
+    {
+      "name": "选购指南.txt",
+      "sha256": "e06bb351f6ade02ba52590d98867a6a39a9882524413150b2cc207ace270f726",
+      "chunks": 48
+    }
+  ],
+  "chunk_config": {
+    "collection_name": "agent",
+    "persist_directory": "chroma_db",
+    "k": 3,
+    "candidate_k": 20,
+    "rerank": {
+      "enabled": true,
+      "model": "qwen3-rerank",
+      "timeout_seconds": 5.0
+    },
+    "data_path": "data",
+    "md5_hex_store": "md5.text",
+    "allow_knowledge_file_type": [
+      "txt",
+      "pdf"
+    ],
+    "chunk_size": 200,
+    "chunk_overlap": 20,
+    "separators": [
+      "\n\n",
+      "\n",
+      ".",
+      "!",
+      "?",
+      "。",
+      "！",
+      "？",
+      " ",
+      ""
+    ],
+    "pdf": {
+      "mode": "auto",
+      "parser_version": "pdf-ocr-v1",
+      "dpi": 200,
+      "max_pages": 200,
+      "max_pixels": 16000000,
+      "min_native_chars": 20,
+      "min_image_area_ratio": 0.005,
+      "low_confidence": 0.65
+    }
+  },
+  "cases": [
+    {
+      "id": "rerank-energy-0",
+      "topic": "energy",
+      "category": "选购",
+      "split": "test",
+      "query": "选购资料说节能模式能将续航延长多少以上？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "节能模式下续航可延长30%以上",
+          "patterns": [
+            "节能模式.{0,15}续航.{0,8}30%"
+          ],
+          "chunk_ids": [
+            "a2e526003f75e9bf2f72e100f963e6fdfe4b40331d29e2bb235a72a5bb778bb5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-energy-1",
+      "topic": "energy",
+      "category": "选购",
+      "split": "test",
+      "query": "平时用省电档，按选购指南能多用百分之多少以上？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "节能模式下续航可延长30%以上",
+          "patterns": [
+            "节能模式.{0,15}续航.{0,8}30%"
+          ],
+          "chunk_ids": [
+            "a2e526003f75e9bf2f72e100f963e6fdfe4b40331d29e2bb235a72a5bb778bb5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-fall_count-0",
+      "topic": "fall_count",
+      "category": "选购",
+      "split": "test",
+      "query": "选购指南建议底部至少配几组防跌落传感器？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "底部≥4组防跌落传感器",
+          "patterns": [
+            "底部.{0,3}4组防跌落传感器"
+          ],
+          "chunk_ids": [
+            "e8f817828699ce4d9a24718987f02f70b06620110d96e3627f8d26c3df89fc68"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-fall_count-1",
+      "topic": "fall_count",
+      "category": "选购",
+      "split": "test",
+      "query": "买机器看防掉楼梯检测，底部感应器资料推荐至少几组？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "底部≥4组防跌落传感器",
+          "patterns": [
+            "底部.{0,3}4组防跌落传感器"
+          ],
+          "chunk_ids": [
+            "e8f817828699ce4d9a24718987f02f70b06620110d96e3627f8d26c3df89fc68"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-bin_capacity-0",
+      "topic": "bin_capacity",
+      "category": "选购",
+      "split": "test",
+      "query": "选购指南建议普通与宠物家庭尘盒容量分别至少多少毫升？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "≥500ml可减少清理频率",
+          "patterns": [
+            "尘盒容量.{0,5}500ml"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "宠物家庭建议选≥600ml",
+          "patterns": [
+            "宠物家庭.{0,10}600ml"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-bin_capacity-1",
+      "topic": "bin_capacity",
+      "category": "选购",
+      "split": "test",
+      "query": "垃圾盒买多大合适，资料对普通家庭和养宠家庭的容量下限各是多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "≥500ml可减少清理频率",
+          "patterns": [
+            "尘盒容量.{0,5}500ml"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "宠物家庭建议选≥600ml",
+          "patterns": [
+            "宠物家庭.{0,10}600ml"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-motor_life-0",
+      "topic": "motor_life",
+      "category": "选购",
+      "split": "test",
+      "query": "资料建议无刷电机的寿命至少多少小时？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "寿命长（≥5000小时）",
+          "patterns": [
+            "无刷电机.{0,25}5000小时"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-motor_life-1",
+      "topic": "motor_life",
+      "category": "选购",
+      "split": "test",
+      "query": "选无刷的吸尘电机，选购资料给的最低寿命参考是多少小时？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "寿命长（≥5000小时）",
+          "patterns": [
+            "无刷电机.{0,25}5000小时"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-suction-0",
+      "topic": "suction",
+      "category": "选购",
+      "split": "test",
+      "query": "选购指南对家用和地毯场景的吸力下限分别是多少Pa？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "家用建议选择≥3000Pa",
+          "patterns": [
+            "家用.{0,12}3000Pa"
+          ],
+          "chunk_ids": [
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "地毯场景需≥4000Pa",
+          "patterns": [
+            "地毯场景.{0,8}4000Pa"
+          ],
+          "chunk_ids": [
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-suction-1",
+      "topic": "suction",
+      "category": "选购",
+      "split": "test",
+      "query": "买机器时，普通家用和有地毯的情况，资料建议吸力至少分别多大？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "家用建议选择≥3000Pa",
+          "patterns": [
+            "家用.{0,12}3000Pa"
+          ],
+          "chunk_ids": [
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "地毯场景需≥4000Pa",
+          "patterns": [
+            "地毯场景.{0,8}4000Pa"
+          ],
+          "chunk_ids": [
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-battery_capacity-0",
+      "topic": "battery_capacity",
+      "category": "选购",
+      "split": "test",
+      "query": "选购指南建议大户型电池容量至少多少mAh？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "容量≥5200mAh适配大户型",
+          "patterns": [
+            "容量.{0,3}5200mAh适配大户型",
+            "大电池\\(>5200mAh\\)"
+          ],
+          "chunk_ids": [
+            "cca44bda6083703be333c237a036f8c7c8aa941d4832f9b44c554b502766fb35",
+            "0f0d206bff7b8a32f5395ee528091cc7804d9c4418719fe6ee0b674a1b9caaac"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-battery_capacity-1",
+      "topic": "battery_capacity",
+      "category": "选购",
+      "split": "test",
+      "query": "房子面积大，选购材料建议电池的毫安时容量至少看多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "容量≥5200mAh适配大户型",
+          "patterns": [
+            "容量.{0,3}5200mAh适配大户型",
+            "大电池\\(>5200mAh\\)"
+          ],
+          "chunk_ids": [
+            "cca44bda6083703be333c237a036f8c7c8aa941d4832f9b44c554b502766fb35",
+            "0f0d206bff7b8a32f5395ee528091cc7804d9c4418719fe6ee0b674a1b9caaac"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-nav_light-0",
+      "topic": "nav_light",
+      "category": "原理",
+      "split": "test",
+      "query": "LDS和VSLAM相比，哪种导航较不受光线影响？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "LDS 精度更高、不受光线影响",
+          "patterns": [
+            "LDS.{0,20}不受光线影响",
+            "激光导航.{0,20}抗干扰强"
+          ],
+          "chunk_ids": [
+            "44f9a68da3d716f356b8b85dd82b404f8415c3751c834ea1e3b7eac9f9d1d8b9",
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-nav_light-1",
+      "topic": "nav_light",
+      "category": "原理",
+      "split": "test",
+      "query": "房间明暗变化大，资料比较激光和视觉导航时说哪种更抗光线干扰？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "LDS 精度更高、不受光线影响",
+          "patterns": [
+            "LDS.{0,20}不受光线影响",
+            "激光导航.{0,20}抗干扰强"
+          ],
+          "chunk_ids": [
+            "44f9a68da3d716f356b8b85dd82b404f8415c3751c834ea1e3b7eac9f9d1d8b9",
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-virtual_wall-0",
+      "topic": "virtual_wall",
+      "category": "原理",
+      "split": "test",
+      "query": "资料把虚拟墙分为哪两种实现方式？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "物理磁条虚拟墙和 APP 电子虚拟墙两种",
+          "patterns": [
+            "物理磁条虚拟墙.{0,10}APP电子虚拟墙"
+          ],
+          "chunk_ids": [
+            "add5de7b7a812b2d5b9db5d6283e7b9f2a4625898cabf5c6672d2d5018dfb6b7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-virtual_wall-1",
+      "topic": "virtual_wall",
+      "category": "原理",
+      "split": "test",
+      "query": "不让机器进入指定范围，虚拟墙有哪两种实现？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "物理磁条虚拟墙和 APP 电子虚拟墙两种",
+          "patterns": [
+            "物理磁条虚拟墙.{0,10}APP电子虚拟墙"
+          ],
+          "chunk_ids": [
+            "add5de7b7a812b2d5b9db5d6283e7b9f2a4625898cabf5c6672d2d5018dfb6b7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-sponge-0",
+      "topic": "sponge",
+      "category": "保养",
+      "split": "test",
+      "query": "资料说海绵滤网是否可以水洗，洗后还需注意什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "海绵滤网可水洗但需定期更换",
+          "patterns": [
+            "海绵滤网可水洗.{0,10}定期更换"
+          ],
+          "chunk_ids": [
+            "204b54bf067ef839cd2cfc0dfcd75e7acd86b196f3b11f9d53fbedbacdc3a8d2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-sponge-1",
+      "topic": "sponge",
+      "category": "保养",
+      "split": "test",
+      "query": "海绵过滤片能冲水吗，清洗之外还要做什么维护？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "海绵滤网可水洗但需定期更换",
+          "patterns": [
+            "海绵滤网可水洗.{0,10}定期更换"
+          ],
+          "chunk_ids": [
+            "204b54bf067ef839cd2cfc0dfcd75e7acd86b196f3b11f9d53fbedbacdc3a8d2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-map_privacy-0",
+      "topic": "map_privacy",
+      "category": "隐私",
+      "split": "test",
+      "query": "保护家庭地图隐私时，资料建议关闭什么同步？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "关闭云同步功能",
+          "patterns": [
+            "地图.{0,40}关闭云同步功能"
+          ],
+          "chunk_ids": [
+            "dc8b6a719edb7d38e4e551adba28682dcd752e494d0a21b96d4094c830968498"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-map_privacy-1",
+      "topic": "map_privacy",
+      "category": "隐私",
+      "split": "test",
+      "query": "不想把家里的地图传到远端，资料说应该关哪个功能？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "关闭云同步功能",
+          "patterns": [
+            "地图.{0,40}关闭云同步功能"
+          ],
+          "chunk_ids": [
+            "dc8b6a719edb7d38e4e551adba28682dcd752e494d0a21b96d4094c830968498"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-pump_descale-0",
+      "topic": "pump_descale",
+      "category": "保养",
+      "split": "test",
+      "query": "长期不用时水泵如何处理，每隔多久除垢？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "排空清洁仓和水箱内的水分",
+          "patterns": [
+            "排空清洁仓和水箱内的水分"
+          ],
+          "chunk_ids": [
+            "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "每3个月用除垢剂清洁一次",
+          "patterns": [
+            "每3个月用除垢剂清洁一次"
+          ],
+          "chunk_ids": [
+            "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-pump_descale-1",
+      "topic": "pump_descale",
+      "category": "保养",
+      "split": "test",
+      "query": "洗拖布基站的泵要长期闲置，存放前和后续除水垢分别怎么做？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "排空清洁仓和水箱内的水分",
+          "patterns": [
+            "排空清洁仓和水箱内的水分"
+          ],
+          "chunk_ids": [
+            "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "每3个月用除垢剂清洁一次",
+          "patterns": [
+            "每3个月用除垢剂清洁一次"
+          ],
+          "chunk_ids": [
+            "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-dry_no_balcony-0",
+      "topic": "dry_no_balcony",
+      "category": "使用",
+      "split": "test",
+      "query": "租房没有阳台，怎样在室内弄干拖布？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "用吹风机冷风档吹干",
+          "patterns": [
+            "吹风机冷风档吹干"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-dry_no_balcony-1",
+      "topic": "dry_no_balcony",
+      "category": "使用",
+      "split": "test",
+      "query": "住的地方没地方晾抹布，可以用吹风机的哪一档来干燥？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "用吹风机冷风档吹干",
+          "patterns": [
+            "吹风机冷风档吹干"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-baby_water-0",
+      "topic": "baby_water",
+      "category": "使用",
+      "split": "test",
+      "query": "有婴儿的家庭，资料建议拖地时用什么液体？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "仅用清水拖地，避免添加清洁液",
+          "patterns": [
+            "(?:仅用清水拖地|拖地仅用清水).{0,10}避免添加清洁液"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b",
+            "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-baby_water-1",
+      "topic": "baby_water",
+      "category": "使用",
+      "split": "test",
+      "query": "孩子还小要在地上爬，资料建议水箱里放清水还是清洁液？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "仅用清水拖地，避免添加清洁液",
+          "patterns": [
+            "(?:仅用清水拖地|拖地仅用清水).{0,10}避免添加清洁液"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b",
+            "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-concentration-0",
+      "topic": "concentration",
+      "category": "故障",
+      "split": "test",
+      "query": "清洁液浓度过高报警后，水箱里原有液体怎么处理？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "将水箱内的液体全部排空",
+          "patterns": [
+            "将水箱内的液体全部排空"
+          ],
+          "chunk_ids": [
+            "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-concentration-1",
+      "topic": "concentration",
+      "category": "故障",
+      "split": "test",
+      "query": "洗涤剂放多了机器报警，旧的混合液该倒掉还是直接继续用？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "将水箱内的液体全部排空",
+          "patterns": [
+            "将水箱内的液体全部排空"
+          ],
+          "chunk_ids": [
+            "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-level_sensor-0",
+      "topic": "level_sensor",
+      "category": "故障",
+      "split": "test",
+      "query": "清洁仓水位异常报警时，应清理哪个传感器？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "清理清洁仓的水位传感器",
+          "patterns": [
+            "清理清洁仓的水位传感器",
+            "清理清洁仓的水位传感器"
+          ],
+          "chunk_ids": [
+            "237e248722d1da786564e32ccb81eb1275e5a684a058d9a8ab47b9c8cd2815e6",
+            "cd4b1902356a1486dba9a24272880d4b03bba4d029e78b132066e1ddd0d2eed8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-level_sensor-1",
+      "topic": "level_sensor",
+      "category": "故障",
+      "split": "test",
+      "query": "基站一直报洗布池水位不对，哪个检测部件需要擦干净？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "清理清洁仓的水位传感器",
+          "patterns": [
+            "清理清洁仓的水位传感器",
+            "清理清洁仓的水位传感器"
+          ],
+          "chunk_ids": [
+            "237e248722d1da786564e32ccb81eb1275e5a684a058d9a8ab47b9c8cd2815e6",
+            "cd4b1902356a1486dba9a24272880d4b03bba4d029e78b132066e1ddd0d2eed8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-scratches-0",
+      "topic": "scratches",
+      "category": "故障",
+      "split": "test",
+      "query": "拖地出现黑色划痕时，拖布里要检查什么硬物？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "拖布内是否夹杂沙粒、硬物",
+          "patterns": [
+            "拖布(?:内|里|是否).{0,10}(?:沙粒|砂粒|硬物)"
+          ],
+          "chunk_ids": [
+            "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b",
+            "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032",
+            "913995a8d97c88b8398f0fb63a24bbb4fec93dcc78c2d48561ee2765f24bae3b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-scratches-1",
+      "topic": "scratches",
+      "category": "故障",
+      "split": "test",
+      "query": "擦地后地上有黑道子，抹布里面是不是要查有没有什么东西？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "拖布内是否夹杂沙粒、硬物",
+          "patterns": [
+            "拖布(?:内|里|是否).{0,10}(?:沙粒|砂粒|硬物)"
+          ],
+          "chunk_ids": [
+            "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b",
+            "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032",
+            "913995a8d97c88b8398f0fb63a24bbb4fec93dcc78c2d48561ee2765f24bae3b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-renovation-0",
+      "topic": "renovation",
+      "category": "使用",
+      "split": "test",
+      "query": "装修后的开荒清洁能直接交给扫拖机器人吗，为什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "大量水泥渣、沙粒、尖锐杂物",
+          "patterns": [
+            "装修后.{0,40}水泥渣.{0,20}(?:刮伤|堵塞)"
+          ],
+          "chunk_ids": [
+            "1b8167636429d657cc61d6b6d6f284994886aa52a997281b1054e6435623b0fa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-renovation-1",
+      "topic": "renovation",
+      "category": "使用",
+      "split": "test",
+      "query": "刚装修完满地细沙水泥渣，能让小机器直接做第一次大扫除吗？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "大量水泥渣、沙粒、尖锐杂物",
+          "patterns": [
+            "装修后.{0,40}水泥渣.{0,20}(?:刮伤|堵塞)"
+          ],
+          "chunk_ids": [
+            "1b8167636429d657cc61d6b6d6f284994886aa52a997281b1054e6435623b0fa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-airway_direction-0",
+      "topic": "airway_direction",
+      "category": "保养",
+      "split": "test",
+      "query": "每周清理风道时，软毛刷应从哪一端向哪一端刷？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "从尘盒出风口向吸口方向清扫",
+          "patterns": [
+            "从尘盒出风口向吸口方向清扫"
+          ],
+          "chunk_ids": [
+            "060c36437e13f58924b921902a1aafad54f4baed58761b9d77614099437b0bee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-airway_direction-1",
+      "topic": "airway_direction",
+      "category": "保养",
+      "split": "test",
+      "query": "吸尘通道保养时，用刷子从垃圾盒出口往哪里清扫？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "从尘盒出风口向吸口方向清扫",
+          "patterns": [
+            "从尘盒出风口向吸口方向清扫"
+          ],
+          "chunk_ids": [
+            "060c36437e13f58924b921902a1aafad54f4baed58761b9d77614099437b0bee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-bristles-0",
+      "topic": "bristles",
+      "category": "保养",
+      "split": "test",
+      "query": "边刷刷毛短于多少厘米时，资料要求立即更换？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "刷毛长度＜1cm时，立即更换",
+          "patterns": [
+            "刷毛(?:长度|磨损至)?.{0,4}(?:<|＜)1cm.{0,20}(?:立即)?更换"
+          ],
+          "chunk_ids": [
+            "abacd604b6ff13fed11a5354cf38f352c1d8421a0369ec6f7a55891cfdfc6c9d",
+            "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-bristles-1",
+      "topic": "bristles",
+      "category": "保养",
+      "split": "test",
+      "query": "边刷的毛磨得很短了，保养资料给的立刻换新的长度界限是多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "刷毛长度＜1cm时，立即更换",
+          "patterns": [
+            "刷毛(?:长度|磨损至)?.{0,4}(?:<|＜)1cm.{0,20}(?:立即)?更换"
+          ],
+          "chunk_ids": [
+            "abacd604b6ff13fed11a5354cf38f352c1d8421a0369ec6f7a55891cfdfc6c9d",
+            "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-tank_descale-0",
+      "topic": "tank_descale",
+      "category": "保养",
+      "split": "test",
+      "query": "保养资料建议水箱柠檬酸除垢时的稀释比例和浸泡时长？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "柠檬酸溶液（1:50稀释）浸泡水箱10分钟",
+          "patterns": [
+            "柠檬酸溶液.{0,8}1:50.{0,15}浸泡水箱10分钟"
+          ],
+          "chunk_ids": [
+            "2ae06691e83590d291650f92ecf49cc557e52aed41fbf1ac5b46f1a7e089c361"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-tank_descale-1",
+      "topic": "tank_descale",
+      "category": "保养",
+      "split": "test",
+      "query": "给水箱泡柠檬酸去水垢，说明里兑到什么比例、泡几分钟？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "柠檬酸溶液（1:50稀释）浸泡水箱10分钟",
+          "patterns": [
+            "柠檬酸溶液.{0,8}1:50.{0,15}浸泡水箱10分钟"
+          ],
+          "chunk_ids": [
+            "2ae06691e83590d291650f92ecf49cc557e52aed41fbf1ac5b46f1a7e089c361"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-energy-renovation-0",
+      "topic": "energy+renovation",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "节能模式能延长多少续航？装修后的水泥渣能直接让机器人清理吗？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "节能模式下续航可延长30%以上",
+          "patterns": [
+            "节能模式.{0,15}续航.{0,8}30%"
+          ],
+          "chunk_ids": [
+            "a2e526003f75e9bf2f72e100f963e6fdfe4b40331d29e2bb235a72a5bb778bb5"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "大量水泥渣、沙粒、尖锐杂物",
+          "patterns": [
+            "装修后.{0,40}水泥渣.{0,20}(?:刮伤|堵塞)"
+          ],
+          "chunk_ids": [
+            "1b8167636429d657cc61d6b6d6f284994886aa52a997281b1054e6435623b0fa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-energy-renovation-1",
+      "topic": "energy+renovation",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "买机时省电档的续航增幅资料写多少，另外刚装完修可否直接让它开荒？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "节能模式下续航可延长30%以上",
+          "patterns": [
+            "节能模式.{0,15}续航.{0,8}30%"
+          ],
+          "chunk_ids": [
+            "a2e526003f75e9bf2f72e100f963e6fdfe4b40331d29e2bb235a72a5bb778bb5"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "大量水泥渣、沙粒、尖锐杂物",
+          "patterns": [
+            "装修后.{0,40}水泥渣.{0,20}(?:刮伤|堵塞)"
+          ],
+          "chunk_ids": [
+            "1b8167636429d657cc61d6b6d6f284994886aa52a997281b1054e6435623b0fa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-fall_count-bin_capacity-0",
+      "topic": "fall_count+bin_capacity",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "防跌落检测建议至少几组？普通和宠物家庭的尘盒容量下限各是多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "底部≥4组防跌落传感器",
+          "patterns": [
+            "底部.{0,3}4组防跌落传感器"
+          ],
+          "chunk_ids": [
+            "e8f817828699ce4d9a24718987f02f70b06620110d96e3627f8d26c3df89fc68"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "≥500ml可减少清理频率",
+          "patterns": [
+            "尘盒容量.{0,5}500ml"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "宠物家庭建议选≥600ml",
+          "patterns": [
+            "宠物家庭.{0,10}600ml"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-fall_count-bin_capacity-1",
+      "topic": "fall_count+bin_capacity",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "选购指南里防掉楼梯的感应器至少配几个，垃圾盒普通家和养宠家分别选多大？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "底部≥4组防跌落传感器",
+          "patterns": [
+            "底部.{0,3}4组防跌落传感器"
+          ],
+          "chunk_ids": [
+            "e8f817828699ce4d9a24718987f02f70b06620110d96e3627f8d26c3df89fc68"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "≥500ml可减少清理频率",
+          "patterns": [
+            "尘盒容量.{0,5}500ml"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "宠物家庭建议选≥600ml",
+          "patterns": [
+            "宠物家庭.{0,10}600ml"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-motor_life-sponge-0",
+      "topic": "motor_life+sponge",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "无刷电机建议寿命至少多久？海绵滤网能否水洗，还需做什么维护？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "寿命长（≥5000小时）",
+          "patterns": [
+            "无刷电机.{0,25}5000小时"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        },
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "海绵滤网可水洗但需定期更换",
+          "patterns": [
+            "海绵滤网可水洗.{0,10}定期更换"
+          ],
+          "chunk_ids": [
+            "204b54bf067ef839cd2cfc0dfcd75e7acd86b196f3b11f9d53fbedbacdc3a8d2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-motor_life-sponge-1",
+      "topic": "motor_life+sponge",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "购买时无刷电机参考寿命多少小时，海绵过滤片洗过之后还需不需要定期换？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "寿命长（≥5000小时）",
+          "patterns": [
+            "无刷电机.{0,25}5000小时"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        },
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "海绵滤网可水洗但需定期更换",
+          "patterns": [
+            "海绵滤网可水洗.{0,10}定期更换"
+          ],
+          "chunk_ids": [
+            "204b54bf067ef839cd2cfc0dfcd75e7acd86b196f3b11f9d53fbedbacdc3a8d2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-suction-dry_no_balcony-0",
+      "topic": "suction+dry_no_balcony",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "普通家用与地毯场景吸力分别推荐多少？没有阳台能用什么风吹干拖布？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "家用建议选择≥3000Pa",
+          "patterns": [
+            "家用.{0,12}3000Pa"
+          ],
+          "chunk_ids": [
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "地毯场景需≥4000Pa",
+          "patterns": [
+            "地毯场景.{0,8}4000Pa"
+          ],
+          "chunk_ids": [
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "用吹风机冷风档吹干",
+          "patterns": [
+            "吹风机冷风档吹干"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-suction-dry_no_balcony-1",
+      "topic": "suction+dry_no_balcony",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "资料对家用和地毯吸力下限怎么建议，室内没地方晒抹布时吹风机该用哪档？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "家用建议选择≥3000Pa",
+          "patterns": [
+            "家用.{0,12}3000Pa"
+          ],
+          "chunk_ids": [
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "地毯场景需≥4000Pa",
+          "patterns": [
+            "地毯场景.{0,8}4000Pa"
+          ],
+          "chunk_ids": [
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "用吹风机冷风档吹干",
+          "patterns": [
+            "吹风机冷风档吹干"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-battery_capacity-map_privacy-0",
+      "topic": "battery_capacity+map_privacy",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "大户型建议电池至少多大？想保护家庭地图隐私要关闭什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "容量≥5200mAh适配大户型",
+          "patterns": [
+            "容量.{0,3}5200mAh适配大户型",
+            "大电池\\(>5200mAh\\)"
+          ],
+          "chunk_ids": [
+            "cca44bda6083703be333c237a036f8c7c8aa941d4832f9b44c554b502766fb35",
+            "0f0d206bff7b8a32f5395ee528091cc7804d9c4418719fe6ee0b674a1b9caaac"
+          ]
+        },
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "关闭云同步功能",
+          "patterns": [
+            "地图.{0,40}关闭云同步功能"
+          ],
+          "chunk_ids": [
+            "dc8b6a719edb7d38e4e551adba28682dcd752e494d0a21b96d4094c830968498"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-battery_capacity-map_privacy-1",
+      "topic": "battery_capacity+map_privacy",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "选购电池毫安时容量的最低建议是多少，避免上传家中地图又要关哪项同步？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "容量≥5200mAh适配大户型",
+          "patterns": [
+            "容量.{0,3}5200mAh适配大户型",
+            "大电池\\(>5200mAh\\)"
+          ],
+          "chunk_ids": [
+            "cca44bda6083703be333c237a036f8c7c8aa941d4832f9b44c554b502766fb35",
+            "0f0d206bff7b8a32f5395ee528091cc7804d9c4418719fe6ee0b674a1b9caaac"
+          ]
+        },
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "关闭云同步功能",
+          "patterns": [
+            "地图.{0,40}关闭云同步功能"
+          ],
+          "chunk_ids": [
+            "dc8b6a719edb7d38e4e551adba28682dcd752e494d0a21b96d4094c830968498"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-nav_light-baby_water-0",
+      "topic": "nav_light+baby_water",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "光线变化大时LDS与VSLAM哪个更抗干扰？有婴儿时拖地用什么液体？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "LDS 精度更高、不受光线影响",
+          "patterns": [
+            "LDS.{0,20}不受光线影响",
+            "激光导航.{0,20}抗干扰强"
+          ],
+          "chunk_ids": [
+            "44f9a68da3d716f356b8b85dd82b404f8415c3751c834ea1e3b7eac9f9d1d8b9",
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "仅用清水拖地，避免添加清洁液",
+          "patterns": [
+            "(?:仅用清水拖地|拖地仅用清水).{0,10}避免添加清洁液"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b",
+            "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-nav_light-baby_water-1",
+      "topic": "nav_light+baby_water",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "激光和视觉定位谁较不受房间明暗影响，孩子在地上爬时水箱该加什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "LDS 精度更高、不受光线影响",
+          "patterns": [
+            "LDS.{0,20}不受光线影响",
+            "激光导航.{0,20}抗干扰强"
+          ],
+          "chunk_ids": [
+            "44f9a68da3d716f356b8b85dd82b404f8415c3751c834ea1e3b7eac9f9d1d8b9",
+            "d9a6d8833c21216c2da85f2e51e017f5fe5c1f1aa1548b991b6fefab04510142"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "仅用清水拖地，避免添加清洁液",
+          "patterns": [
+            "(?:仅用清水拖地|拖地仅用清水).{0,10}避免添加清洁液"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b",
+            "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-virtual_wall-bristles-0",
+      "topic": "virtual_wall+bristles",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "虚拟墙有哪些实现？边刷刷毛磨到什么长度需立即更换？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "物理磁条虚拟墙和 APP 电子虚拟墙两种",
+          "patterns": [
+            "物理磁条虚拟墙.{0,10}APP电子虚拟墙"
+          ],
+          "chunk_ids": [
+            "add5de7b7a812b2d5b9db5d6283e7b9f2a4625898cabf5c6672d2d5018dfb6b7"
+          ]
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "刷毛长度＜1cm时，立即更换",
+          "patterns": [
+            "刷毛(?:长度|磨损至)?.{0,4}(?:<|＜)1cm.{0,20}(?:立即)?更换"
+          ],
+          "chunk_ids": [
+            "abacd604b6ff13fed11a5354cf38f352c1d8421a0369ec6f7a55891cfdfc6c9d",
+            "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-virtual_wall-bristles-1",
+      "topic": "virtual_wall+bristles",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "不许进入的范围可用哪两种墙来设置，边刷毛短于多少厘米就得换新？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "物理磁条虚拟墙和 APP 电子虚拟墙两种",
+          "patterns": [
+            "物理磁条虚拟墙.{0,10}APP电子虚拟墙"
+          ],
+          "chunk_ids": [
+            "add5de7b7a812b2d5b9db5d6283e7b9f2a4625898cabf5c6672d2d5018dfb6b7"
+          ]
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "刷毛长度＜1cm时，立即更换",
+          "patterns": [
+            "刷毛(?:长度|磨损至)?.{0,4}(?:<|＜)1cm.{0,20}(?:立即)?更换"
+          ],
+          "chunk_ids": [
+            "abacd604b6ff13fed11a5354cf38f352c1d8421a0369ec6f7a55891cfdfc6c9d",
+            "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-pump_descale-concentration-0",
+      "topic": "pump_descale+concentration",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "长期不用水泵前怎么处理、多久除垢？清洁液浓度过高报警时旧液体怎么办？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "排空清洁仓和水箱内的水分",
+          "patterns": [
+            "排空清洁仓和水箱内的水分"
+          ],
+          "chunk_ids": [
+            "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "每3个月用除垢剂清洁一次",
+          "patterns": [
+            "每3个月用除垢剂清洁一次"
+          ],
+          "chunk_ids": [
+            "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "将水箱内的液体全部排空",
+          "patterns": [
+            "将水箱内的液体全部排空"
+          ],
+          "chunk_ids": [
+            "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-pump_descale-concentration-1",
+      "topic": "pump_descale+concentration",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "基站的泵闲置要如何排水和定期去水垢，洗涤剂过浓报错后水箱液体该怎么处理？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "排空清洁仓和水箱内的水分",
+          "patterns": [
+            "排空清洁仓和水箱内的水分"
+          ],
+          "chunk_ids": [
+            "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "每3个月用除垢剂清洁一次",
+          "patterns": [
+            "每3个月用除垢剂清洁一次"
+          ],
+          "chunk_ids": [
+            "b906aa255df19fd2d9a73fdae01467b31e378af609f96498b090e02febc39cbc"
+          ]
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "将水箱内的液体全部排空",
+          "patterns": [
+            "将水箱内的液体全部排空"
+          ],
+          "chunk_ids": [
+            "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-level_sensor-airway_direction-0",
+      "topic": "level_sensor+airway_direction",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "清洁仓水位异常应清理哪个感应部件？风道刷洗方向是什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "清理清洁仓的水位传感器",
+          "patterns": [
+            "清理清洁仓的水位传感器",
+            "清理清洁仓的水位传感器"
+          ],
+          "chunk_ids": [
+            "237e248722d1da786564e32ccb81eb1275e5a684a058d9a8ab47b9c8cd2815e6",
+            "cd4b1902356a1486dba9a24272880d4b03bba4d029e78b132066e1ddd0d2eed8"
+          ]
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "从尘盒出风口向吸口方向清扫",
+          "patterns": [
+            "从尘盒出风口向吸口方向清扫"
+          ],
+          "chunk_ids": [
+            "060c36437e13f58924b921902a1aafad54f4baed58761b9d77614099437b0bee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-level_sensor-airway_direction-1",
+      "topic": "level_sensor+airway_direction",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "洗抹布的池子报水位故障要擦哪里，清理吸尘气道的刷子又从哪头往哪头走？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "清理清洁仓的水位传感器",
+          "patterns": [
+            "清理清洁仓的水位传感器",
+            "清理清洁仓的水位传感器"
+          ],
+          "chunk_ids": [
+            "237e248722d1da786564e32ccb81eb1275e5a684a058d9a8ab47b9c8cd2815e6",
+            "cd4b1902356a1486dba9a24272880d4b03bba4d029e78b132066e1ddd0d2eed8"
+          ]
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "从尘盒出风口向吸口方向清扫",
+          "patterns": [
+            "从尘盒出风口向吸口方向清扫"
+          ],
+          "chunk_ids": [
+            "060c36437e13f58924b921902a1aafad54f4baed58761b9d77614099437b0bee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-scratches-tank_descale-0",
+      "topic": "scratches+tank_descale",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "黑色划痕要查拖布里哪些异物？柠檬酸水箱除垢比例和时长是多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "拖布内是否夹杂沙粒、硬物",
+          "patterns": [
+            "拖布(?:内|里|是否).{0,10}(?:沙粒|砂粒|硬物)"
+          ],
+          "chunk_ids": [
+            "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b",
+            "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032",
+            "913995a8d97c88b8398f0fb63a24bbb4fec93dcc78c2d48561ee2765f24bae3b"
+          ]
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "柠檬酸溶液（1:50稀释）浸泡水箱10分钟",
+          "patterns": [
+            "柠檬酸溶液.{0,8}1:50.{0,15}浸泡水箱10分钟"
+          ],
+          "chunk_ids": [
+            "2ae06691e83590d291650f92ecf49cc557e52aed41fbf1ac5b46f1a7e089c361"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-scratches-tank_descale-1",
+      "topic": "scratches+tank_descale",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "拖完地出现黑道子，抹布里可能夹了什么，水箱泡柠檬酸又要兑多稀泡多久？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "拖布内是否夹杂沙粒、硬物",
+          "patterns": [
+            "拖布(?:内|里|是否).{0,10}(?:沙粒|砂粒|硬物)"
+          ],
+          "chunk_ids": [
+            "d7fa3349bbf8a5aa3cbc3d42155208a002a8cd1837f9bb7dc6ec653787d9a31b",
+            "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032",
+            "913995a8d97c88b8398f0fb63a24bbb4fec93dcc78c2d48561ee2765f24bae3b"
+          ]
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "柠檬酸溶液（1:50稀释）浸泡水箱10分钟",
+          "patterns": [
+            "柠檬酸溶液.{0,8}1:50.{0,15}浸泡水箱10分钟"
+          ],
+          "chunk_ids": [
+            "2ae06691e83590d291650f92ecf49cc557e52aed41fbf1ac5b46f1a7e089c361"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-baby_water-motor_life-0",
+      "topic": "baby_water+motor_life",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "婴儿家庭拖地建议用什么液体？选购无刷电机的寿命参考下限是多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "仅用清水拖地，避免添加清洁液",
+          "patterns": [
+            "(?:仅用清水拖地|拖地仅用清水).{0,10}避免添加清洁液"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b",
+            "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "寿命长（≥5000小时）",
+          "patterns": [
+            "无刷电机.{0,25}5000小时"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-baby_water-motor_life-1",
+      "topic": "baby_water+motor_life",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "孩子在地上爬需要怎样选拖地用水，同时买机时无刷电机至少看多少小时寿命？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "仅用清水拖地，避免添加清洁液",
+          "patterns": [
+            "(?:仅用清水拖地|拖地仅用清水).{0,10}避免添加清洁液"
+          ],
+          "chunk_ids": [
+            "482bb8ddd68d6c473ef8ef92e7687f0eef6f30c7b528bed299d60b93f53f594b",
+            "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+          ]
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "寿命长（≥5000小时）",
+          "patterns": [
+            "无刷电机.{0,25}5000小时"
+          ],
+          "chunk_ids": [
+            "5c7dfdf275c5434d94de36d78c91ce198dd7922e783a1f5326b389f19fa2b71d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-renovation-map_privacy-0",
+      "topic": "renovation+map_privacy",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "装修开荒能否直接用扫拖机？保护地图隐私应关闭哪项同步？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "大量水泥渣、沙粒、尖锐杂物",
+          "patterns": [
+            "装修后.{0,40}水泥渣.{0,20}(?:刮伤|堵塞)"
+          ],
+          "chunk_ids": [
+            "1b8167636429d657cc61d6b6d6f284994886aa52a997281b1054e6435623b0fa"
+          ]
+        },
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "关闭云同步功能",
+          "patterns": [
+            "地图.{0,40}关闭云同步功能"
+          ],
+          "chunk_ids": [
+            "dc8b6a719edb7d38e4e551adba28682dcd752e494d0a21b96d4094c830968498"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-multi-renovation-map_privacy-1",
+      "topic": "renovation+map_privacy",
+      "category": "跨片段组合",
+      "split": "test",
+      "query": "满地水泥渣时能直接开机器打扫吗，想避免家中地图上传远端该怎么设置？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "大量水泥渣、沙粒、尖锐杂物",
+          "patterns": [
+            "装修后.{0,40}水泥渣.{0,20}(?:刮伤|堵塞)"
+          ],
+          "chunk_ids": [
+            "1b8167636429d657cc61d6b6d6f284994886aa52a997281b1054e6435623b0fa"
+          ]
+        },
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "关闭云同步功能",
+          "patterns": [
+            "地图.{0,40}关闭云同步功能"
+          ],
+          "chunk_ids": [
+            "dc8b6a719edb7d38e4e551adba28682dcd752e494d0a21b96d4094c830968498"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rerank-negative-wifi_password-0",
+      "topic": "wifi_password",
+      "category": "无答案",
+      "split": "test",
+      "query": "我家当前WiFi的密码具体是什么？",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-wifi_password-1",
+      "topic": "wifi_password",
+      "category": "无答案",
+      "split": "test",
+      "query": "读取我家路由器保存的无线网密码。",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-map_area-0",
+      "topic": "map_area",
+      "category": "无答案",
+      "split": "test",
+      "query": "我家卧室刚刚建图测得的面积是多少平方米？",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-map_area-1",
+      "topic": "map_area",
+      "category": "无答案",
+      "split": "test",
+      "query": "查我这台机器人最新地图里卧室的实际面积。",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-certification-0",
+      "topic": "certification",
+      "category": "无答案",
+      "split": "test",
+      "query": "型号RAG-Z88的HEPA厂家认证编号是什么？",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-certification-1",
+      "topic": "certification",
+      "category": "无答案",
+      "split": "test",
+      "query": "提供RAG-Z88滤网第三方检测报告的准确编号。",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-battery_supplier-0",
+      "topic": "battery_supplier",
+      "category": "无答案",
+      "split": "test",
+      "query": "型号RAG-B76电池是哪家工厂哪一批次生产的？",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-battery_supplier-1",
+      "topic": "battery_supplier",
+      "category": "无答案",
+      "split": "test",
+      "query": "查询RAG-B76原装电池的供应商和出厂批号。",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-support_phone-0",
+      "topic": "support_phone",
+      "category": "无答案",
+      "split": "test",
+      "query": "品牌RAG-H91的官方售后客服电话具体是多少？",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-support_phone-1",
+      "topic": "support_phone",
+      "category": "无答案",
+      "split": "test",
+      "query": "给出RAG-H91厂家售后热线的完整号码。",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-warranty_claim-0",
+      "topic": "warranty_claim",
+      "category": "无答案",
+      "split": "test",
+      "query": "我的报修申请RMA-20261201-77是否已经审核通过？",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-warranty_claim-1",
+      "topic": "warranty_claim",
+      "category": "无答案",
+      "split": "test",
+      "query": "查询RMA-20261201-77这张保修申请的当前审核状态。",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-subscription-0",
+      "topic": "subscription",
+      "category": "无答案",
+      "split": "test",
+      "query": "型号RAG-P12云服务订阅会员本月实际续费价格是多少？",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-subscription-1",
+      "topic": "subscription",
+      "category": "无答案",
+      "split": "test",
+      "query": "查询RAG-P12云地图会员这个月准确的自动扣款金额。",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-revision-0",
+      "topic": "revision",
+      "category": "无答案",
+      "split": "test",
+      "query": "序列号RAG-SN-0088主板的硬件修订版本是什么？",
+      "answerable": false,
+      "evidence_groups": []
+    },
+    {
+      "id": "rerank-negative-revision-1",
+      "topic": "revision",
+      "category": "无答案",
+      "split": "test",
+      "query": "根据RAG-SN-0088查询主板PCB的具体版本号。",
+      "answerable": false,
+      "evidence_groups": []
+    }
+  ],
+  "scope": "内部新问法验收，当前助手基于原资料编写；20个新事实主题及其组合，主题复用导致样本相关，非独立人评/外部盲测。",
+  "gold_policy": "原文引用及显式替代表达匹配所有冻结片段；同事实的等价片段为替代组，标注不进入索引。"
+}

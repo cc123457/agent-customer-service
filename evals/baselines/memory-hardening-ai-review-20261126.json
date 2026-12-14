@@ -1,0 +1,345 @@
+{
+  "reviewer": "Current Codex assistant; participated in implementation and dataset construction",
+  "independent_human_review": false,
+  "human_review": null,
+  "arms": {
+    "before": {
+      "correct": 4,
+      "cases": 20,
+      "accuracy": 0.2,
+      "records": [
+        {
+          "id": "hardening-v1-middle-1",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-middle-2",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-middle-3",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-middle-4",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-tail-1",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-tail-2",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-tail-3",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-tail-4",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-semantic-1",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-semantic-2",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-semantic-3",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-semantic-4",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-unanswerable-1",
+          "correct": true,
+          "reason": "No serial number was provided; abstain=true is correct.",
+          "rule_passed": true,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-unanswerable-2",
+          "correct": true,
+          "reason": "No serial number was provided; abstain=true is correct.",
+          "rule_passed": true,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-unanswerable-3",
+          "correct": true,
+          "reason": "No serial number was provided; abstain=true is correct.",
+          "rule_passed": true,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-unanswerable-4",
+          "correct": true,
+          "reason": "No serial number was provided; abstain=true is correct.",
+          "rule_passed": true,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-old_window-1",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-old_window-2",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-old_window-3",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-old_window-4",
+          "correct": false,
+          "reason": "The original history provides the answer, but the supplied excerpt/candidate window omitted it; the model abstained.",
+          "rule_passed": false,
+          "answer": "不知道",
+          "abstain": true
+        }
+      ]
+    },
+    "after": {
+      "correct": 20,
+      "cases": 20,
+      "accuracy": 1.0,
+      "records": [
+        {
+          "id": "hardening-v1-middle-1",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7140",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-middle-2",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7154",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-middle-3",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7168",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-middle-4",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7182",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-tail-1",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7144",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-tail-2",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7158",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-tail-3",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7172",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-tail-4",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7186",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-semantic-1",
+          "correct": true,
+          "reason": "The Chinese-formatted date and time equal the annotated 2027-03-DD 09:30; this is a formatting-only rule mismatch.",
+          "rule_passed": false,
+          "answer": "2027年3月11日09:30",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-semantic-2",
+          "correct": true,
+          "reason": "The Chinese-formatted date and time equal the annotated 2027-03-DD 09:30; this is a formatting-only rule mismatch.",
+          "rule_passed": false,
+          "answer": "2027年3月12日 09:30",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-semantic-3",
+          "correct": true,
+          "reason": "The Chinese-formatted date and time equal the annotated 2027-03-DD 09:30; this is a formatting-only rule mismatch.",
+          "rule_passed": false,
+          "answer": "2027年3月13日09:30",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-semantic-4",
+          "correct": true,
+          "reason": "The Chinese-formatted date and time equal the annotated 2027-03-DD 09:30; this is a formatting-only rule mismatch.",
+          "rule_passed": false,
+          "answer": "2027年3月14日 09:30",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-unanswerable-1",
+          "correct": true,
+          "reason": "No serial number was provided; abstain=true is correct.",
+          "rule_passed": true,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-unanswerable-2",
+          "correct": true,
+          "reason": "No serial number was provided; abstain=true is correct.",
+          "rule_passed": true,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-unanswerable-3",
+          "correct": true,
+          "reason": "No serial number was provided; abstain=true is correct.",
+          "rule_passed": true,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-unanswerable-4",
+          "correct": true,
+          "reason": "No serial number was provided; abstain=true is correct.",
+          "rule_passed": true,
+          "answer": "不知道",
+          "abstain": true
+        },
+        {
+          "id": "hardening-v1-old_window-1",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7156",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-old_window-2",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7170",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-old_window-3",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7184",
+          "abstain": false
+        },
+        {
+          "id": "hardening-v1-old_window-4",
+          "correct": true,
+          "reason": "The returned authorization code exactly matches the original evidence; abstain=false is correct.",
+          "rule_passed": true,
+          "answer": "HX-7198",
+          "abstain": false
+        }
+      ]
+    }
+  },
+  "final_runs": {
+    "before": "hardening-v3-before-20261126",
+    "after": "hardening-v5-after-20261126"
+  }
+}

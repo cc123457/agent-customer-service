@@ -87,6 +87,8 @@ jobs:
           FACT_CACHE_REDIS_URL: redis://127.0.0.1:6380/15
           REDIS_CONTROL_REQUIRED: "1"
           DASHSCOPE_API_KEY: test-only-not-a-real-key
+          DASHSCOPE_BASE_URL: https://offline.test/v1
+          SECRET_KEY: test-only-jwt-signing-key-ci-not-for-deployment
           REQUIRE_MYSQL: "1"
           TEST_MEMORY_DATABASE_URL: mysql+pymysql://tester:test-only@127.0.0.1:3306/agent_memory_test?charset=utf8mb4
         run: python -m pytest tests/ -v

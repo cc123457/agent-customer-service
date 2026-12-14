@@ -3,6 +3,8 @@ import time
 from threading import RLock
 
 _RELEASE_LUA = """
+-- KEYS[1]是会话快速锁，ARGV[1]是调用者本轮owner；核对和DEL必须作为一个原子操作。
+-- 否则旧请求在锁过期后才收尾，可能误删新请求刚取得的锁。
 if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end
 return 0
 """
@@ -33,7 +35,9 @@ class SessionLeaseStore:
         """
         if not session_id or not owner or ttl_seconds <= 0:
             raise ValueError("租约会话、owner和有效期必须有效")
+        # session_id参数实际由ChatService传入组合后的scope，已包含用户隔离范围。
         if self._redis is not None:
+            # NX只在不存在时写入，EX同时设置秒级期限；这一条命令完成申请，不分开检查与写入。
             return bool(self._redis.set(f"session:{session_id}:turn-lock", owner, nx=True, ex=ttl_seconds))
         with self._lock:
             self._purge_expired()

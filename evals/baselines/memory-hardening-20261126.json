@@ -1,0 +1,269 @@
+{
+  "version": "memory-hardening-v1",
+  "date": "2026-11-26",
+  "scope": "20 new synthetic targeted boundary cases; actual SQLite/Chroma, real embeddings and final answers; not full Agent/JWT/summary evaluation or online accuracy",
+  "paired_protocol": {
+    "model": "qwen3-omni-flash",
+    "embedding": "text-embedding-v3",
+    "dimensions": 1024,
+    "temperature": 0,
+    "max_tokens": 256,
+    "sdk_retries": 0,
+    "chunk_chars": 300,
+    "chunk_overlap": 60,
+    "context_budget": 8192,
+    "archive_budget": 1600
+  },
+  "summaries": {
+    "before": {
+      "protocol_verified": true,
+      "live": true,
+      "cases": 20,
+      "errors": 0,
+      "evidence_preserved": 0,
+      "evidence_cases": 16,
+      "evidence_preservation_rate": 0.0,
+      "rule_answer_passed": 4,
+      "rule_answer_accuracy": 0.2,
+      "usage": {
+        "chat": {
+          "calls": 20,
+          "input_tokens": 8590,
+          "output_tokens": 270
+        },
+        "embedding": {
+          "calls": 136,
+          "input_tokens": 36351,
+          "output_tokens": 0
+        }
+      },
+      "actual_paid": null,
+      "scope": "新增内部定向题；真实回答与流程证据指标分列；人工复核尚未执行"
+    },
+    "after": {
+      "protocol_verified": true,
+      "live": true,
+      "cases": 20,
+      "errors": 0,
+      "evidence_preserved": 16,
+      "evidence_cases": 16,
+      "evidence_preservation_rate": 1.0,
+      "rule_answer_passed": 16,
+      "rule_answer_accuracy": 0.8,
+      "usage": {
+        "chat": {
+          "calls": 20,
+          "input_tokens": 7879,
+          "output_tokens": 392
+        },
+        "embedding": {
+          "calls": 136,
+          "input_tokens": 36507,
+          "output_tokens": 0
+        }
+      },
+      "actual_paid": null,
+      "scope": "新增内部定向题；真实回答与流程证据指标分列；人工复核尚未执行"
+    }
+  },
+  "ai_review": {
+    "before": {
+      "correct": 4,
+      "cases": 20,
+      "accuracy": 0.2
+    },
+    "after": {
+      "correct": 20,
+      "cases": 20,
+      "accuracy": 1.0
+    }
+  },
+  "latencies": {
+    "before": {
+      "cold_retrieval_plus_answer_p50_seconds": 0.7862769999774173,
+      "cold_retrieval_plus_answer_p95_seconds": 5.714552299934439
+    },
+    "after": {
+      "cold_retrieval_plus_answer_p50_seconds": 0.8174227999406867,
+      "cold_retrieval_plus_answer_p95_seconds": 5.743943699984811
+    }
+  },
+  "evidence_metric": "Answer-bearing evidence appearing in actual assembled reference context / 16 answerable cases",
+  "review_method": "Assistant semantic review of all 40 final answers; developer/data-constructor participated, not independent human or blind review. Rule scores retained unchanged.",
+  "storage_benchmark": {
+    "users": 16,
+    "completed_turns": 160,
+    "workers": 8,
+    "results": {
+      "sql_only": {
+        "operations": 256,
+        "success": 256,
+        "seconds": 1.5216778999892995,
+        "operations_per_second": 168.23534073919336,
+        "sql_selects": 2176,
+        "latency": {
+          "fact": {
+            "p50_ms": 7.416800013743341,
+            "p95_ms": 12.499400065280497
+          },
+          "history": {
+            "p50_ms": 86.38960006646812,
+            "p95_ms": 104.8527000239119
+          }
+        }
+      },
+      "redis_cache": {
+        "operations": 256,
+        "success": 256,
+        "seconds": 1.6580277000321075,
+        "operations_per_second": 154.40031550440477,
+        "sql_selects": 2064,
+        "latency": {
+          "fact": {
+            "p50_ms": 8.467799983918667,
+            "p95_ms": 21.063599968329072
+          },
+          "history": {
+            "p50_ms": 89.79470003396273,
+            "p95_ms": 129.31280001066625
+          }
+        }
+      }
+    },
+    "cache": {
+      "hits": 112,
+      "misses": 16,
+      "hit_rate": 0.875
+    },
+    "scope": "本机SQLite+隔离Redis、8线程合成读负载；不含模型/向量/网络客户端，非线上命中率或容量承诺"
+  },
+  "preflight_runs": [
+    {
+      "run": "hardening-v1-before-20261126",
+      "status": "invalid_snapshot_dependencies_no_model_calls"
+    },
+    {
+      "run": "hardening-v2-before-20261126",
+      "status": "grader_missing_existing_json_fence_normalization",
+      "usage": {
+        "chat": {
+          "calls": 20,
+          "input_tokens": 8566,
+          "output_tokens": 264
+        },
+        "embedding": {
+          "calls": 136,
+          "input_tokens": 36351,
+          "output_tokens": 0
+        }
+      }
+    }
+  ],
+  "actual_paid": null,
+  "free_quota_applied": null,
+  "human_review": null,
+  "limitations": [
+    "Targeted repair cases are not comparable to the earlier 40-case 90% result.",
+    "Real-model test excludes summary, fact extraction, business tools, JWT and online load.",
+    "Cache read benchmark was slower with Redis on local small SQLite data.",
+    "Dedicated MySQL and maintenance scheduling are not available in this local run.",
+    "No automatic production data migration, deletion or GitHub push was performed."
+  ],
+  "final_runs": {
+    "before": "hardening-v3-before-20261126",
+    "after": "hardening-v5-after-20261126"
+  },
+  "intermediate_runs": [
+    {
+      "run": "hardening-v3-after-20261126",
+      "reason": "Follow-up lifecycle/evidence boundary fixes were followed by a new final-code run; intermediate results retained, no best-run selection.",
+      "summary": {
+        "protocol_verified": true,
+        "live": true,
+        "cases": 20,
+        "errors": 0,
+        "evidence_preserved": 16,
+        "evidence_cases": 16,
+        "evidence_preservation_rate": 1.0,
+        "rule_answer_passed": 16,
+        "rule_answer_accuracy": 0.8,
+        "usage": {
+          "chat": {
+            "calls": 20,
+            "input_tokens": 7885,
+            "output_tokens": 391
+          },
+          "embedding": {
+            "calls": 136,
+            "input_tokens": 36507,
+            "output_tokens": 0
+          }
+        },
+        "actual_paid": null,
+        "scope": "新增内部定向题；真实回答与流程证据指标分列；人工复核尚未执行"
+      }
+    },
+    {
+      "run": "hardening-v4-after-20261126",
+      "reason": "Follow-up lifecycle/evidence boundary fixes were followed by a new final-code run; intermediate results retained, no best-run selection.",
+      "summary": {
+        "protocol_verified": true,
+        "live": true,
+        "cases": 20,
+        "errors": 0,
+        "evidence_preserved": 16,
+        "evidence_cases": 16,
+        "evidence_preservation_rate": 1.0,
+        "rule_answer_passed": 16,
+        "rule_answer_accuracy": 0.8,
+        "usage": {
+          "chat": {
+            "calls": 20,
+            "input_tokens": 7893,
+            "output_tokens": 390
+          },
+          "embedding": {
+            "calls": 136,
+            "input_tokens": 36507,
+            "output_tokens": 0
+          }
+        },
+        "actual_paid": null,
+        "scope": "新增内部定向题；真实回答与流程证据指标分列；人工复核尚未执行"
+      }
+    }
+  ],
+  "automated_checks": {
+    "counts": {
+      "passed": 233,
+      "skipped": 114
+    },
+    "skip_reasons": {
+      "未配置测试MySQL": 114
+    },
+    "missing_function_docstrings": [],
+    "scope": "Latest result per unique test across full suite and focused follow-ups; SQLite and dedicated Redis exercised, MySQL absent."
+  },
+  "final_source_verified": true,
+  "all_attempts_reported_usage": {
+    "chat": {
+      "calls": 100,
+      "input_tokens": 40813,
+      "output_tokens": 1707
+    },
+    "embedding": {
+      "calls": 680,
+      "input_tokens": 182223,
+      "output_tokens": 0
+    }
+  },
+  "separate_access_and_format_probes": {
+    "chat_calls": 2,
+    "chat_input_tokens": 452,
+    "chat_output_tokens": 27,
+    "embedding_calls": 1,
+    "embedding_input_tokens": 4,
+    "failed_authentication_attempts": 2,
+    "scope": "Usage shown separately; not included in paired metrics."
+  }
+}

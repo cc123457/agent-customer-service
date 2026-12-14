@@ -234,7 +234,8 @@ def test_failed_agent_keeps_user_record_with_failed_status(repository):
     asyncio.run(run())
 
 
-def test_http_history_and_memory_management_enforce_jwt_user(repository):
+def test_http_history_and_memory_management_enforce_jwt_user(repository, authenticated_accounts):
+    """临时账号通过当前状态检查后，真实HTTP历史、记忆和删除操作继续按JWT身份隔离。"""
     async def run():
         import httpx
         from fastapi import FastAPI

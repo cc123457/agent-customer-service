@@ -3,6 +3,7 @@ import hashlib
 import re
 from dataclasses import dataclass
 from memory.fact_rules import explicit_effective_date, normalize_candidate
+from memory.conflict_resolution import clarification_message
 
 import jieba
 
@@ -105,8 +106,9 @@ def query_terms(query):
     ))[:12]
 
 
-def recall_memories(repository, user_id, query, recent, semantic_index=None, read_plan=None):
+def recall_memories(repository, user_id, query, recent, semantic_index=None, read_plan=None, require_fresh=False, policy=None):
     """按问题选择结构化字段并召回本人相关笔记；数量有界，不把全部长期记忆塞给模型。"""
+    # 1. 没有显式读计划时，用问题与少量近期原话选择字段，帮助解析“它”等指代。
     previous = " ".join(message["content"][:100] for message in recent[-4:] if message["role"] == "user")
     search = query + " " + previous
     keys = ["reply_style"]
@@ -115,11 +117,17 @@ def recall_memories(repository, user_id, query, recent, semantic_index=None, rea
     if re.search(r"拖地|地面|地板|选购|推荐|买", search):
         keys.extend(["floor_type", "pet_status"])
     terms = query_terms(search)
+    # 有统一分析器读计划时，以计划为准；不需要自由笔记时terms为空，不做笔记关键词召回。
     if read_plan is not None:
         keys = read_plan.fact_keys
         terms = query_terms(query) if read_plan.search_notes else []
         search = read_plan.query or query
-    results = repository.search_memories(user_id, terms, keys)
+    # 2. SQL/缓存获取有限字段与关键词笔记；可选向量路补充同义表达，只按记忆ID去重。
+    # 本轮有更正/写入时直接SQL，普通请求复用同阶段遗忘策略；缓存不替代最终授权。
+    options = {"require_fresh": True} if require_fresh else {}
+    if policy is not None:
+        options["policy"] = policy
+    results = repository.search_memories(user_id, terms, keys, **options)
     if semantic_index:
         seen = {row["id"] for row in results}
         results.extend(row for row in semantic_index.search(user_id, search) if row["id"] not in seen)
@@ -128,15 +136,22 @@ def recall_memories(repository, user_id, query, recent, semantic_index=None, rea
         entity = read_plan.entity
     if entity:
         results = [row for row in results if row.get("entity_id", "profile") in (entity, "profile")]
+    # 3. 冲突与多对象不是可以直接回答的事实，增加needs_clarification标志供服务要求澄清。
     unresolved = repository.unresolved_conflicts(user_id, keys, entity) if hasattr(repository, "unresolved_conflicts") else []
     for conflict in unresolved:
-        results.append({"id": "conflict:" + str(conflict["id"]), "memory_key": conflict["memory_key"],
-                        "value": "存在互相矛盾的设备陈述，请先询问具体设备/型号，不要猜测。", "source_message_id": conflict["source_message_id"],
-                        "needs_clarification": True, "entity_id": conflict["entity_id"]})
+        # 标记携带冲突原因、属性和对象；正文与最终回复共用同一生成规则，避免全称为型号冲突。
+        marker = {"id": "conflict:" + str(conflict["id"]), "memory_key": conflict["memory_key"],
+                  "attribute": conflict["memory_key"], "source_message_id": conflict["source_message_id"],
+                  "needs_clarification": True, "clarification_reason": "conflicting_values",
+                  "entity_id": conflict["entity_id"]}
+        marker["value"] = clarification_message([marker])
+        results.append(marker)
     devices = [row for row in results if row.get("attribute", row["memory_key"]) == "device_model"]
     if not entity and len({row.get("entity_id", "profile") for row in devices}) > 1:
-        results.append({"id": "clarify:entity", "memory_key": "device_selection", "source_message_id": devices[0]["source_message_id"],
-                        "value": "用户有多台设备；若问题未指明对象，先询问是哪台设备。", "needs_clarification": True})
+        marker = {"id": "clarify:entity", "memory_key": "device_selection", "source_message_id": devices[0]["source_message_id"],
+                  "needs_clarification": True, "clarification_reason": "multiple_devices"}
+        marker["value"] = clarification_message([marker])
+        results.append(marker)
     return sorted(results, key=lambda row: (
         row.get("needs_clarification", False),
         row["memory_key"] in keys,

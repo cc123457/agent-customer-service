@@ -1,3 +1,6 @@
 chat_model_name: qwen3.5-omni-flash
+# 单次模型HTTP请求的超时秒数；SDK最多额外重试2次，整轮仍受memory.yml的90秒截止时间约束。
+chat_timeout_seconds: 20
+chat_max_retries: 2
 embedding_model_name: text-embedding-v3
 embedding_dimensions: 1024

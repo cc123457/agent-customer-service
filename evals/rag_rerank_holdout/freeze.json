@@ -1,0 +1,18 @@
+{
+  "cases_sha256": "baba114b1beb082b5b30cdcabaa1fede59ef14df0d4d54cfe2771debcc3e4262",
+  "chunks_sha256": "7ce18dde8216043dc0cd022d080ce06553877c28f7745505cef9e46606f04dba",
+  "original_freeze": {
+    "frozen_at": "2026-12-01T04:54:07.342883+00:00",
+    "cases_sha256": "88a704f5de2ce743815b9f74c11611c82fce59003da3aff01870df086fbd3e6d",
+    "chunks_sha256": "7ce18dde8216043dc0cd022d080ce06553877c28f7745505cef9e46606f04dba",
+    "builder_sha256": "907b71d1a90eb71dcee4b7a3857aba1607e4f8f246bf81b1c32a38a9305e944e",
+    "cases": 80,
+    "positive": 64,
+    "negative": 16,
+    "before_rerank_development": true,
+    "reviewer": "implementation assistant",
+    "independent_human_review": false
+  },
+  "annotation_corrected_after_first_run": true,
+  "scope": "用于复现标签勘误后的旧输出或回归，不冒称新增未见题。"
+}

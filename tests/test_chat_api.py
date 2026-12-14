@@ -65,7 +65,8 @@ def test_stream_failure_sends_error_and_done(repository):
     asyncio.run(run())
 
 
-def test_jwt_identity_scopes_real_http_requests(repository):
+def test_jwt_identity_scopes_real_http_requests(repository, authenticated_accounts):
+    """临时账号库验签与查状态后进入真实聊天路由，两个已注册用户的同名会话保持隔离。"""
     class Agent:
         async def execute_stream(self, messages, user_id):
             yield {"type": "answer", "content": f"当前身份 {user_id}"}

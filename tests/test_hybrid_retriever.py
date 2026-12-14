@@ -1,4 +1,4 @@
-from unittest.mock import Mock, mock_open
+from unittest.mock import Mock
 
 import pytest
 from langchain_core.documents import Document
@@ -7,7 +7,11 @@ from rag.vector_store import HybridRetriever, VectorStoreService
 
 
 def make_service(texts):
+    """构造不发网络请求的检索组件替身，保留真实BM25和RRF供断言。"""
     service = VectorStoreService.__new__(VectorStoreService)
+    from utils.config_handler import chroma_conf
+    service.config = dict(chroma_conf)
+    service.config['rerank'] = {'enabled': False}  # 本组只回归原BM25/RRF，不调用排序接口。
     service.vector_store = Mock()
     service.vector_store.get.return_value = {
         "documents": texts, "metadatas": [{} for text in texts],
@@ -57,18 +61,14 @@ def test_chinese_keyword_recall_and_custom_limit():
     assert service._bm25_retriever is cached
 
 
-def test_successful_ingestion_invalidates_bm25(monkeypatch):
-    import rag.vector_store as vector_module
-
+def test_successful_ingestion_invalidates_bm25(tmp_path):
+    """真实读取一个临时TXT，成功写入后本实例BM25必须在下次查询重建。"""
     service = make_service(["old document"])
+    service.md5_store = str(tmp_path / "knowledge.md5")
     previous = service._get_bm25_retriever()
-    service.spliter = Mock()
-    service.spliter.split_documents.return_value = [Document(page_content="new document")]
-    monkeypatch.setattr(vector_module, "listdir_with_allowed_type", lambda *args: ["new.txt"])
-    monkeypatch.setattr(vector_module, "get_file_md5_hex", lambda path: "new-md5")
-    monkeypatch.setattr(vector_module, "txt_loader", lambda path: [Document(page_content="new document")])
-    monkeypatch.setattr("builtins.open", mock_open(read_data=""))
-    service.load_document()
+    source = tmp_path / "new.txt"
+    source.write_text("new document", encoding="utf-8")
+    assert service.load_document([source])[0]["status"] == "indexed"
     service.vector_store.add_documents.assert_called_once()
     assert service._bm25_retriever is None
     service.vector_store.get.return_value = {"documents": ["new document"], "metadatas": [{}]}

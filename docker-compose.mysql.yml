@@ -18,6 +18,8 @@ services:
   backend:
     environment:
       MEMORY_DATABASE_URL: ${MEMORY_DATABASE_URL:?Set the container MySQL URL in .env}
+      # 默认关闭事实缓存；开启后使用同一旁路路径，遗忘检查仍执行。
+      MEMORY_FACT_CACHE_ENABLED: ${MEMORY_FACT_CACHE_ENABLED:-false}
     depends_on:
       memory-db:
         condition: service_healthy

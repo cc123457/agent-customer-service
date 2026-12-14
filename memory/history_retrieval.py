@@ -141,14 +141,24 @@ class HistoryRetriever:
                 scores[identity] += 1 / (self.rrf_k + rank)
         return sorted(scores, key=lambda identity: scores[identity], reverse=True), scores
 
-    def search(self, user_id, query, *, session_id=None, after=None, before=None, exclude_turn_ids=()):
+    def search(self, user_id, query, *, session_id=None, after=None, before=None, exclude_turn_ids=(), after_message_id=None):
         """过滤→完整问答→BM25/语义→RRF→SQL再授权复核；返回原文，不返回向量库正文。"""
         if not self.enabled or not query.strip():
             return []
         if any(value is not None and not math.isfinite(value) for value in (after, before)):
             raise ValueError("历史检索时间必须是有限数值")
-        filters = dict(session_id=session_id, after=after, before=before, exclude_turn_ids=exclude_turn_ids)
-        turns = self._hydrate(self.repository.history_turns(user_id, limit=self.max_turns, **filters))
+        # 1. SQL先按认证用户、日期、会话及排除轮次过滤，再取有上限的候选；不是全库裸向量搜索。
+        filters = dict(session_id=session_id, after=after, before=before, exclude_turn_ids=exclude_turn_ids,
+                       after_message_id=after_message_id)
+        # 近期窗口供冷启动/浏览使用；倒排候选来自该用户全量已索引记录，能找到200轮之外的关键词。
+        from db.history_search import keyword_candidates
+        seeds = self.repository.history_turns(user_id, limit=self.max_turns, **filters)
+        older_ids = keyword_candidates(self.repository, user_id, tokenize_history(query), self.max_turns, **filters)
+        known = {turn["turn_id"] for turn in seeds}
+        if older_ids:
+            seeds.extend(turn for turn in self.repository.history_turns(
+                user_id, limit=len(older_ids), turn_ids=older_ids, **filters) if turn["turn_id"] not in known)
+        turns = self._hydrate(seeds)
         allowed = self.repository.access_policy(user_id).turns(turns)
         if self.semantic_index is not None and hasattr(self.semantic_index, "remove_turns"):
             allowed_ids = {turn["turn_id"] for turn in allowed}
@@ -160,22 +170,37 @@ class HistoryRetriever:
         turns = allowed
         if not turns:
             return []
+        # 指纹记录“这次排序所用的原文版本”，最后回SQL时必须仍然一致。
         fingerprints = {turn["turn_id"]: turn_fingerprint(turn) for turn in turns}
         terms_query = re.sub(r"\d{4}-\d{2}-\d{2}|最近\d{1,3}天", "", query)
         scoped_listing = not tokenize_history(terms_query) and (after is not None or before is not None or session_id is not None)
+        # 2. 纯日期/会话浏览按时间取记录；带主题词时才进行BM25与语义双路召回。
         lexical = self._lexical(query, turns) if not scoped_listing else []
         semantic = []
+        semantic_spans = {}
         if self.semantic_index is not None and not scoped_listing:
             try:
-                found = self.semantic_index.search(user_id, query, turns)
+                if callable(getattr(type(self.semantic_index), "search_all", None)):
+                    found = self.semantic_index.search_all(user_id, query, turns, **filters)
+                    # 全量向量可能带回种子窗口以外的旧轮次，必须先恢复SQL原文及做遗忘检查。
+                    extra_ids = [row["turn_id"] for row in found if row["turn_id"] not in fingerprints]
+                    if extra_ids:
+                        extras = self.repository.access_policy(user_id).turns(self._hydrate(
+                            self.repository.history_turns(user_id, limit=len(extra_ids), turn_ids=extra_ids, **filters)))
+                        fingerprints.update({turn["turn_id"]: turn_fingerprint(turn) for turn in extras})
+                else:
+                    found = self.semantic_index.search(user_id, query, turns)
                 semantic = [row["turn_id"] for row in found
                             if fingerprints.get(row["turn_id"]) == row["fingerprint"]]
+                semantic_spans = {row["turn_id"]: row.get("spans", []) for row in found if row["turn_id"] in semantic}
             except Exception:
                 logger.warning("历史语义检索不可用，继续使用BM25关键词召回", exc_info=True)
         scoped = [turn["turn_id"] for turn in turns[:self.candidate_limit]] if scoped_listing else []
+        # 3. _fuse在每路内部先按turn_id去重再累加排名分，不直接相加BM25与向量原始分。
         ranked, scores = self._fuse([lexical, semantic, scoped])
         if not ranked:
             return []
+        # 4. 排序可能耗时，之后再读取SQL当前原文与遗忘规则，拒绝中途已失效/变化的候选。
         fresh = self._hydrate(self.repository.history_turns(
             user_id, limit=len(ranked), turn_ids=ranked, **filters,
         ))
@@ -183,6 +208,8 @@ class HistoryRetriever:
         valid = {turn["turn_id"]: turn for turn in fresh
                  if turn_fingerprint(turn) == fingerprints.get(turn["turn_id"])}
         return [dict(valid[identity], score=scores[identity],
+                      evidence_spans=semantic_spans.get(identity, []),
+                      evidence_terms=tokenize_history(query), evidence_fingerprint=fingerprints[identity],
                      matched_by=[name for name, ids in (("bm25", lexical), ("semantic", semantic), ("scope", scoped)) if identity in ids])
                 for identity in ranked if identity in valid][:self.result_limit]
 

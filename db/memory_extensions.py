@@ -33,6 +33,8 @@ scheduled_facts = Table(
     Column("status", String(16), nullable=False),
     Index("ix_memory_scheduled_due", "user_id", "status", "effective_at"),
 )
+schedule_due_index = Index("ix_memory_schedule_global_due", scheduled_facts.c.status,
+                           scheduled_facts.c.effective_at, scheduled_facts.c.user_id)
 archive_batches = Table(
     "memory_archive_batches", metadata,
     Column("id", String(32), primary_key=True),

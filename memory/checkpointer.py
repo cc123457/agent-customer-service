@@ -58,6 +58,8 @@ class SqlCheckpointSaver(BaseCheckpointSaver):
         writes = connection.execute(select(checkpoint_writes).where(*identity).order_by(
             checkpoint_writes.c.task_path, checkpoint_writes.c.task_id, checkpoint_writes.c.write_index,
         )).mappings().all()
+        # CheckpointTuple依次装入定位配置、图状态、元数据、父快照配置和待提交节点结果。
+        # serde恢复的是框架保存的类型化状态，不从历史问答重新推测图执行到了哪一步。
         return CheckpointTuple(
             self._config(row["thread_id"], row["namespace"], row["checkpoint_id"]),
             self.serde.loads_typed((row["payload_type"], row["payload"])),
@@ -104,6 +106,8 @@ class SqlCheckpointSaver(BaseCheckpointSaver):
     def put(self, config, checkpoint, metadata, new_versions):
         """短事务保存完整快照和父ID；不依赖外部原文表，不跨模型调用持有事务。"""
         thread, namespace = self._keys(config)
+        # 同一thread_id是一轮内部执行，不是用户所有会话共用一个线程。
+        # 配置中的checkpoint_id指向上一快照，保存为parent_id后可追踪执行父链。
         kind, payload = self.serde.dumps_typed(checkpoint)
         metadata_kind, metadata_payload = self.serde.dumps_typed(get_checkpoint_metadata(config, metadata))
         values = dict(thread_id=thread, namespace=namespace, checkpoint_id=checkpoint["id"],
@@ -117,6 +121,8 @@ class SqlCheckpointSaver(BaseCheckpointSaver):
         """保留成功任务的首次输出，允许错误/interrupt等保留槽更新，支持失败超步的继续执行。"""
         thread, namespace = self._keys(config)
         with self.engine.begin() as connection:
+            # 超步中某任务已成功、其他任务失败时，保留已成功结果供框架继续执行，减少重复运行。
+            # 这不保证外部工具的副作用恰好执行一次，业务写操作仍需各自幂等。
             for index, (channel, value) in enumerate(writes):
                 kind, payload = self.serde.dumps_typed(value)
                 upsert(connection, checkpoint_writes, dict(

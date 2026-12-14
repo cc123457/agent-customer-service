@@ -5,31 +5,46 @@ from langchain.agents import create_agent
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
 from model.factory import chat_model
-from utils.prompt_loader import load_system_prompts
+from utils.prompt_loader import compose_agent_prompt
 from utils.observability import get_langfuse_handler
-from memory.answer_policy import MEMORY_ANSWER_POLICY
+from utils.config_handler import agent_conf
+from agent.tools.context_budget import ModelContextBudgetMiddleware
+from agent.tools.web_search import completed_web_calls, web_search, with_web_sources
 from agent.tools.agent_tools import (rag_summarize, get_user_location, get_user_id,
                                      get_current_month, fetch_external_data, fill_context_for_report)
-from agent.tools.middleware import monitor_tool, log_before_model, report_prompt_switch
+from agent.tools.middleware import (ToolArgumentMiddleware, monitor_tool,
+                                    report_prompt_switch)
 
 
 class ReactAgent:
-    def __init__(self, checkpointer=None, model=None, tools=None, system_prompt=None):
+    def __init__(self, checkpointer=None, model=None, tools=None, system_prompt=None, context_budget=None, summary_model=None):
         """由 api/deps.py 首次创建：注册内置/MCP工具、中间件，并构造 Agent 图。
 
         可注入持久化Checkpointer与测试模型；执行线程按请求隔离，跨轮上下文仍由业务层选择。
+        搜索工具在已配置TAVILY_API_KEY时注册，不要求所有部署都配置联网服务。
+        工具参数在模型返回后、工具执行前统一校验；每执行最多纠正一次，次数随检查点保存。
+        context_budget默认读agent.yml；summary_model可注入测试模型，默认复用本轮模型。
+        接近阈值只压缩旧轨迹的请求视图，原始消息和最近完整工具批次保留。
         """
         # 内置工具（自己写的 @tool）；天气工具改由 MCP 服务提供
         builtin_tools = [rag_summarize, get_user_location, get_user_id,
                          get_current_month, fetch_external_data, fill_context_for_report]
+        if os.getenv('TAVILY_API_KEY', '').strip():
+            builtin_tools.append(web_search)
         mcp_tools = self._load_weather_mcp_tools() if tools is None else []
         self.checkpointer = checkpointer
+        self.system_prompt_override = system_prompt
+        registered_tools = tools if tools is not None else builtin_tools + mcp_tools
 
         self.agent = create_agent(
             model=model or chat_model,
-            system_prompt=(system_prompt if system_prompt is not None else load_system_prompts()) + "\n" + MEMORY_ANSWER_POLICY,
-            tools=tools if tools is not None else builtin_tools + mcp_tools,
-            middleware=[monitor_tool, log_before_model, report_prompt_switch],
+            system_prompt=compose_agent_prompt(system_prompt),
+            tools=registered_tools,
+            # 模型包装器按注册顺序从外向内执行；预算放最后，才能看到已切换的真实系统提示。
+            # 压缩只更新本次模型视图和少量摘要元数据，原消息及SQL原文不变。
+            middleware=[ToolArgumentMiddleware(registered_tools), monitor_tool, report_prompt_switch,
+                        ModelContextBudgetMiddleware(summary_model=summary_model,
+                            **(agent_conf['model_context'] if context_budget is None else context_budget))],
             checkpointer=checkpointer,
         )
         # Langfuse 链路追踪（可选：未配置 key 则为 None，不启用追踪）
@@ -60,21 +75,25 @@ class ReactAgent:
         创建本轮 Runtime Context，执行 Agent 图并将状态更新转换成事件字典；
         图框架负责真正执行工具，本方法只提取调用请求与回答用于展示。
         stream_mode='values' 是状态事件，不是逐 Token 流；action 不表示工具已成功。
+        带工具调用的消息须等参数校验钩子通过后才展示，防止把失败调用伴随的文字当成最终答案。
+        恢复时尚未校验的末条工具消息保留展示机会；历史消息继续去重，校验失败仍向外抛出。
 
         每段输出是一个 dict：
         - {"type": "action", "content": "调用工具 xxx，参数 ..."}  # 工具调用请求展示
-        - {"type": "answer", "content": "..."}                      # 最终回答
+        - {"type": "answer", "content": "..."}                      # 最终回答，成功联网时补实际来源
 
         user_id：当前登录用户，通过 runtime context 传给工具（供 get_user_id 使用）。
 
         注意：必须走异步链路——MCP 工具仅支持异步调用，同步调用会 NotImplementedError。
         """
+        # 新请求提交服务选择的上下文；恢复传None，让图运行时从同一执行线程的快照继续。
         input_dict = None if resume else {
             "messages": messages,
         }
 
         # runtime context：report 用于提示词切换；user_id 用于工具获取当前用户
-        context = {"report": False}
+        context = {"report": False, "web_search_calls": 0,
+                   "system_prompt_override": self.system_prompt_override}
         if user_id:
             context["user_id"] = user_id
 
@@ -93,6 +112,7 @@ class ReactAgent:
             if not execution_id:
                 raise ValueError("持久执行必须提供服务端生成的execution_id")
             stream_kwargs["config"]["configurable"] = {"thread_id": execution_id}
+            # 每个图步骤继续前等待快照提交，减少运行状态已前进但数据库快照尚未落盘的窗口。
             stream_kwargs["durability"] = "sync"
         elif resume:
             raise ValueError("未配置持久检查点，不能恢复")
@@ -103,19 +123,34 @@ class ReactAgent:
             snapshot = await self.agent.aget_state(stream_kwargs["config"])
             if not snapshot.values:
                 raise ValueError("找不到可恢复的检查点")
+            # 恢复同一轮时沿用已经保存的搜索计数，不因重连重置搜索预算。
+            context['web_search_calls'] = completed_web_calls(snapshot.values.get('messages', []))
             if any(getattr(message, "name", None) == "fill_context_for_report" for message in snapshot.values.get("messages", [])):
                 context["report"] = True
+            # 图已经生成最终回答但服务还没归档也可恢复：返回已保存答案，不再调用回答模型。
+            latest = snapshot.values.get("messages", [])[-1]
             if not snapshot.next:
-                latest = snapshot.values.get("messages", [])[-1]
                 if latest.type == "ai" and not latest.tool_calls and latest.content:
-                    yield {"type": "answer", "content": latest.content.strip()}
+                    yield {"type": "answer", "content": with_web_sources(latest.content.strip(), snapshot.values.get('messages', []))}
                     return
                 raise ValueError("检查点没有待继续步骤或有效最终回答")
-            seen.update(message.id for message in snapshot.values.get("messages", []) if message.id)
+            # 模型输出已落盘、校验钩子尚未执行时，这条消息还没有向前端展示过。
+            # 只为末条待校验调用保留机会，历史已完成调用仍进入seen，避免恢复时重播action。
+            unvalidated_tool_message_id = (
+                latest.id if latest.type == "ai" and (latest.tool_calls or latest.invalid_tool_calls)
+                and snapshot.values.get("validated_tool_message_id") != latest.id else None
+            )
+            seen.update(message.id for message in snapshot.values.get("messages", [])
+                        if message.id and message.id != unvalidated_tool_message_id)
 
         # 异步流式（MCP 工具仅支持异步调用）
         async for chunk in self.agent.astream(input_dict, **stream_kwargs):
             latest_message = chunk["messages"][-1]
+            # 模型节点会先产生状态事件，after_model随后才校验；此时不能提前展示未校验调用。
+            # 不加入seen，让同一AI消息在校验通过后的状态事件中正常展示一次。
+            if latest_message.type == 'ai' and (latest_message.tool_calls or latest_message.invalid_tool_calls):
+                if chunk.get('validated_tool_message_id') != latest_message.id:
+                    continue
             if latest_message.id and latest_message.id in seen:
                 continue
             if latest_message.id:
@@ -134,7 +169,7 @@ class ReactAgent:
 
             # 2. 最终回答（AI 消息、无工具调用、content 非空）
             elif latest_message.type == "ai" and latest_message.content:
-                yield {"type": "answer", "content": latest_message.content.strip()}
+                yield {"type": "answer", "content": with_web_sources(latest_message.content.strip(), chunk['messages'])}
 
     async def checkpoints(self, execution_id, limit=30):
         """服务层授权后调用，返回有限检查点摘要；不暴露序列化原始状态或允许客户端指定线程。"""

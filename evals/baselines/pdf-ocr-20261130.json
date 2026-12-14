@@ -1,0 +1,121 @@
+{
+  "scope": "内部受控短页和可选现有长PDF渲染变体，非自然采集扫描分布或线上指标",
+  "dataset_sha256": "6c678407865090a7c6b9c110f5742d2520ef12fd231aa570d469964fec77a418",
+  "summaries": [
+    {
+      "arm": "text_only",
+      "kind": "native",
+      "cases": 9,
+      "failures": 0,
+      "character_error_rate": 0.0,
+      "identifier_accuracy": 1.0,
+      "bm25_evidence_recall_at3": 1.0,
+      "ocr_pages": 0,
+      "pages": 16,
+      "mean_seconds": 0.5328281555686973
+    },
+    {
+      "arm": "text_only",
+      "kind": "scan",
+      "cases": 9,
+      "failures": 0,
+      "character_error_rate": 1.0,
+      "identifier_accuracy": 0.0,
+      "bm25_evidence_recall_at3": 0.0,
+      "ocr_pages": 0,
+      "pages": 16,
+      "mean_seconds": 0.00497208892678221
+    },
+    {
+      "arm": "text_only",
+      "kind": "mixed",
+      "cases": 9,
+      "failures": 0,
+      "character_error_rate": 0.974547623782064,
+      "identifier_accuracy": 0.0,
+      "bm25_evidence_recall_at3": 0.0,
+      "ocr_pages": 0,
+      "pages": 16,
+      "mean_seconds": 0.010247277794405818
+    },
+    {
+      "arm": "ocr_auto",
+      "kind": "native",
+      "cases": 9,
+      "failures": 0,
+      "character_error_rate": 0.0,
+      "identifier_accuracy": 1.0,
+      "bm25_evidence_recall_at3": 1.0,
+      "ocr_pages": 0,
+      "pages": 16,
+      "mean_seconds": 0.4602306221818758
+    },
+    {
+      "arm": "ocr_auto",
+      "kind": "scan",
+      "cases": 9,
+      "failures": 0,
+      "character_error_rate": 0.0,
+      "identifier_accuracy": 1.0,
+      "bm25_evidence_recall_at3": 1.0,
+      "ocr_pages": 16,
+      "pages": 16,
+      "mean_seconds": 5.605128355531229
+    },
+    {
+      "arm": "ocr_auto",
+      "kind": "mixed",
+      "cases": 9,
+      "failures": 0,
+      "character_error_rate": 0.0,
+      "identifier_accuracy": 1.0,
+      "bm25_evidence_recall_at3": 1.0,
+      "ocr_pages": 16,
+      "pages": 16,
+      "mean_seconds": 4.1854061332996935
+    }
+  ],
+  "live_hybrid": null,
+  "versions": {
+    "rapidocr": "3.10.0",
+    "pypdfium2": "5.13.0",
+    "onnxruntime": "1.31.1"
+  },
+  "limits": [
+    "内部受控合成页，未声称真实扫描分布效果",
+    "默认仅测真实OCR及真实BM25，不冒充真实向量或最终问答效果",
+    "不调用聊天模型"
+  ],
+  "native_regression": {
+    "pages_old": 8,
+    "pages_new": 8,
+    "ocr_pages": 0,
+    "all_page_text_equivalent": true,
+    "old_characters": 5098,
+    "new_characters": 5325
+  },
+  "automated_tests": {
+    "full_regression": {
+      "passed": 271,
+      "skipped": 136,
+      "warnings": 14
+    },
+    "additional_real_chroma_test": {
+      "passed": 1
+    },
+    "scope": "各用例最新结果合计272通过；跳过是本次未配置/不可达的专用服务，不代表全部集成验证"
+  },
+  "source_sha256": {
+    "utils/file_handler.py": "e643d4ee601fcbcb046be2acc2c40ef590cdce68e8cd6ff44c15c5507f7c6aa2",
+    "utils/pdf_parser.py": "e43b194e349b37ddfe7ed525ed2036ac10067a991a1648b667974059da85e2bc",
+    "rag/ingestion.py": "a178b80e0bedd2a61f37e946f0517f0c57b2fb760227a6b830f810365515664f",
+    "rag/vector_store.py": "af7fe0defcd4209bf5fd92a8ef8d3c3e205fcf359c0bb20f9da610a0be60fafd",
+    "scripts/ingest_knowledge.py": "35c72273b13d9fe079fc332d2e41d27e86ec80718cc820b2f3a518de1ad3c71e",
+    "scripts/build_pdf_ocr_cases.py": "16b12e608b2efc3796fc7f5c8e939e5a92d5ddb69ded61905b348b4616356642",
+    "scripts/evaluate_pdf_ocr.py": "ee44d7a06230df7c2f56ca67dfcb230240ae25bf0598a328f33ada7d5bfae8ef",
+    "tests/test_hybrid_retriever.py": "64efa008571cf864d080d3ad1e137d62a336d120d5b7221dfa19fa64d8cc8ae6",
+    "tests/test_pdf_ingestion.py": "2ab1d181c14adc4836d656bd6f17e9a5560cf2c4a825a0df4a3a085dfe5d9c7f"
+  },
+  "first_24_page_run": "工作区evaluation-v1，保留首轮；扩展48页另存evaluation-v2，没有覆盖原结果",
+  "actual_paid": null
+}

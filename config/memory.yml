@@ -1,60 +1,70 @@
+# 模型输入预算用UTF-8字节加固定开销估算；名称中的Token不代表供应商精确计费Token。
+# api/deps.py把本节展开成ChatService构造参数；修改后须重新创建服务对象才生效。
 service:
-  history_window: 20
-  context_budget: 8192
-  summary_budget: 1024
-  summary_input_budget: 16000
-  summary_timeout: 20
-  retry_cooldown: 30
-  turn_timeout: 90
-  lease_seconds: 120
+  # history_window按消息条数计，通常用户和助手各占1条；不是20轮。
+  history_window: 20       # 近期候选窗口与未摘要消息数水位；超预算可提前摘要，SQL原文不删除。
+  # keep_after_compress未配置，默认history_window//2=10，并保护完整问答边界。
+  context_budget: 8192     # 回答准备上下文总额度，包含近期问答、摘要、长期/历史参考块。
+  summary_budget: 1024    # 每批摘要正文上限；不是在8192之外再追加的额外输入额度。
+  summary_input_budget: 16000 # 每批摘要的指令+阶段摘要+本批原文整体输入上限。
+  summary_timeout: 20       # 每批摘要调用最多等待秒数。
+  retry_cooldown: 30        # 摘要失败发生后，再完整冷却30秒。
+  turn_timeout: 90          # 一轮上下文准备与回答共用的处理时间上限。
+  lease_seconds: 120        # 处理权比请求截止时间长，预留SQL收尾与释放余量。
 
-  max_summary_batches: 8
-  compression_timeout: 40
-  long_term_budget: 1200
-  archive_budget: 1600
+  max_summary_batches: 8    # 总模型调用上限；完整问答前缀逐段提交，半轮阶段摘要不提交。
+  compression_timeout: 40   # 所有摘要批次合计等待上限，与单批20秒分别控制。
+  long_term_budget: 1200    # 注入模型的长期事实/笔记预算，不是数据库存储容量。
+  archive_budget: 1600      # 本轮历史问答片段预算，不是冷档案文件大小。
 
 analysis:
-  enabled: true
-  model_enabled: true
-  timeout: 3
-  input_budget: 4096
+  enabled: true            # 关闭时退保守读取；确定写入及遗忘规则仍执行。
+  model_enabled: true      # 是否向分析器注入模型；False时仍能运行规则。
+  timeout: 3               # 一次统一读写分析最多等待3秒，不是摘要超时。
+  input_budget: 4096       # 分析指令+Schema+少量近期消息/摘要的估算额度。
 
 fact_cache:
-  enabled: true
-  ttl_seconds: 7200
-  ttl_jitter_seconds: 600
-  empty_ttl_seconds: 300
-  refresh_threshold_seconds: 3600
-  max_keys_per_user: 32
-  max_payload_bytes: 65536
-  retry_cooldown: 5
+  enabled: false                 # 默认走SQL；同一旁路实现验证有收益后开启，无双读取模式。
+  ttl_seconds: 300               # 固定TTL，从SQL读取开始计时；过期只回源，不删除正式记忆。
+  ttl_jitter_seconds: 30         # 非空结果加0~30秒抖动，命中不延长截止时间。
+  empty_ttl_seconds: 60          # 全部固定字段均无结果时短缓存，避免重复空查。
+  max_payload_bytes: 65536       # 每用户缓存正文最多64KiB，超限直接使用SQL结果。
+  retry_cooldown: 5              # Redis故障后暂时旁路SQL，区别于摘要失败冷却。
+
+cache_maintenance:
+  enabled: true           # API仅维护已经创建的记忆仓库；命令行也可单独执行。
+  interval_seconds: 2     # 失效通知失败后由Outbox持久重试，不保证两秒内必然完成。
+  batch_size: 20          # 每批到期用户/待办上限，不在单次循环无限补偿。
 
 semantic:
-  enabled: true
-  directory: data/personal_memory_index
-  min_similarity: 0.3
+  enabled: true            # 个人长期事实/笔记语义索引，不控制产品知识库或历史向量通道。
+  directory: data/personal_memory_index # 个人记忆Chroma目录，当前正文仍以SQL为准。
+  min_similarity: 0.3      # 1-余弦距离的入选阈值，不代表答案正确概率。
 
 history_retrieval:
-  enabled: true
-  max_turns: 200
-  candidate_limit: 12
-  result_limit: 3
-  rrf_k: 60
+  enabled: true            # 历史问答检索开关，与长期事实召回分别控制。
+  max_turns: 200           # 近期种子及全量倒排各最多200轮；向量可搜索本人全部已回填历史。
+  candidate_limit: 12      # 各路进入融合的候选上限，不等于最终模型输入条数。
+  result_limit: 3          # 复核后最多返回3轮，是否放入模型还受上下文预算限制。
+  rrf_k: 60               # RRF累计1/(60+rank)的平滑常数，不是取前60条。
   semantic:
-    enabled: true
-    directory: data/history_index
-    candidate_limit: 12
-    min_similarity: 0.3
-    chunk_chars: 1000
-    chunk_overlap: 150
+    enabled: true          # 仅历史向量通道；关闭后仍可用BM25历史关键词检索。
+    directory: data/history_index # 与个人记忆索引和产品知识库分开保存。
+    candidate_limit: 12    # 先取最多12个向量块，再按轮次保留最高分、去重。
+    min_similarity: 0.3    # 块相似度阈值，不是检索召回率或问答准确率。
+    chunk_chars: 300       # 与1600字节历史参考预算协调，优先让一个命中块能完整装入；不是精确Token数。
+    chunk_overlap: 60      # 相邻块重叠60字符，步长240；缩块会增加首次建索引Embedding用量。
 
+# 维护命令默认预览；--apply才改数据。会话期限按最后活动时间，冷档案期限按原文时间。
+# scripts/maintain_memory.py读取本节；默认只预览，--apply才修改，不会自动启动定时任务。
 retention:
-  archive_after_days: 90
-  cold_archive_days: 365
-  archive_directory: data/memory_archives
-  summary_versions_to_keep: 5
-  completed_checkpoint_days: 30
-  failed_checkpoint_days: 7
-  max_hot_bytes_per_user: 10000000
-  max_active_notes_per_user: 200
-  max_answer_bytes: 32000
+  archive_after_days: 90   # 筛选创建超90天且已摘要覆盖/失败的原文，还需会话不持有活动租约。
+  cold_archive_days: 365   # 以批次中最新一条原消息时间判断，避免归档重新延长保留期。
+  inactive_conversation_days: 180 # 不活跃会话整会话清理；0关闭，只有维护命令--apply才执行。
+  archive_directory: data/memory_archives # gzip原文目录，SQL保留消息ID及批次映射。
+  summary_versions_to_keep: 5 # 每会话保留最新5个历史摘要版本；会话表当前摘要另行保存。
+  completed_checkpoint_days: 30 # 当前按完成请求created_at筛选，整执行线程清理。
+  failed_checkpoint_days: 7 # 当前按失败请求created_at筛选，不清持有活动租约的会话。
+  max_hot_bytes_per_user: 10000000 # 每用户热原文UTF-8字节配额；超额拒绝新增，不静默删历史。
+  max_active_notes_per_user: 200 # 活跃自由笔记上限；待生效计划也分别使用此数量上限。
+  max_answer_bytes: 32000  # 单轮完整回答归档字节上限，不是模型max_tokens。

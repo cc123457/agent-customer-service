@@ -121,7 +121,8 @@ def test_candidate_window_is_applied_after_filters_and_excludes_recent_turns(rep
     retriever = HistoryRetriever(repository, max_turns=1)
     assert retriever.search("1001", "维修", before=200)[0]["turn_id"] == old
     assert retriever.search("1001", "维修", before=200, exclude_turn_ids=[old]) == []
-    assert retriever.search("1001", "维修") == []  # 最旧轮次不在默认有限候选窗口。
+    # 全量倒排能找回近期种子之外的已索引旧轮次，过滤/排除仍在取候选之前执行。
+    assert retriever.search("1001", "维修")[0]["turn_id"] == old
 
 
 def test_failed_and_incomplete_rounds_are_not_evidence(repository):
@@ -276,8 +277,8 @@ def test_history_factory_configuration_and_lifecycle(repository, tmp_path, monke
         retriever.close()
 
 
-def test_history_api_filters_authentication_and_errors(repository):
-    """API强制JWT身份，显式时间/会话可过滤，故障响应不包含内部路径或数据库信息。"""
+def test_history_api_filters_authentication_and_errors(repository, authenticated_accounts):
+    """临时账号通过JWT与账号状态核验，历史按本人过滤，故障响应不泄露路径或数据库信息。"""
     from api.deps import get_current_user, get_history_retriever, get_limited_user
     from api.memory import router
     from utils.security import create_token

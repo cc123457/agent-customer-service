@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from uuid import uuid4
 
-from sqlalchemy import and_, delete, insert, or_, select, update
+from sqlalchemy import and_, delete, func, insert, or_, select, update
 
 from db.memory_extensions import archived_messages, archive_batches, retired_archives
 from db.memory_schema import conversations, messages, summary_versions, turns
@@ -110,17 +110,41 @@ class MemoryArchive:
         return dict(report, applied=True, batch_id=identity)
 
     def retire_archives(self, cutoff, apply=False, limit=100):
-        """冷档案到期先事务标记失效，再删除本目录对应文件；失败可重试，保留来源ID及过期标记。"""
+        """按原消息时间判断整批到期；先标记失效再删文件，不因晚归档而重置原文保留期。"""
+        newest_source = select(func.max(messages.c.created_at)).join(
+            archived_messages, archived_messages.c.message_id == messages.c.id).where(
+                archived_messages.c.batch_id == archive_batches.c.id).correlate(archive_batches).scalar_subquery()
         with self.repository.engine.begin() as connection:
             rows = [dict(row) for row in connection.execute(select(archive_batches).outerjoin(
                 retired_archives, retired_archives.c.batch_id == archive_batches.c.id,
             ).where(
-                archive_batches.c.created_at < cutoff, retired_archives.c.batch_id.is_(None),
+                newest_source < cutoff, retired_archives.c.batch_id.is_(None),
             ).order_by(archive_batches.c.created_at).limit(limit)).mappings()]
             if apply:
                 from memory.checkpointer import upsert
                 for row in rows:
                     upsert(connection, retired_archives, dict(batch_id=row["id"], retired_at=self.repository.clock()), replace=False)
+                # 原文到期后同步撤下关键词候选，并给历史向量登记清理任务，避免索引无限积累。
+                # 长期事实采用自己的有效期；原文到期不等于用户要求遗忘事实，不在这里删除事实。
+                from collections import defaultdict
+                from db.history_search import documents, postings, pending_vectors
+                from db.memory_lifecycle import cleanup_jobs, chunks
+                affected = defaultdict(set)
+                for row in rows:
+                    selected = connection.execute(select(messages.c.turn_id, conversations.c.user_id).join(
+                        archived_messages, archived_messages.c.message_id == messages.c.id).join(
+                        conversations, conversations.c.scope == messages.c.scope).where(
+                            archived_messages.c.batch_id == row["id"])).all()
+                    for turn_id, user_id in selected:
+                        affected[user_id].add(turn_id)
+                for user_id, identities in affected.items():
+                    for ids in chunks(sorted(identities)):
+                        connection.execute(delete(postings).where(postings.c.turn_id.in_(ids)))
+                        connection.execute(delete(documents).where(documents.c.turn_id.in_(ids)))
+                        connection.execute(delete(pending_vectors).where(pending_vectors.c.turn_id.in_(ids)))
+                    connection.execute(insert(cleanup_jobs).values(id=uuid4().hex, user_id=user_id, state="pending",
+                        attempts=0, last_error="", owner="", lease_until=0, created_at=self.repository.clock(),
+                        payload=json.dumps(dict(source_ids=[], turn_ids=sorted(identities), memory_ids=[], batch_ids=[], cache_version=None))))
         if apply:
             # 事务标记成功后若文件删除失败，下一次只重试仍存在的已失效文件，不阻塞新的到期批次。
             existing = [path.name for path in self.directory.glob("*.jsonl.gz")]
@@ -132,6 +156,75 @@ class MemoryArchive:
                 if path.exists():
                     path.unlink()
         return {"expired_archive_files": len(rows), "applied": apply}
+
+    def purge_deleted(self, batch_ids):
+        """删除任务调用：根据SQL剩余映射重写混合冷档案；新文件发布与旧文件回收均可重试。
+
+        不覆盖原文件：先登记暂存文件、写入并校验，再事务切换SQL文件指针。
+        旧文件删除失败留下垃圾清单；宕机留下的暂存文件在保护期后可回收。
+        """
+        from db.memory_lifecycle import garbage_files
+        from memory.checkpointer import upsert
+        for identity in batch_ids:
+            with self.repository.engine.connect() as connection:
+                batch = connection.execute(select(archive_batches).where(archive_batches.c.id == identity)).mappings().first()
+                allowed = set(connection.execute(select(archived_messages.c.message_id).where(archived_messages.c.batch_id == identity)).scalars())
+                retired = connection.execute(select(retired_archives.c.batch_id).where(retired_archives.c.batch_id == identity)).first()
+            if batch is None or retired:
+                continue
+            contents = self._load(batch)
+            if set(contents) == allowed:
+                continue  # 已成功改写，重试仅需回收遗留旧文件。
+            replacement = None
+            if allowed:
+                if not allowed.issubset(contents):
+                    raise ValueError("冷档案缺少SQL仍引用的原文，拒绝覆盖")
+                blob = gzip.compress("\n".join(json.dumps(dict(id=source, content=contents[source]), ensure_ascii=False)
+                                              for source in sorted(allowed)).encode(), mtime=0)
+                name = uuid4().hex + ".jsonl.gz"
+                # 先登记再写入：进程崩溃也能定位新文件；两分钟保护期内回收器不会删暂存文件。
+                with self.repository.engine.begin() as connection:
+                    connection.execute(insert(garbage_files).values(file_name=name, not_before=self.repository.clock() + 120))
+                with self._path(name).open("xb") as handle:
+                    handle.write(blob)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                replacement = dict(file_name=name, sha256=hashlib.sha256(blob).hexdigest(), message_count=len(allowed))
+                self._load(dict(batch, **replacement))
+            with self.repository.engine.begin() as connection:
+                current = connection.execute(select(archive_batches).where(archive_batches.c.id == identity).with_for_update()).mappings().one()
+                remaining = set(connection.execute(select(archived_messages.c.message_id).where(archived_messages.c.batch_id == identity)).scalars())
+                if current["file_name"] != batch["file_name"] or remaining != allowed:
+                    raise RuntimeError("档案指针或剩余来源已变化，稍后重新生成")
+                if replacement:
+                    if not self._path(replacement["file_name"]).is_file():
+                        raise RuntimeError("暂存文件已失效，拒绝发布SQL指针")
+                    connection.execute(update(archive_batches).where(archive_batches.c.id == identity).values(**replacement))
+                    connection.execute(delete(garbage_files).where(garbage_files.c.file_name == replacement["file_name"]))
+                else:
+                    upsert(connection, retired_archives, dict(batch_id=identity, retired_at=self.repository.clock()), replace=False)
+                upsert(connection, garbage_files, dict(file_name=batch["file_name"], not_before=0))
+        return self.collect_garbage()
+
+    def collect_garbage(self, limit=1000):
+        """只删除已登记且不再被有效SQL批次引用的文件；默认只触及服务端归档目录。"""
+        from db.memory_lifecycle import garbage_files
+        with self.repository.engine.connect() as connection:
+            rows = connection.execute(select(garbage_files).where(garbage_files.c.not_before <= self.repository.clock())
+                                      .limit(limit)).mappings().all()
+        removed = 0
+        for row in rows:
+            with self.repository.engine.connect() as connection:
+                active = connection.execute(select(archive_batches.c.id).outerjoin(
+                    retired_archives, retired_archives.c.batch_id == archive_batches.c.id).where(
+                        archive_batches.c.file_name == row["file_name"], retired_archives.c.batch_id.is_(None))).first()
+            if active:
+                continue
+            self._path(row["file_name"]).unlink(missing_ok=True)
+            with self.repository.engine.begin() as connection:
+                connection.execute(delete(garbage_files).where(garbage_files.c.file_name == row["file_name"]))
+            removed += 1
+        return dict(removed_files=removed)
 
     def prune_versions(self, keep=5, apply=False):
         """保留每会话最新若干摘要版本；当前摘要仍在会话表，不受历史版本清理影响。"""

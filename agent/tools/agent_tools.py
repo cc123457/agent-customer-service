@@ -19,10 +19,10 @@ def get_rag_service():
     返回服务对象，本方法本身不执行检索。
     """
     global _rag_service
-    from rag.rag_service import RagSummarizeService
+    from rag.rag_service import RagRetrievalService
     with _rag_lock:
         if _rag_service is None:
-            _rag_service = RagSummarizeService()
+            _rag_service = RagRetrievalService()
         return _rag_service
 
 repo = RecordRepository()
@@ -56,14 +56,14 @@ def authorize_user(user_id: str) -> str:
     return authenticated
 
 
-@tool(description="从向量存储中检索参考资料")
+@tool(description="从内部知识库检索原始证据及来源；非空不代表能够回答，按原文核对对象和条件")
 def rag_summarize(query: str) -> str:
-    """由 Agent 工具节点调用，输入查询词，返回混合检索后由模型总结的文字。
+    """接收query并返回带来源的原文JSON文本；不再调用内部总结模型。
 
-    通过 get_rag_service 按需获取服务；输出不是原始 Document 列表，
-    工具内还会调用摘要模型，检索或模型异常由外层工具中间件处理。
+    工具名保留旧协议，避免已保存的待执行检查点找不到工具；内部只有直接检索一条路径。
+    空结果返回empty，检索故障继续抛出，不能把接口失败说成资料不存在。
     """
-    return get_rag_service().rag_summarize(query)
+    return get_rag_service().retrieve_evidence(query)
 
 
 @tool(description="获取指定用户所在城市的名称，以纯字符串形式返回；未查到返回空字符串")
@@ -98,7 +98,8 @@ def fetch_external_data(user_id: str, month: str) -> str:
     """输入模型生成的用户 ID 与月份，先校验授权和 YYYY-MM，再查询个人记录。
 
     身份不符抛 PermissionError，非法月份抛 ValueError，均在数据库访问前拒绝。
-    查到记录返回 Python 字典的字符串表示，未查到返回空字符串，不生成报告正文。
+    查到记录返回 Python 字典的字符串表示；未查到明确返回无记录，查询异常继续抛出。
+    无记录与执行失败不能混为一谈，本工具不生成报告正文。
     """
     authenticated = authorize_user(user_id)
     if not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", month) or month.startswith("0000"):
@@ -106,7 +107,7 @@ def fetch_external_data(user_id: str, month: str) -> str:
     record = repo.get_record(authenticated, month)
     if record is None:
         logger.warning(f"[fetch_external_data]未能检索到用户：{user_id}在{month}的使用记录数据")
-        return ""
+        return "查询成功，但未找到该用户在指定月份的使用记录，请核对月份；不能据此生成使用报告。"
     return str(record)
 
 

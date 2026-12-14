@@ -4,12 +4,33 @@ import sys
 
 import pytest
 
+# 测试只使用公开的专用签名密钥；不依赖开发者.env中的真实密钥或正式账号库。
+os.environ.setdefault("SECRET_KEY", "test-only-jwt-signing-key-20261203-not-for-deployment")
 # 项目根加入 sys.path，让测试能 import 项目模块
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import redis
 from db.memory_repository import MemoryRepository
 from db.memory_schema import metadata
+
+
+@pytest.fixture
+def authenticated_accounts(tmp_path, monkeypatch):
+    """HTTP鉴权测试使用临时真实SQLite账号；具名测试身份显式入库，不绕过账号状态检查。"""
+    import sqlite3
+    import db.repository as account_module
+    from utils.security import hash_password
+    database = tmp_path / "accounts.db"
+    monkeypatch.setattr(account_module, "DB_PATH", str(database))
+    identities = ("1001", "1002", "checkpoint-owner", "checkpoint-other", "memory-owner", "memory-stranger")
+    with sqlite3.connect(database) as connection:
+        connection.execute("CREATE TABLE users (user_id TEXT PRIMARY KEY, city TEXT NOT NULL, "
+                           "password_hash TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active' "
+                           "CHECK (status IN ('active', 'disabled')))")
+        password_hash = hash_password("test-password")
+        connection.executemany("INSERT INTO users (user_id, city, password_hash) VALUES (?, ?, ?)",
+                               [(user, "测试城市", password_hash) for user in identities])
+    return account_module.RecordRepository()
 
 
 @pytest.fixture

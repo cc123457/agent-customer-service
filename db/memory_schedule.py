@@ -32,6 +32,7 @@ def activate_due(repository, user_id):
         due = connection.execute(select(scheduled_facts).where(scheduled_facts.c.user_id == user_id,
               scheduled_facts.c.status == "pending", scheduled_facts.c.effective_at <= now)
               .order_by(scheduled_facts.c.effective_at, scheduled_facts.c.source_message_id)).mappings().all()
+        # 保留原消息ID激活，不伪造一条“今天新说的”事实；_apply_memory检查后来来源的优先级。
         for row in due:
             applied = repository._apply_memory(connection, user_id, row["source_message_id"],
                        MemoryCandidate(**json.loads(row["candidate_json"])), row["source"], now)
@@ -40,5 +41,6 @@ def activate_due(repository, user_id):
             changed = changed or applied
         if changed:
             new_version = repository._advance_memory_version(connection, user_id)
+    # 与普通更正相同：事实和版本提交SQL后，再尽力通知Redis回收旧版本键。
     if changed and repository.fact_cache:
-        repository.fact_cache.note_invalidation(user_id, partition=repository._cache_partition, version=new_version)
+        repository._notify_cache_outbox(user_id)

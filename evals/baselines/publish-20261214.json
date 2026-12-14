@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-14",
+  "scope": "Full tests against publishing snapshot; real temporary SQLite and dedicated MySQL 8.4.13",
+  "local": {
+    "tests": 644,
+    "passed": 576,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 68,
+    "mysql_parameterized_cases_executed": 144,
+    "skip_reasons": {
+      "dedicated_test_redis_unavailable": 67,
+      "mysql_specific_assertion_not_applicable_to_sqlite": 1
+    }
+  },
+  "previous_context_compression_acceptance": {
+    "date": "2026-12-11",
+    "passed": 119,
+    "skipped": 0,
+    "mysql_parameterized_cases": 16,
+    "source_and_running_container_fingerprints_matched": true,
+    "health_status": 200
+  },
+  "live_model_calls_during_publication": 0,
+  "production_database_migrated": false,
+  "ci_validation": "GitHub workflow requires dedicated MySQL and Redis services; inspect actual run after push",
+  "quality_claim": "These are software regression results, not live model QA accuracy or production throughput"
+}

@@ -54,6 +54,7 @@ def test_failed_summary_keeps_old_watermark_and_originals(repository, failure):
 
 
 def test_turn_timeout_marks_failed_and_releases_both_leases(repository):
+    """先完成真实数据库准备，再单独触发回答阶段超时，验证失败状态与双租约释放。"""
     class SlowAgent:
         async def execute_stream(self, messages, user_id):
             """在生成阶段等待至超时，不返回伪造答案。"""
@@ -61,8 +62,10 @@ def test_turn_timeout_marks_failed_and_releases_both_leases(repository):
             yield {"type": "answer", "content": "迟到回答"}
 
     async def run():
-        chat = ChatService(SlowAgent(), SessionLeaseStore(), repository, turn_timeout=0.1)
+        """准备阶段不受100毫秒测试预算影响，避免MySQL网络往返尚未进入生成就提前失败。"""
+        chat = ChatService(SlowAgent(), SessionLeaseStore(), repository, turn_timeout=5)
         turn = await chat.open_turn("timeout", "问题", "1001")
+        turn.deadline = asyncio.get_running_loop().time() + 0.1
         with pytest.raises(TimeoutError):
             async for _ in chat.reply_turn(turn, "1001"):
                 pass

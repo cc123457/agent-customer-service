@@ -18,10 +18,10 @@ conversations = Table(
     Column("user_id", String(128), nullable=False, index=True),
     Column("session_id", String(128), nullable=False),
     Column("summary", Text, nullable=False, default=""),
-    Column("summary_upto", Integer, nullable=False, default=0),
-    Column("revision", Integer, nullable=False, default=0),
-    Column("owner", String(32), nullable=False, default=""),
-    Column("lease_until", Float(precision=53), nullable=False, default=0),
+    Column("summary_upto", Integer, nullable=False, default=0),  # 摘要已覆盖的最大消息ID，不是消息条数。
+    Column("revision", Integer, nullable=False, default=0),    # 会话快照版本，摘要提交前用它检查并发变化。
+    Column("owner", String(32), nullable=False, default=""),   # 当前请求的随机租约令牌，不是user_id。
+    Column("lease_until", Float(precision=53), nullable=False, default=0),  # SQL时钟上的处理权截止时间。
 )
 turns = Table(
     "memory_turns", metadata,
@@ -30,7 +30,7 @@ turns = Table(
     Column("request_id", String(64), nullable=False),
     Column("status", String(16), nullable=False),
     Column("created_at", Float(precision=53), nullable=False),
-    UniqueConstraint("scope", "request_id", name="uq_memory_request"),
+    UniqueConstraint("scope", "request_id", name="uq_memory_request"),  # 数据库兜底防止重复提交同一请求。
 )
 messages = Table(
     "memory_messages", metadata,
@@ -49,7 +49,7 @@ memories = Table(
     Column("user_id", String(128), nullable=False),
     Column("memory_key", String(128), nullable=False),
     Column("value", Text, nullable=False),
-    Column("source_message_id", Integer, ForeignKey(messages.c.id), nullable=False),
+    Column("source_message_id", Integer, ForeignKey(messages.c.id), nullable=False),  # 事实来自哪条用户原话。
     Column("status", String(16), nullable=False),
     Column("updated_at", Float(precision=53), nullable=False),
     UniqueConstraint("user_id", "memory_key", name="uq_user_memory_key"),

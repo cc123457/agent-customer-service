@@ -27,6 +27,7 @@ data/agent.db
 data/memory.db*
 data/personal_memory_index/
 data/history_index/
+data/knowledge_faq_v1/
 data/memory_archives/
 
 # --- 测试缓存 ---

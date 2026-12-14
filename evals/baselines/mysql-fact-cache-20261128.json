@@ -1,0 +1,656 @@
+{
+  "date": "2026-11-28",
+  "status": "verified",
+  "regression": {
+    "tests": 454,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 453,
+    "report_sha256": "24001937e1a22e2403f9f4b3779da37205a8a71080a211f8bbd049b781f773eb",
+    "skipped_reason": "MySQL可重复读专用断言在SQLite参数下跳过；真实MySQL分支通过"
+  },
+  "current_deployment": "当前实际库保持SQLite，YAML和MySQL Compose都默认validated；cache_first仅显式试用",
+  "interpretation": "新模式暖读SELECT比validated少33.33%；本次两种缓存延迟均高于本机SQL，未证明默认切换有益",
+  "production_claim": false,
+  "real_model_calls": 0,
+  "benchmark": {
+    "mysql": {
+      "schema_version": 1,
+      "run_id": "784b52f5de52487fa963003803e2010a",
+      "status": "completed",
+      "source_sha256": {
+        "scripts/benchmark_fact_cache.py": "1114c0df3c145c21b42922f6cb11d2dcc4f97ee89f0bce06fae4179136331d0d",
+        "db/memory_repository.py": "de9903391a4b15d7e1f601088a68ee6e2e872eff9b61f710663d64a66fd02971",
+        "db/fact_cache_outbox.py": "13a872accf2f0e6ab25d77c23624b8352ea9a8b653bf1ba80919f397f11e9ed1",
+        "db/cache_registry.py": "af36d824e2714057bd7b7b12aee7188ae486ed73e5b1dcf6ab193822d775a4f4",
+        "db/memory_privacy.py": "0b0488888c20c7b9c4a84e89d074329084b0384075f222397194bf6bd40bad89",
+        "memory/fact_cache.py": "52554af2b383737a9e5be2477104751419dbc056a26273a285c5b77c0fd183e1",
+        "memory/fact_cache_directory.py": "2efe2ec7910ab18635f394c91e8ad73a93927046691ca9d4032b2e2b6bb19c6c"
+      },
+      "created_at": "2026-11-28T10:01:40.150568+00:00",
+      "database": {
+        "backend": "mysql",
+        "driver": "pymysql",
+        "database": "agent_memory_test_cache",
+        "url_source": "TEST_MEMORY_DATABASE_URL",
+        "backend_verified": true,
+        "server_version": [
+          8,
+          4,
+          13
+        ]
+      },
+      "workload": {
+        "users": 32,
+        "workers": 8,
+        "operations_per_mode": 512,
+        "cold_operations_per_mode": 32,
+        "warm_operations_per_mode": 480,
+        "fact_keys": [
+          "device_model",
+          "floor_type"
+        ],
+        "mode_order": [
+          "sql_only",
+          "validated",
+          "cache_first"
+        ],
+        "user_prefix": "fact_bench_784b52f5de52487fa963003803e2010a_",
+        "same_committed_dataset_for_all_modes": true
+      },
+      "redis": {
+        "key_prefix": "memory:fact_benchmark:784b52f5de52487fa963003803e2010a",
+        "control": {
+          "host": "127.0.0.1",
+          "port": 6391,
+          "db": 15
+        },
+        "cache": {
+          "host": "127.0.0.1",
+          "port": 6392,
+          "db": 15
+        }
+      },
+      "results": {
+        "sql_only": {
+          "cold": {
+            "phase": "cold",
+            "operations": 32,
+            "success": 32,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 0.10989520000293851,
+            "latency_ms": {
+              "samples": 32,
+              "p50_ms": 25.1826,
+              "p95_ms": 36.0873,
+              "p99_ms": 39.4374
+            },
+            "success_latency_ms": {
+              "samples": 32,
+              "p50_ms": 25.1826,
+              "p95_ms": 36.0873,
+              "p99_ms": 39.4374
+            },
+            "sql_selects": 128,
+            "fact_body_selects": 32,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "source_loads": 32,
+            "cache_hit_rate": null,
+            "cache_counters": {
+              "hits": 0,
+              "misses": 0,
+              "bypasses": 0,
+              "sql_loads": 0,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          },
+          "warm": {
+            "phase": "warm",
+            "operations": 480,
+            "success": 480,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 1.3879439000738785,
+            "latency_ms": {
+              "samples": 480,
+              "p50_ms": 22.7173,
+              "p95_ms": 28.2005,
+              "p99_ms": 31.3831
+            },
+            "success_latency_ms": {
+              "samples": 480,
+              "p50_ms": 22.7173,
+              "p95_ms": 28.2005,
+              "p99_ms": 31.3831
+            },
+            "sql_selects": 1920,
+            "fact_body_selects": 480,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "source_loads": 480,
+            "cache_hit_rate": null,
+            "cache_counters": {
+              "hits": 0,
+              "misses": 0,
+              "bypasses": 0,
+              "sql_loads": 0,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          }
+        },
+        "validated": {
+          "cold": {
+            "phase": "cold",
+            "operations": 32,
+            "success": 32,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 0.7490286000538617,
+            "latency_ms": {
+              "samples": 32,
+              "p50_ms": 144.9484,
+              "p95_ms": 268.5152,
+              "p99_ms": 281.0347
+            },
+            "success_latency_ms": {
+              "samples": 32,
+              "p50_ms": 144.9484,
+              "p95_ms": 268.5152,
+              "p99_ms": 281.0347
+            },
+            "sql_selects": 128,
+            "fact_body_selects": 32,
+            "cache_hits": 0,
+            "cache_misses": 32,
+            "source_loads": 32,
+            "cache_hit_rate": 0.0,
+            "cache_counters": {
+              "hits": 0,
+              "misses": 32,
+              "bypasses": 0,
+              "sql_loads": 32,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          },
+          "warm": {
+            "phase": "warm",
+            "operations": 480,
+            "success": 480,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 3.357094499981031,
+            "latency_ms": {
+              "samples": 480,
+              "p50_ms": 51.0276,
+              "p95_ms": 88.256,
+              "p99_ms": 97.2679
+            },
+            "success_latency_ms": {
+              "samples": 480,
+              "p50_ms": 51.0276,
+              "p95_ms": 88.256,
+              "p99_ms": 97.2679
+            },
+            "sql_selects": 1440,
+            "fact_body_selects": 0,
+            "cache_hits": 480,
+            "cache_misses": 0,
+            "source_loads": 0,
+            "cache_hit_rate": 1.0,
+            "cache_counters": {
+              "hits": 480,
+              "misses": 0,
+              "bypasses": 0,
+              "sql_loads": 0,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          }
+        },
+        "cache_first": {
+          "cold": {
+            "phase": "cold",
+            "operations": 32,
+            "success": 32,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 1.1834136000834405,
+            "latency_ms": {
+              "samples": 32,
+              "p50_ms": 240.3691,
+              "p95_ms": 265.5491,
+              "p99_ms": 489.8248
+            },
+            "success_latency_ms": {
+              "samples": 32,
+              "p50_ms": 240.3691,
+              "p95_ms": 265.5491,
+              "p99_ms": 489.8248
+            },
+            "sql_selects": 160,
+            "fact_body_selects": 32,
+            "cache_hits": 0,
+            "cache_misses": 32,
+            "source_loads": 32,
+            "cache_hit_rate": 0.0,
+            "cache_counters": {
+              "hits": 0,
+              "misses": 32,
+              "bypasses": 0,
+              "sql_loads": 32,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          },
+          "warm": {
+            "phase": "warm",
+            "operations": 480,
+            "success": 480,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 3.2021359000355005,
+            "latency_ms": {
+              "samples": 480,
+              "p50_ms": 49.2083,
+              "p95_ms": 59.9232,
+              "p99_ms": 185.881
+            },
+            "success_latency_ms": {
+              "samples": 480,
+              "p50_ms": 49.2083,
+              "p95_ms": 59.9232,
+              "p99_ms": 185.881
+            },
+            "sql_selects": 960,
+            "fact_body_selects": 0,
+            "cache_hits": 480,
+            "cache_misses": 0,
+            "source_loads": 0,
+            "cache_hit_rate": 1.0,
+            "cache_counters": {
+              "hits": 480,
+              "misses": 0,
+              "bypasses": 0,
+              "sql_loads": 0,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          }
+        }
+      },
+      "measurement": {
+        "latency": "perf_counter_ns；单位毫秒；仓库 search_memories 调用，排除排队、校验、建库、写入和清理",
+        "percentiles": "最近秩 ceil(N*p)；latency_ms 含失败，success_latency_ms 只含校验成功请求",
+        "sql_selects": "当前仓库 engine 的 before_cursor_execute SELECT 事件数，含失败尝试与版本/权限查询",
+        "fact_body_selects": "上述 SELECT 中 FROM user_memories 的查询数（兼容标识符引号与 schema）",
+        "cache_counters": "stats(user) 阶段前后差；sql_loads 是事实加载器次数，不是全部 SELECT 次数",
+        "source_loads": "缓存模式为原生 sql_loads；sql_only 为实际 fact_body_selects",
+        "success": "恰好两条本人 active/profile 事实，字段和值均与本次合成原文一致",
+        "cold": "每用户第一次固定字段查询；各缓存模式使用独立且全新的 UUID 子前缀",
+        "warm": "全部冷读结束后轮询相同用户，执行相同字段查询；不保证每次一定命中"
+      },
+      "limitations": [
+        "受控合成事实读取，不代表线上容量、线上命中率或服务端到端延迟。",
+        "不调用聊天模型、Embedding 或外部 HTTP API；不加载生产 .env，只读取显式测试库变量。",
+        "冷读只表示事实结果缓存为空；SQL 连接、数据库/操作系统缓冲池和 Python 进程可能已暖。",
+        "三模式顺序执行，共用数据库与合成事实；未随机化顺序，后台负载可能影响结果。",
+        "仅一个进程和固定查询形状；不覆盖混合读写、失效竞态、长时 TTL、故障切换或多节点。",
+        "缓存故障可回退 SQL；请同时检查 errors、bypasses、misses 和 source_loads。",
+        "SQL 事件计数不包含驱动内部 ping/握手 SQL 或其他进程；建库、写入、清理不计入读取阶段。",
+        "小样本 P99 常等于最大值，不能据此推断线上尾延迟。",
+        "保留本次 UUID SQL 用户及合成记录供复查，不删除任何数据库、表或 SQL 记录。"
+      ],
+      "cleanup": {
+        "sql_records_deleted": 0,
+        "sql_records_retained": true,
+        "redis": {
+          "control": {
+            "status": "ok",
+            "deleted_keys": 64
+          },
+          "cache": {
+            "status": "ok",
+            "deleted_keys": 64
+          }
+        }
+      },
+      "finished_at": "2026-11-28T10:01:54.652114+00:00"
+    },
+    "sqlite": {
+      "schema_version": 1,
+      "run_id": "accad832b16c4cb8b814357371928762",
+      "status": "completed",
+      "source_sha256": {
+        "scripts/benchmark_fact_cache.py": "1114c0df3c145c21b42922f6cb11d2dcc4f97ee89f0bce06fae4179136331d0d",
+        "db/memory_repository.py": "de9903391a4b15d7e1f601088a68ee6e2e872eff9b61f710663d64a66fd02971",
+        "db/fact_cache_outbox.py": "13a872accf2f0e6ab25d77c23624b8352ea9a8b653bf1ba80919f397f11e9ed1",
+        "db/cache_registry.py": "af36d824e2714057bd7b7b12aee7188ae486ed73e5b1dcf6ab193822d775a4f4",
+        "db/memory_privacy.py": "0b0488888c20c7b9c4a84e89d074329084b0384075f222397194bf6bd40bad89",
+        "memory/fact_cache.py": "52554af2b383737a9e5be2477104751419dbc056a26273a285c5b77c0fd183e1",
+        "memory/fact_cache_directory.py": "2efe2ec7910ab18635f394c91e8ad73a93927046691ca9d4032b2e2b6bb19c6c"
+      },
+      "created_at": "2026-11-28T10:02:27.602960+00:00",
+      "database": {
+        "backend": "sqlite",
+        "driver": "pysqlite",
+        "url_source": "fresh_sqlite",
+        "backend_verified": true,
+        "server_version": [
+          3,
+          53,
+          1
+        ]
+      },
+      "workload": {
+        "users": 32,
+        "workers": 8,
+        "operations_per_mode": 512,
+        "cold_operations_per_mode": 32,
+        "warm_operations_per_mode": 480,
+        "fact_keys": [
+          "device_model",
+          "floor_type"
+        ],
+        "mode_order": [
+          "sql_only",
+          "validated",
+          "cache_first"
+        ],
+        "user_prefix": "fact_bench_accad832b16c4cb8b814357371928762_",
+        "same_committed_dataset_for_all_modes": true
+      },
+      "redis": {
+        "key_prefix": "memory:fact_benchmark:accad832b16c4cb8b814357371928762",
+        "control": {
+          "host": "127.0.0.1",
+          "port": 6391,
+          "db": 15
+        },
+        "cache": {
+          "host": "127.0.0.1",
+          "port": 6392,
+          "db": 15
+        }
+      },
+      "results": {
+        "sql_only": {
+          "cold": {
+            "phase": "cold",
+            "operations": 32,
+            "success": 32,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 0.07218159991316497,
+            "latency_ms": {
+              "samples": 32,
+              "p50_ms": 16.5788,
+              "p95_ms": 25.385,
+              "p99_ms": 28.9655
+            },
+            "success_latency_ms": {
+              "samples": 32,
+              "p50_ms": 16.5788,
+              "p95_ms": 25.385,
+              "p99_ms": 28.9655
+            },
+            "sql_selects": 128,
+            "fact_body_selects": 32,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "source_loads": 32,
+            "cache_hit_rate": null,
+            "cache_counters": {
+              "hits": 0,
+              "misses": 0,
+              "bypasses": 0,
+              "sql_loads": 0,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          },
+          "warm": {
+            "phase": "warm",
+            "operations": 480,
+            "success": 480,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 0.6868145000189543,
+            "latency_ms": {
+              "samples": 480,
+              "p50_ms": 11.2823,
+              "p95_ms": 14.4421,
+              "p99_ms": 16.0204
+            },
+            "success_latency_ms": {
+              "samples": 480,
+              "p50_ms": 11.2823,
+              "p95_ms": 14.4421,
+              "p99_ms": 16.0204
+            },
+            "sql_selects": 1920,
+            "fact_body_selects": 480,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "source_loads": 480,
+            "cache_hit_rate": null,
+            "cache_counters": {
+              "hits": 0,
+              "misses": 0,
+              "bypasses": 0,
+              "sql_loads": 0,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          }
+        },
+        "validated": {
+          "cold": {
+            "phase": "cold",
+            "operations": 32,
+            "success": 32,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 0.694647700060159,
+            "latency_ms": {
+              "samples": 32,
+              "p50_ms": 135.2194,
+              "p95_ms": 182.7925,
+              "p99_ms": 252.5425
+            },
+            "success_latency_ms": {
+              "samples": 32,
+              "p50_ms": 135.2194,
+              "p95_ms": 182.7925,
+              "p99_ms": 252.5425
+            },
+            "sql_selects": 128,
+            "fact_body_selects": 32,
+            "cache_hits": 0,
+            "cache_misses": 32,
+            "source_loads": 32,
+            "cache_hit_rate": 0.0,
+            "cache_counters": {
+              "hits": 0,
+              "misses": 32,
+              "bypasses": 0,
+              "sql_loads": 32,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          },
+          "warm": {
+            "phase": "warm",
+            "operations": 480,
+            "success": 480,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 2.9513363000005484,
+            "latency_ms": {
+              "samples": 480,
+              "p50_ms": 47.6384,
+              "p95_ms": 57.8823,
+              "p99_ms": 86.7814
+            },
+            "success_latency_ms": {
+              "samples": 480,
+              "p50_ms": 47.6384,
+              "p95_ms": 57.8823,
+              "p99_ms": 86.7814
+            },
+            "sql_selects": 1440,
+            "fact_body_selects": 0,
+            "cache_hits": 480,
+            "cache_misses": 0,
+            "source_loads": 0,
+            "cache_hit_rate": 1.0,
+            "cache_counters": {
+              "hits": 480,
+              "misses": 0,
+              "bypasses": 0,
+              "sql_loads": 0,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          }
+        },
+        "cache_first": {
+          "cold": {
+            "phase": "cold",
+            "operations": 32,
+            "success": 32,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 1.2585169000085443,
+            "latency_ms": {
+              "samples": 32,
+              "p50_ms": 229.3096,
+              "p95_ms": 449.6838,
+              "p99_ms": 449.9262
+            },
+            "success_latency_ms": {
+              "samples": 32,
+              "p50_ms": 229.3096,
+              "p95_ms": 449.6838,
+              "p99_ms": 449.9262
+            },
+            "sql_selects": 160,
+            "fact_body_selects": 32,
+            "cache_hits": 0,
+            "cache_misses": 32,
+            "source_loads": 32,
+            "cache_hit_rate": 0.0,
+            "cache_counters": {
+              "hits": 0,
+              "misses": 32,
+              "bypasses": 0,
+              "sql_loads": 32,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          },
+          "warm": {
+            "phase": "warm",
+            "operations": 480,
+            "success": 480,
+            "failed": 0,
+            "error_types": {},
+            "wall_seconds": 3.2047663000412285,
+            "latency_ms": {
+              "samples": 480,
+              "p50_ms": 46.6033,
+              "p95_ms": 86.5092,
+              "p99_ms": 92.4935
+            },
+            "success_latency_ms": {
+              "samples": 480,
+              "p50_ms": 46.6033,
+              "p95_ms": 86.5092,
+              "p99_ms": 92.4935
+            },
+            "sql_selects": 960,
+            "fact_body_selects": 0,
+            "cache_hits": 480,
+            "cache_misses": 0,
+            "source_loads": 0,
+            "cache_hit_rate": 1.0,
+            "cache_counters": {
+              "hits": 480,
+              "misses": 0,
+              "bypasses": 0,
+              "sql_loads": 0,
+              "errors": 0,
+              "invalid_entries": 0,
+              "publication_bypasses": 0,
+              "stale_bypasses": 0
+            }
+          }
+        }
+      },
+      "measurement": {
+        "latency": "perf_counter_ns；单位毫秒；仓库 search_memories 调用，排除排队、校验、建库、写入和清理",
+        "percentiles": "最近秩 ceil(N*p)；latency_ms 含失败，success_latency_ms 只含校验成功请求",
+        "sql_selects": "当前仓库 engine 的 before_cursor_execute SELECT 事件数，含失败尝试与版本/权限查询",
+        "fact_body_selects": "上述 SELECT 中 FROM user_memories 的查询数（兼容标识符引号与 schema）",
+        "cache_counters": "stats(user) 阶段前后差；sql_loads 是事实加载器次数，不是全部 SELECT 次数",
+        "source_loads": "缓存模式为原生 sql_loads；sql_only 为实际 fact_body_selects",
+        "success": "恰好两条本人 active/profile 事实，字段和值均与本次合成原文一致",
+        "cold": "每用户第一次固定字段查询；各缓存模式使用独立且全新的 UUID 子前缀",
+        "warm": "全部冷读结束后轮询相同用户，执行相同字段查询；不保证每次一定命中"
+      },
+      "limitations": [
+        "受控合成事实读取，不代表线上容量、线上命中率或服务端到端延迟。",
+        "不调用聊天模型、Embedding 或外部 HTTP API；不加载生产 .env，只读取显式测试库变量。",
+        "冷读只表示事实结果缓存为空；SQL 连接、数据库/操作系统缓冲池和 Python 进程可能已暖。",
+        "三模式顺序执行，共用数据库与合成事实；未随机化顺序，后台负载可能影响结果。",
+        "仅一个进程和固定查询形状；不覆盖混合读写、失效竞态、长时 TTL、故障切换或多节点。",
+        "缓存故障可回退 SQL；请同时检查 errors、bypasses、misses 和 source_loads。",
+        "SQL 事件计数不包含驱动内部 ping/握手 SQL 或其他进程；建库、写入、清理不计入读取阶段。",
+        "小样本 P99 常等于最大值，不能据此推断线上尾延迟。",
+        "保留本次 UUID SQL 用户及合成记录供复查，不删除任何数据库、表或 SQL 记录。"
+      ],
+      "cleanup": {
+        "sql_records_deleted": 0,
+        "sql_records_retained": true,
+        "redis": {
+          "control": {
+            "status": "ok",
+            "deleted_keys": 64
+          },
+          "cache": {
+            "status": "ok",
+            "deleted_keys": 64
+          }
+        }
+      },
+      "finished_at": "2026-11-28T10:02:39.380353+00:00"
+    }
+  }
+}

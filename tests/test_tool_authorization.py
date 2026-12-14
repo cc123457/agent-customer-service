@@ -47,5 +47,16 @@ def test_invalid_month_rejected_before_database(authorized, month):
 
 
 def test_valid_query(authorized):
+    """合法身份与月份查询原记录，不改变成功返回路径。"""
     assert "测试记录" in agent_tools.fetch_external_data.invoke({"user_id": "1001", "month": "2026-11"})
     authorized.get_record.assert_called_once_with("1001", "2026-11")
+
+
+def test_missing_record_is_explicit_and_database_failure_is_not_hidden(authorized):
+    """成功但无记录时明确说明；数据库故障仍抛异常，不能被伪装成无记录。"""
+    authorized.get_record.return_value = None
+    result = agent_tools.fetch_external_data.invoke({"user_id": "1001", "month": "2026-11"})
+    assert "查询成功" in result and "未找到" in result
+    authorized.get_record.side_effect = RuntimeError("database unavailable")
+    with pytest.raises(RuntimeError, match="database unavailable"):
+        agent_tools.fetch_external_data.invoke({"user_id": "1001", "month": "2026-11"})

@@ -43,7 +43,9 @@ class CustomerRequestExtractor:
             )),
             HumanMessage(content=text),
         ]
+        # 这是独立诉求提取实验的两次机会；当前MemoryRequestAnalyzer主链路采用一次分析后降级。
         for attempt in range(2):
+            # 接口异常发生在try外，会直接传播；下面只重试结构校验失败，不重试鉴权/网络错误。
             response = await self.model.ainvoke(messages)
             try:
                 if not isinstance(response.content, str):

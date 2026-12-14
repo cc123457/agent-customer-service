@@ -57,3 +57,41 @@ def test_real_graph_cannot_query_another_user(monkeypatch):
             context={"user_id": "1001"},
         ))
     repository.get_record.assert_not_called()
+
+
+def test_repeated_successful_tool_calls_stop_at_graph_limit_and_release_leases(repository):
+    """真实Agent即使工具次次成功也须受图步数限制；失败后SQL状态和两层租约正确收尾。"""
+    from langchain_core.tools import tool
+    from langgraph.errors import GraphRecursionError
+    from agent.react_agent import ReactAgent
+    from memory.session_lease import SessionLeaseStore
+    from services.chat_service import ChatService
+
+    calls = []
+
+    @tool
+    def repeated_lookup() -> str:
+        """记录每次成功查询，故意不给模型新的行动依据。"""
+        calls.append("success")
+        return "查询成功，状态未变化"
+
+    async def run():
+        """使用持续提出调用的脚本模型执行一轮，不访问真实模型或天气服务。"""
+        model = ScriptedModel(responses=[AIMessage(content="", tool_calls=[{
+            "name": "repeated_lookup", "args": {}, "id": f"lookup-{position}",
+        }]) for position in range(100)])
+        agent = ReactAgent(model=model, tools=[repeated_lookup], system_prompt="查询状态")
+        leases = SessionLeaseStore()
+        service = ChatService(agent, leases, repository)
+        turn = await service.open_turn("loop-limit", "查询状态", "1001", "loop-request")
+        with pytest.raises(GraphRecursionError):
+            async for event in service.reply_turn(turn, "1001"):
+                pass
+        assert 0 < len(calls) < 100
+        assert repository.request(turn.scope, "1001", "loop-request")["status"] == "failed"
+        assert leases.claim(turn.scope, "next-owner", 120)
+        assert repository.claim(turn.scope, "1001", "loop-limit", "next-owner", 120)
+        repository.release(turn.scope, "next-owner")
+        leases.release(turn.scope, "next-owner")
+
+    asyncio.run(run())

@@ -1,0 +1,2177 @@
+{
+  "version": "product-rag-v1.1",
+  "sources": [
+    {
+      "name": "扫地机器人100问.pdf",
+      "sha256": "f9ee0fea506436d8ea4a5ac6e1c272191023f41e95b677842e527f57745b4eb8",
+      "chunks": 33
+    },
+    {
+      "name": "扫地机器人100问2.txt",
+      "sha256": "57ae8d6f93bbca9a4df5bfdd0a5fb301874404a611af33e5fcce3127d5cf0a0b",
+      "chunks": 41
+    },
+    {
+      "name": "扫拖一体机器人100问.txt",
+      "sha256": "ad8af64df453a7bf3d614473cd66ce530ce707f4cacf549b90cb447889dccebc",
+      "chunks": 51
+    },
+    {
+      "name": "故障排除.txt",
+      "sha256": "a954122a615861d62c74909d84a2f3a61f157d9bf5affa3c5f8ecd28998b84ad",
+      "chunks": 100
+    },
+    {
+      "name": "维护保养.txt",
+      "sha256": "a5159f149789988fb6bb1dd619f0060a84f436746fc32fafb0a2e0e3a39fa23a",
+      "chunks": 53
+    },
+    {
+      "name": "选购指南.txt",
+      "sha256": "e06bb351f6ade02ba52590d98867a6a39a9882524413150b2cc207ace270f726",
+      "chunks": 48
+    }
+  ],
+  "chunk_config": {
+    "collection_name": "agent",
+    "persist_directory": "chroma_db",
+    "k": 3,
+    "data_path": "data",
+    "md5_hex_store": "md5.text",
+    "allow_knowledge_file_type": [
+      "txt",
+      "pdf"
+    ],
+    "chunk_size": 200,
+    "chunk_overlap": 20,
+    "separators": [
+      "\n\n",
+      "\n",
+      ".",
+      "!",
+      "?",
+      "。",
+      "！",
+      "？",
+      " ",
+      ""
+    ],
+    "pdf": {
+      "mode": "auto",
+      "parser_version": "pdf-ocr-v1",
+      "dpi": 200,
+      "max_pages": 200,
+      "max_pixels": 16000000,
+      "min_native_chars": 20,
+      "min_image_area_ratio": 0.005,
+      "low_confidence": 0.65
+    }
+  },
+  "cases": [
+    {
+      "id": "rag-charge_contacts-0",
+      "topic": "charge_contacts",
+      "category": "故障",
+      "split": "dev",
+      "query": "充电灯闪烁时，充电触点应该怎样清理？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "用干布擦拭充电触点",
+          "patterns": [
+            "充电触点.{0,25}(?:干布|擦拭)",
+            "(?:干布|擦拭).{0,25}充电触点",
+            "(?:充电座和机身|机身和充电座).{0,10}金属触点"
+          ],
+          "chunk_ids": [
+            "d6ad63444005e4ade0a26475870d126ea2218f5213957211e20435d3b79c0c84",
+            "08ef7c19825f2e2f4c7d6aafb6b174bae99546fe2681c47562495057ef59ebbf",
+            "1ca599c3ea7b5320a40aec938aa1b330ea027c74fbabdd3232b64ad8872d6a8b",
+            "b4b7bddf1f9cad6e370f575fdf18f20f32d6c08f21f84b598046a1e153612f89",
+            "c494bcee5141373a185ce29286c2b9a1eb8d966c7028bdccdfac31ef53766a43"
+          ],
+          "normalized_source_offset": 907
+        }
+      ]
+    },
+    {
+      "id": "rag-charge_contacts-1",
+      "topic": "charge_contacts",
+      "category": "故障",
+      "split": "dev",
+      "query": "机器停在底座上充不进电，金属接触的地方要怎么处理？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "用干布擦拭充电触点",
+          "patterns": [
+            "充电触点.{0,25}(?:干布|擦拭)",
+            "(?:干布|擦拭).{0,25}充电触点",
+            "(?:充电座和机身|机身和充电座).{0,10}金属触点"
+          ],
+          "chunk_ids": [
+            "d6ad63444005e4ade0a26475870d126ea2218f5213957211e20435d3b79c0c84",
+            "08ef7c19825f2e2f4c7d6aafb6b174bae99546fe2681c47562495057ef59ebbf",
+            "1ca599c3ea7b5320a40aec938aa1b330ea027c74fbabdd3232b64ad8872d6a8b",
+            "b4b7bddf1f9cad6e370f575fdf18f20f32d6c08f21f84b598046a1e153612f89",
+            "c494bcee5141373a185ce29286c2b9a1eb8d966c7028bdccdfac31ef53766a43"
+          ],
+          "normalized_source_offset": 907
+        }
+      ]
+    },
+    {
+      "id": "rag-water_leak-0",
+      "topic": "water_leak",
+      "category": "故障",
+      "split": "test",
+      "query": "水箱漏水时，水箱盖和密封圈分别要检查什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "检查水箱盖是否拧紧",
+          "patterns": [
+            "水箱盖.{0,8}拧紧"
+          ],
+          "chunk_ids": [
+            "e39e0e9347c1976a3fd420b98b46f400a2fd10259c56750f97c45174bf582281",
+            "0cfaac92dcd78536f75fbbd20106b3ec3d1d237366328f0fc5a46ea8cd05f63e",
+            "06df2c4faa652f19d6320d9f5ca24308ee3519242f5d7ec16e8179e6d58820be"
+          ],
+          "normalized_source_offset": 705
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "水箱密封圈是否脱落或破损",
+          "patterns": [
+            "水箱密封圈.{0,10}(?:脱落|破损|老化)",
+            "水箱漏水.{0,40}密封圈.{0,10}(?:老化|脱落)",
+            "水箱是否倾斜.{0,15}密封圈是否破损"
+          ],
+          "chunk_ids": [
+            "0cfaac92dcd78536f75fbbd20106b3ec3d1d237366328f0fc5a46ea8cd05f63e",
+            "06df2c4faa652f19d6320d9f5ca24308ee3519242f5d7ec16e8179e6d58820be",
+            "3a083760ac32d587a2785895d7535a4bccade962c615dfa9ea55960281180ad0"
+          ],
+          "normalized_source_offset": 715
+        }
+      ]
+    },
+    {
+      "id": "rag-water_leak-1",
+      "topic": "water_leak",
+      "category": "故障",
+      "split": "test",
+      "query": "拖地装水后一直往外漏，盖子和胶圈可能哪里出了问题？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "检查水箱盖是否拧紧",
+          "patterns": [
+            "水箱盖.{0,8}拧紧"
+          ],
+          "chunk_ids": [
+            "e39e0e9347c1976a3fd420b98b46f400a2fd10259c56750f97c45174bf582281",
+            "0cfaac92dcd78536f75fbbd20106b3ec3d1d237366328f0fc5a46ea8cd05f63e",
+            "06df2c4faa652f19d6320d9f5ca24308ee3519242f5d7ec16e8179e6d58820be"
+          ],
+          "normalized_source_offset": 705
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "水箱密封圈是否脱落或破损",
+          "patterns": [
+            "水箱密封圈.{0,10}(?:脱落|破损|老化)",
+            "水箱漏水.{0,40}密封圈.{0,10}(?:老化|脱落)",
+            "水箱是否倾斜.{0,15}密封圈是否破损"
+          ],
+          "chunk_ids": [
+            "0cfaac92dcd78536f75fbbd20106b3ec3d1d237366328f0fc5a46ea8cd05f63e",
+            "06df2c4faa652f19d6320d9f5ca24308ee3519242f5d7ec16e8179e6d58820be",
+            "3a083760ac32d587a2785895d7535a4bccade962c615dfa9ea55960281180ad0"
+          ],
+          "normalized_source_offset": 715
+        }
+      ]
+    },
+    {
+      "id": "rag-motor_mop-0",
+      "topic": "motor_mop",
+      "category": "故障",
+      "split": "test",
+      "query": "电动拖布不转，应该检查哪些缠绕物？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "检查拖布是否被毛发、杂物缠绕",
+          "patterns": [
+            "拖布.{0,15}(?:毛发|杂物).{0,6}缠绕",
+            "拖布.{0,8}缠绕.{0,8}(?:毛发|杂物)"
+          ],
+          "chunk_ids": [
+            "b70a2a9b1809b4f7f5525ad1f85c1b729ecaff1d5b376dd01be0c14c229a8bad",
+            "237e248722d1da786564e32ccb81eb1275e5a684a058d9a8ab47b9c8cd2815e6",
+            "269d26b9c3493a51db540f84215a6474ee5d6a71dc506832285f691229c22bfd"
+          ],
+          "normalized_source_offset": 972
+        }
+      ]
+    },
+    {
+      "id": "rag-motor_mop-1",
+      "topic": "motor_mop",
+      "category": "故障",
+      "split": "test",
+      "query": "下面的旋转抹布停住了，要先清掉什么东西？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "检查拖布是否被毛发、杂物缠绕",
+          "patterns": [
+            "拖布.{0,15}(?:毛发|杂物).{0,6}缠绕",
+            "拖布.{0,8}缠绕.{0,8}(?:毛发|杂物)"
+          ],
+          "chunk_ids": [
+            "b70a2a9b1809b4f7f5525ad1f85c1b729ecaff1d5b376dd01be0c14c229a8bad",
+            "237e248722d1da786564e32ccb81eb1275e5a684a058d9a8ab47b9c8cd2815e6",
+            "269d26b9c3493a51db540f84215a6474ee5d6a71dc506832285f691229c22bfd"
+          ],
+          "normalized_source_offset": 972
+        }
+      ]
+    },
+    {
+      "id": "rag-temporary_zone-0",
+      "topic": "temporary_zone",
+      "category": "故障",
+      "split": "dev",
+      "query": "设置禁区后仍进入，哪个临时取消功能需要关闭？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "关闭“禁区临时取消”功能",
+          "patterns": [
+            "关闭.{0,5}禁区临时取消",
+            "关闭.{0,5}临时.{0,5}取消"
+          ],
+          "chunk_ids": [
+            "8a81baa54dfc79b4cab903dce656b25b5bb3c5fb3be69e05e3a07f178237008d",
+            "027a309253ae12197283dc2759af096b91d112d0f8b7d0e82f56b780e7b70adf"
+          ],
+          "normalized_source_offset": 3308
+        }
+      ]
+    },
+    {
+      "id": "rag-temporary_zone-1",
+      "topic": "temporary_zone",
+      "category": "故障",
+      "split": "dev",
+      "query": "明明画了不许进去的区域，小机器还往里跑，APP里哪项取消开关要关掉？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "关闭“禁区临时取消”功能",
+          "patterns": [
+            "关闭.{0,5}禁区临时取消",
+            "关闭.{0,5}临时.{0,5}取消"
+          ],
+          "chunk_ids": [
+            "8a81baa54dfc79b4cab903dce656b25b5bb3c5fb3be69e05e3a07f178237008d",
+            "027a309253ae12197283dc2759af096b91d112d0f8b7d0e82f56b780e7b70adf"
+          ],
+          "normalized_source_offset": 3308
+        }
+      ]
+    },
+    {
+      "id": "rag-carpet_cross-0",
+      "topic": "carpet_cross",
+      "category": "故障",
+      "split": "test",
+      "query": "机器人跨不过地毯时，驱动轮打滑应该怎么处理？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "清理地毯表面杂物",
+          "patterns": [
+            "清理地毯表面杂物",
+            "清理驱动轮.{0,10}(?:杂物|毛发)"
+          ],
+          "chunk_ids": [
+            "676bc86b5240f599c9c96148743b7a3e27469c2a6a20ee3c8a20d30db2d7e155",
+            "e39e0e9347c1976a3fd420b98b46f400a2fd10259c56750f97c45174bf582281",
+            "97673e1986e74fe62d952e14a4b6cd263e37dd918fe91337a5ef82915bdf6975",
+            "944561277524395881f5ba9508c1589b50baa4607e353e503c8fab5efad80d05"
+          ],
+          "normalized_source_offset": 2679
+        }
+      ]
+    },
+    {
+      "id": "rag-carpet_cross-1",
+      "topic": "carpet_cross",
+      "category": "故障",
+      "split": "test",
+      "query": "它上不去地毯，轮子原地打滑，应该清理哪里？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "清理地毯表面杂物",
+          "patterns": [
+            "清理地毯表面杂物",
+            "清理驱动轮.{0,10}(?:杂物|毛发)"
+          ],
+          "chunk_ids": [
+            "676bc86b5240f599c9c96148743b7a3e27469c2a6a20ee3c8a20d30db2d7e155",
+            "e39e0e9347c1976a3fd420b98b46f400a2fd10259c56750f97c45174bf582281",
+            "97673e1986e74fe62d952e14a4b6cd263e37dd918fe91337a5ef82915bdf6975",
+            "944561277524395881f5ba9508c1589b50baa4607e353e503c8fab5efad80d05"
+          ],
+          "normalized_source_offset": 2679
+        }
+      ]
+    },
+    {
+      "id": "rag-lost_map-0",
+      "topic": "lost_map",
+      "category": "故障",
+      "split": "test",
+      "query": "机器人重启后丢失地图，应该重新做什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "重新建图，保持WiFi连接",
+          "patterns": [
+            "(?:丢失地图|地图丢失).{0,130}重新建图"
+          ],
+          "chunk_ids": [
+            "2eac71e28780aa154a44b6e45d398725d6f89d76a5cc4a8633f51b2b43e9dae7"
+          ],
+          "normalized_source_offset": 2826
+        }
+      ]
+    },
+    {
+      "id": "rag-lost_map-1",
+      "topic": "lost_map",
+      "category": "故障",
+      "split": "test",
+      "query": "关机再开之后家里的地图没了，接下来先怎么恢复使用？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "重新建图，保持WiFi连接",
+          "patterns": [
+            "(?:丢失地图|地图丢失).{0,130}重新建图"
+          ],
+          "chunk_ids": [
+            "2eac71e28780aa154a44b6e45d398725d6f89d76a5cc4a8633f51b2b43e9dae7"
+          ],
+          "normalized_source_offset": 2826
+        }
+      ]
+    },
+    {
+      "id": "rag-fluid_residue-0",
+      "topic": "fluid_residue",
+      "category": "故障",
+      "split": "test",
+      "query": "拖地后清洁液残留严重，清洁液用量和出水量应该怎么调？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "减少清洁液用量",
+          "patterns": [
+            "减少清洁液用量"
+          ],
+          "chunk_ids": [
+            "6d62eb0350418216c717964b4b01397773714f44a6d7de1d345ca1eee903ddf2"
+          ],
+          "normalized_source_offset": 3053
+        },
+        {
+          "source": "故障排除.txt",
+          "quote": "调小出水量",
+          "patterns": [
+            "(?:清洁液残留|洗涤液残留).{0,140}调小出水量"
+          ],
+          "chunk_ids": [
+            "6d62eb0350418216c717964b4b01397773714f44a6d7de1d345ca1eee903ddf2"
+          ],
+          "normalized_source_offset": 2302
+        }
+      ]
+    },
+    {
+      "id": "rag-fluid_residue-1",
+      "topic": "fluid_residue",
+      "category": "故障",
+      "split": "test",
+      "query": "拖完地还黏着很多洗涤液，液体加多少和放水大小分别怎么改？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "减少清洁液用量",
+          "patterns": [
+            "减少清洁液用量"
+          ],
+          "chunk_ids": [
+            "6d62eb0350418216c717964b4b01397773714f44a6d7de1d345ca1eee903ddf2"
+          ],
+          "normalized_source_offset": 3053
+        },
+        {
+          "source": "故障排除.txt",
+          "quote": "调小出水量",
+          "patterns": [
+            "(?:清洁液残留|洗涤液残留).{0,140}调小出水量"
+          ],
+          "chunk_ids": [
+            "6d62eb0350418216c717964b4b01397773714f44a6d7de1d345ca1eee903ddf2"
+          ],
+          "normalized_source_offset": 2302
+        }
+      ]
+    },
+    {
+      "id": "rag-map_reflection-0",
+      "topic": "map_reflection",
+      "category": "故障",
+      "split": "test",
+      "query": "镜面影响建图时，环境中的反光物应该怎么处理？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "遮挡反光物",
+          "patterns": [
+            "遮挡反光物",
+            "清理环境中反光物",
+            "遮光布遮挡镜面"
+          ],
+          "chunk_ids": [
+            "3ea8f6833dfa53e4726920c0f66896bec91785a790847ce1cf03e9a083c7a410",
+            "723656e32b9a1184c15bb041d79d8c6fab54e37e0fe282bcd2272538a2baed2e",
+            "f99bcd82735ff2a035fa1f9a76c097b94a73fc4780802faa9d8b31b7c352cc4a",
+            "d1711a10a0c8badbecd763e8e9fd9aa10d7d90813d5844eb4a458e57ec6b5f64"
+          ],
+          "normalized_source_offset": 1064
+        }
+      ]
+    },
+    {
+      "id": "rag-map_reflection-1",
+      "topic": "map_reflection",
+      "category": "故障",
+      "split": "test",
+      "query": "房间镜子很多导致地图乱了，重新画地图前要先处理什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "遮挡反光物",
+          "patterns": [
+            "遮挡反光物",
+            "清理环境中反光物",
+            "遮光布遮挡镜面"
+          ],
+          "chunk_ids": [
+            "3ea8f6833dfa53e4726920c0f66896bec91785a790847ce1cf03e9a083c7a410",
+            "723656e32b9a1184c15bb041d79d8c6fab54e37e0fe282bcd2272538a2baed2e",
+            "f99bcd82735ff2a035fa1f9a76c097b94a73fc4780802faa9d8b31b7c352cc4a",
+            "d1711a10a0c8badbecd763e8e9fd9aa10d7d90813d5844eb4a458e57ec6b5f64"
+          ],
+          "normalized_source_offset": 1064
+        }
+      ]
+    },
+    {
+      "id": "rag-dust_bag_install-0",
+      "topic": "dust_bag_install",
+      "category": "故障",
+      "split": "test",
+      "query": "集尘系统故障报警时，集尘袋应该检查哪两方面？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "检查集尘袋是否安装到位、是否满溢",
+          "patterns": [
+            "集尘袋.{0,10}安装到位"
+          ],
+          "chunk_ids": [
+            "0c4e24b9ee12cdb071756cfd6909dbadf1104da5a3729723c3484284f0932743",
+            "edca943d643329669398bdbbdb622a2ca788a71edd01caf274908c161d25ccfd",
+            "ae11f3a530bcb46892a0420dcc24d7f7fdcb0d1e02588289afa3b6e4f08d1593",
+            "b44610f4f189fd6f645771356e0a1d8aabc5f4ee07e66405df75016a841f1464"
+          ],
+          "normalized_source_offset": 2954
+        },
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "是否满溢",
+          "patterns": [
+            "集尘袋.{0,25}(?:满溢|已满|满了)"
+          ],
+          "chunk_ids": [
+            "0c4e24b9ee12cdb071756cfd6909dbadf1104da5a3729723c3484284f0932743",
+            "89a63641e0735de4aa47cd6b780a6a664ac2c2884e3c8d46e62bfda0e72a21b1",
+            "83e242e78b84512d9b82b678248afef483b0e294a2957ca31e3bea79a57f0ddc"
+          ],
+          "normalized_source_offset": 2966
+        }
+      ]
+    },
+    {
+      "id": "rag-dust_bag_install-1",
+      "topic": "dust_bag_install",
+      "category": "故障",
+      "split": "test",
+      "query": "自动倒垃圾的基站报警，装袋子和袋子容量要怎么查？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "检查集尘袋是否安装到位、是否满溢",
+          "patterns": [
+            "集尘袋.{0,10}安装到位"
+          ],
+          "chunk_ids": [
+            "0c4e24b9ee12cdb071756cfd6909dbadf1104da5a3729723c3484284f0932743",
+            "edca943d643329669398bdbbdb622a2ca788a71edd01caf274908c161d25ccfd",
+            "ae11f3a530bcb46892a0420dcc24d7f7fdcb0d1e02588289afa3b6e4f08d1593",
+            "b44610f4f189fd6f645771356e0a1d8aabc5f4ee07e66405df75016a841f1464"
+          ],
+          "normalized_source_offset": 2954
+        },
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "是否满溢",
+          "patterns": [
+            "集尘袋.{0,25}(?:满溢|已满|满了)"
+          ],
+          "chunk_ids": [
+            "0c4e24b9ee12cdb071756cfd6909dbadf1104da5a3729723c3484284f0932743",
+            "89a63641e0735de4aa47cd6b780a6a664ac2c2884e3c8d46e62bfda0e72a21b1",
+            "83e242e78b84512d9b82b678248afef483b0e294a2957ca31e3bea79a57f0ddc"
+          ],
+          "normalized_source_offset": 2966
+        }
+      ]
+    },
+    {
+      "id": "rag-overheat_shutdown-0",
+      "topic": "overheat_shutdown",
+      "category": "故障",
+      "split": "test",
+      "query": "机器工作时突然停机，过热保护后应该放在什么地方？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "移至通风处冷却",
+          "patterns": [
+            "(?:移至|放在|置于)(?:通风|阴凉)处.{0,8}(?:冷却|降温)"
+          ],
+          "chunk_ids": [
+            "162fe3f1d6f4a076402a0832a635e67c2ce756682a322d19693d9e42ebe212ee",
+            "1f33e8796245b956f4a37715ef57fb5ea8b4fedcdac61e2ee8b5bab40fb93314",
+            "2a1c4c7bd87e22e120d249ec0535b82c41ec376741c970a2759d809ffa282e5e"
+          ],
+          "normalized_source_offset": 168
+        }
+      ]
+    },
+    {
+      "id": "rag-overheat_shutdown-1",
+      "topic": "overheat_shutdown",
+      "category": "故障",
+      "split": "test",
+      "query": "清扫中途热得停下来了，要移到什么环境等它降温？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "故障排除.txt",
+          "quote": "移至通风处冷却",
+          "patterns": [
+            "(?:移至|放在|置于)(?:通风|阴凉)处.{0,8}(?:冷却|降温)"
+          ],
+          "chunk_ids": [
+            "162fe3f1d6f4a076402a0832a635e67c2ce756682a322d19693d9e42ebe212ee",
+            "1f33e8796245b956f4a37715ef57fb5ea8b4fedcdac61e2ee8b5bab40fb93314",
+            "2a1c4c7bd87e22e120d249ec0535b82c41ec376741c970a2759d809ffa282e5e"
+          ],
+          "normalized_source_offset": 168
+        }
+      ]
+    },
+    {
+      "id": "rag-filter_grade-0",
+      "topic": "filter_grade",
+      "category": "选购",
+      "split": "test",
+      "query": "选购指南建议过敏体质关注什么等级的HEPA滤网？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "HEPA滤网等级≥H13",
+          "patterns": [
+            "(?:HEPA)?滤网.{0,8}H13"
+          ],
+          "chunk_ids": [
+            "3666cdd8debd07bbc561e105637f397e0c503683d9c93b48c48ff680c84e058c"
+          ],
+          "normalized_source_offset": 597
+        }
+      ]
+    },
+    {
+      "id": "rag-filter_grade-1",
+      "topic": "filter_grade",
+      "category": "选购",
+      "split": "test",
+      "query": "对灰尘过敏，买机器时过滤网等级至少看哪个标号？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "HEPA滤网等级≥H13",
+          "patterns": [
+            "(?:HEPA)?滤网.{0,8}H13"
+          ],
+          "chunk_ids": [
+            "3666cdd8debd07bbc561e105637f397e0c503683d9c93b48c48ff680c84e058c"
+          ],
+          "normalized_source_offset": 597
+        }
+      ]
+    },
+    {
+      "id": "rag-under_bed-0",
+      "topic": "under_bed",
+      "category": "选购",
+      "split": "dev",
+      "query": "床底高度不超过8厘米时，选购指南建议机身多高以内？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "需选机身高度≤7.5cm机型",
+          "patterns": [
+            "机身高度.{0,5}7\\.5cm"
+          ],
+          "chunk_ids": [
+            "3666cdd8debd07bbc561e105637f397e0c503683d9c93b48c48ff680c84e058c"
+          ],
+          "normalized_source_offset": 519
+        }
+      ]
+    },
+    {
+      "id": "rag-under_bed-1",
+      "topic": "under_bed",
+      "category": "选购",
+      "split": "dev",
+      "query": "床下面只有八厘米空隙，资料建议买多薄的机器才能进去？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "需选机身高度≤7.5cm机型",
+          "patterns": [
+            "机身高度.{0,5}7\\.5cm"
+          ],
+          "chunk_ids": [
+            "3666cdd8debd07bbc561e105637f397e0c503683d9c93b48c48ff680c84e058c"
+          ],
+          "normalized_source_offset": 519
+        }
+      ]
+    },
+    {
+      "id": "rag-dust_bag_volume-0",
+      "topic": "dust_bag_volume",
+      "category": "选购",
+      "split": "test",
+      "query": "想减少集尘袋更换频率，选购指南建议容量至少多少升？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "集尘袋容量≥2.5L",
+          "patterns": [
+            "集尘袋容量.{0,3}2\\.5L"
+          ],
+          "chunk_ids": [
+            "8a09bab7f4c3aa34057ccfb9c7ead697580073f9dad667e73a2b275b00946daf"
+          ],
+          "normalized_source_offset": 378
+        }
+      ]
+    },
+    {
+      "id": "rag-dust_bag_volume-1",
+      "topic": "dust_bag_volume",
+      "category": "选购",
+      "split": "test",
+      "query": "不想总换基站垃圾袋，选购资料推荐袋子至少多大？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "集尘袋容量≥2.5L",
+          "patterns": [
+            "集尘袋容量.{0,3}2\\.5L"
+          ],
+          "chunk_ids": [
+            "8a09bab7f4c3aa34057ccfb9c7ead697580073f9dad667e73a2b275b00946daf"
+          ],
+          "normalized_source_offset": 378
+        }
+      ]
+    },
+    {
+      "id": "rag-dry_mop-0",
+      "topic": "dry_mop",
+      "category": "选购",
+      "split": "test",
+      "query": "选自动洗拖布机型时，哪种烘干方式用于避免发霉异味？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "优先选热风烘干款",
+          "patterns": [
+            "热风烘干.{0,30}(?:发霉|异味)",
+            "(?:发霉|异味).{0,30}热风烘干"
+          ],
+          "chunk_ids": [
+            "8a09bab7f4c3aa34057ccfb9c7ead697580073f9dad667e73a2b275b00946daf",
+            "d4e0ce94f781bb60db8297d71dc9a2be5dcdfcfc70614f7f0c82ae1e13418fc4"
+          ],
+          "normalized_source_offset": 416
+        }
+      ]
+    },
+    {
+      "id": "rag-dry_mop-1",
+      "topic": "dry_mop",
+      "category": "选购",
+      "split": "test",
+      "query": "希望抹布洗完不发臭，选机器时要关注什么干燥功能？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "优先选热风烘干款",
+          "patterns": [
+            "热风烘干.{0,30}(?:发霉|异味)",
+            "(?:发霉|异味).{0,30}热风烘干"
+          ],
+          "chunk_ids": [
+            "8a09bab7f4c3aa34057ccfb9c7ead697580073f9dad667e73a2b275b00946daf",
+            "d4e0ce94f781bb60db8297d71dc9a2be5dcdfcfc70614f7f0c82ae1e13418fc4"
+          ],
+          "normalized_source_offset": 416
+        }
+      ]
+    },
+    {
+      "id": "rag-child_lock-0",
+      "topic": "child_lock",
+      "category": "选购",
+      "split": "test",
+      "query": "有小孩家庭要防止误触，应该关注什么功能？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "有小孩家庭需开启童锁",
+          "patterns": [
+            "童锁.{0,35}(?:误触|小孩|按键)",
+            "(?:小孩|儿童).{0,25}童锁"
+          ],
+          "chunk_ids": [
+            "b6f5ebceae2f6b882fc15be4120cf74244e8764b861135ac58530dc591204506",
+            "83f9b27e3183d30e848787597f2be019ec41d0311c3b37f4135933870fff36c9"
+          ],
+          "normalized_source_offset": 1219
+        }
+      ]
+    },
+    {
+      "id": "rag-child_lock-1",
+      "topic": "child_lock",
+      "category": "选购",
+      "split": "test",
+      "query": "孩子总去按扫地机器人的按钮，买机器应该看哪个防误操作功能？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "有小孩家庭需开启童锁",
+          "patterns": [
+            "童锁.{0,35}(?:误触|小孩|按键)",
+            "(?:小孩|儿童).{0,25}童锁"
+          ],
+          "chunk_ids": [
+            "b6f5ebceae2f6b882fc15be4120cf74244e8764b861135ac58530dc591204506",
+            "83f9b27e3183d30e848787597f2be019ec41d0311c3b37f4135933870fff36c9"
+          ],
+          "normalized_source_offset": 1219
+        }
+      ]
+    },
+    {
+      "id": "rag-dirty_float-0",
+      "topic": "dirty_float",
+      "category": "选购",
+      "split": "test",
+      "query": "污水箱设计中，什么感应装置可以防止污水回流？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "带浮球感应可防止污水回流",
+          "patterns": [
+            "浮球感应.{0,12}污水回流"
+          ],
+          "chunk_ids": [
+            "a797d7b40fe76184e6f854cf5a65fc55ed29cd53e044981758193baf5d970f3a"
+          ],
+          "normalized_source_offset": 1057
+        }
+      ]
+    },
+    {
+      "id": "rag-dirty_float-1",
+      "topic": "dirty_float",
+      "category": "选购",
+      "split": "test",
+      "query": "选基站时，污水桶里哪种检测设计能防倒灌？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "带浮球感应可防止污水回流",
+          "patterns": [
+            "浮球感应.{0,12}污水回流"
+          ],
+          "chunk_ids": [
+            "a797d7b40fe76184e6f854cf5a65fc55ed29cd53e044981758193baf5d970f3a"
+          ],
+          "normalized_source_offset": 1057
+        }
+      ]
+    },
+    {
+      "id": "rag-warranty_advice-0",
+      "topic": "warranty_advice",
+      "category": "选购",
+      "split": "test",
+      "query": "选购指南建议整机和核心部件分别至少保修几年？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "整机保修≥2年",
+          "patterns": [
+            "整机保修(?:≥|>=|至少|不少于)2年"
+          ],
+          "chunk_ids": [
+            "83f9b27e3183d30e848787597f2be019ec41d0311c3b37f4135933870fff36c9"
+          ],
+          "normalized_source_offset": 1263
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "核心部件（电机、电池）保修≥3年",
+          "patterns": [
+            "核心部件.{0,15}保修(?:≥|>=|至少|不少于)3年"
+          ],
+          "chunk_ids": [
+            "83f9b27e3183d30e848787597f2be019ec41d0311c3b37f4135933870fff36c9"
+          ],
+          "normalized_source_offset": 1271
+        }
+      ]
+    },
+    {
+      "id": "rag-warranty_advice-1",
+      "topic": "warranty_advice",
+      "category": "选购",
+      "split": "test",
+      "query": "资料里买机器时对整机、电池电机保修年限的建议各是多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "整机保修≥2年",
+          "patterns": [
+            "整机保修(?:≥|>=|至少|不少于)2年"
+          ],
+          "chunk_ids": [
+            "83f9b27e3183d30e848787597f2be019ec41d0311c3b37f4135933870fff36c9"
+          ],
+          "normalized_source_offset": 1263
+        },
+        {
+          "source": "选购指南.txt",
+          "quote": "核心部件（电机、电池）保修≥3年",
+          "patterns": [
+            "核心部件.{0,15}保修(?:≥|>=|至少|不少于)3年"
+          ],
+          "chunk_ids": [
+            "83f9b27e3183d30e848787597f2be019ec41d0311c3b37f4135933870fff36c9"
+          ],
+          "normalized_source_offset": 1271
+        }
+      ]
+    },
+    {
+      "id": "rag-multi_floor-0",
+      "topic": "multi_floor",
+      "category": "选购",
+      "split": "dev",
+      "query": "复式户型选购时，多楼层地图建议至少能存几张？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "可存储≥3张地图",
+          "patterns": [
+            "(?:存储|保存).{0,5}3张地图"
+          ],
+          "chunk_ids": [
+            "a797d7b40fe76184e6f854cf5a65fc55ed29cd53e044981758193baf5d970f3a"
+          ],
+          "normalized_source_offset": 1189
+        }
+      ]
+    },
+    {
+      "id": "rag-multi_floor-1",
+      "topic": "multi_floor",
+      "category": "选购",
+      "split": "dev",
+      "query": "楼上楼下都想用，选购资料推荐机器至少记住几份地图？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "选购指南.txt",
+          "quote": "可存储≥3张地图",
+          "patterns": [
+            "(?:存储|保存).{0,5}3张地图"
+          ],
+          "chunk_ids": [
+            "a797d7b40fe76184e6f854cf5a65fc55ed29cd53e044981758193baf5d970f3a"
+          ],
+          "normalized_source_offset": 1189
+        }
+      ]
+    },
+    {
+      "id": "rag-timer-0",
+      "topic": "timer",
+      "category": "使用",
+      "split": "dev",
+      "query": "如何在APP里设置定时清扫的时间、区域和频次？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "进入【清扫设置】-【定时清扫】",
+          "patterns": [
+            "定时清扫.{0,35}(?:时间|区域).{0,15}频次"
+          ],
+          "chunk_ids": [
+            "64624c0fdb7febadad74850b1312bdf993edfd74bd2c7c5e675fe0bfdeb643ff",
+            "7e2794ce67021fd54a224db069ad1dce96b466213ebe7310dc61e5a47f823729"
+          ],
+          "normalized_source_offset": 405
+        }
+      ]
+    },
+    {
+      "id": "rag-timer-1",
+      "topic": "timer",
+      "category": "使用",
+      "split": "dev",
+      "query": "想让机器每天固定时候打扫指定房间，手机里该去哪设置？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "进入【清扫设置】-【定时清扫】",
+          "patterns": [
+            "定时清扫.{0,35}(?:时间|区域).{0,15}频次"
+          ],
+          "chunk_ids": [
+            "64624c0fdb7febadad74850b1312bdf993edfd74bd2c7c5e675fe0bfdeb643ff",
+            "7e2794ce67021fd54a224db069ad1dce96b466213ebe7310dc61e5a47f823729"
+          ],
+          "normalized_source_offset": 405
+        }
+      ]
+    },
+    {
+      "id": "rag-remote_mode-0",
+      "topic": "remote_mode",
+      "category": "使用",
+      "split": "test",
+      "query": "手动遥控没反应，自动清扫模式应该切换为什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "切换为“手动模式”",
+          "patterns": [
+            "切换为.{0,3}手动模式"
+          ],
+          "chunk_ids": [
+            "b607191d4523382ab3bd87fc267b2ed00755c630ae57d70e47de5d7c264cd277"
+          ],
+          "normalized_source_offset": 560
+        }
+      ]
+    },
+    {
+      "id": "rag-remote_mode-1",
+      "topic": "remote_mode",
+      "category": "使用",
+      "split": "test",
+      "query": "手机遥控方向没反应，当前自动打扫模式要改成哪一种？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "切换为“手动模式”",
+          "patterns": [
+            "切换为.{0,3}手动模式"
+          ],
+          "chunk_ids": [
+            "b607191d4523382ab3bd87fc267b2ed00755c630ae57d70e47de5d7c264cd277"
+          ],
+          "normalized_source_offset": 560
+        }
+      ]
+    },
+    {
+      "id": "rag-dust_bin_alarm-0",
+      "topic": "dust_bin_alarm",
+      "category": "使用",
+      "split": "test",
+      "query": "尘盒装好了仍提示未安装，应清理哪个感应部件？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "清理尘盒感应传感器的灰尘",
+          "patterns": [
+            "尘盒感应传感器.{0,8}灰尘"
+          ],
+          "chunk_ids": [
+            "6445cf871b37d119a2205788ce4d6a8b815b01e43c19c9da60fb02a70413b596",
+            "c0bd4714e261acecc4b0997e15257bc31e95c3062627cf0d70157fc02ab29748"
+          ],
+          "normalized_source_offset": 2200
+        }
+      ]
+    },
+    {
+      "id": "rag-dust_bin_alarm-1",
+      "topic": "dust_bin_alarm",
+      "category": "使用",
+      "split": "test",
+      "query": "垃圾盒明明扣好了还报警说没有装，哪个检测位置可能有灰？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "清理尘盒感应传感器的灰尘",
+          "patterns": [
+            "尘盒感应传感器.{0,8}灰尘"
+          ],
+          "chunk_ids": [
+            "6445cf871b37d119a2205788ce4d6a8b815b01e43c19c9da60fb02a70413b596",
+            "c0bd4714e261acecc4b0997e15257bc31e95c3062627cf0d70157fc02ab29748"
+          ],
+          "normalized_source_offset": 2200
+        }
+      ]
+    },
+    {
+      "id": "rag-bumper-0",
+      "topic": "bumper",
+      "category": "使用",
+      "split": "test",
+      "query": "碰撞传感器报警，防撞条要怎样检查回弹？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "用手轻按防撞条确认回弹正常",
+          "patterns": [
+            "(?:轻按|按压)防撞条.{0,10}回弹"
+          ],
+          "chunk_ids": [
+            "88e52097805bba9d42c0b305a39504d6839ddaf4dfd62af1ee4d8a3b1e1697f2",
+            "d0fa7628d56ac1a9cde362d50812471e4710491e18a44a3cc78208adbba6a93a",
+            "642b59c77f8db779173bd13d04b235481eddbc53b95ac0c640796ed1bbaede8f"
+          ],
+          "normalized_source_offset": 2421
+        }
+      ]
+    },
+    {
+      "id": "rag-bumper-1",
+      "topic": "bumper",
+      "category": "使用",
+      "split": "test",
+      "query": "前面的碰撞检测报错，保险杠要怎么按着检查？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "用手轻按防撞条确认回弹正常",
+          "patterns": [
+            "(?:轻按|按压)防撞条.{0,10}回弹"
+          ],
+          "chunk_ids": [
+            "88e52097805bba9d42c0b305a39504d6839ddaf4dfd62af1ee4d8a3b1e1697f2",
+            "d0fa7628d56ac1a9cde362d50812471e4710491e18a44a3cc78208adbba6a93a",
+            "642b59c77f8db779173bd13d04b235481eddbc53b95ac0c640796ed1bbaede8f"
+          ],
+          "normalized_source_offset": 2421
+        }
+      ]
+    },
+    {
+      "id": "rag-voice_bind-0",
+      "topic": "voice_bind",
+      "category": "使用",
+      "split": "test",
+      "query": "语音控制无反应时，需要确认与什么服务绑定？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "确认机器人已连接语音助手",
+          "patterns": [
+            "(?:连接|绑定)语音助手",
+            "语音助手.{0,20}重新绑定"
+          ],
+          "chunk_ids": [
+            "edca943d643329669398bdbbdb622a2ca788a71edd01caf274908c161d25ccfd",
+            "5c0d46eacb27d3e3126c459abfc2d7933155980923d8ca3b71a8e69d3a2c65bb"
+          ],
+          "normalized_source_offset": 3397
+        }
+      ]
+    },
+    {
+      "id": "rag-voice_bind-1",
+      "topic": "voice_bind",
+      "category": "使用",
+      "split": "test",
+      "query": "喊小爱也不启动打扫，机器和哪个助手之间的连接要检查？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "确认机器人已连接语音助手",
+          "patterns": [
+            "(?:连接|绑定)语音助手",
+            "语音助手.{0,20}重新绑定"
+          ],
+          "chunk_ids": [
+            "edca943d643329669398bdbbdb622a2ca788a71edd01caf274908c161d25ccfd",
+            "5c0d46eacb27d3e3126c459abfc2d7933155980923d8ca3b71a8e69d3a2c65bb"
+          ],
+          "normalized_source_offset": 3397
+        }
+      ]
+    },
+    {
+      "id": "rag-spot_map-0",
+      "topic": "spot_map",
+      "category": "使用",
+      "split": "test",
+      "query": "定点清扫不精准，APP里需要重新标定什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "在APP中重新标定定点清扫位置",
+          "patterns": [
+            "重新标定定点清扫位置"
+          ],
+          "chunk_ids": [
+            "8aeee1b4007e38071254d7c511377af3ecad6232d04134618fd4cc8864b55aa2"
+          ],
+          "normalized_source_offset": 3597
+        }
+      ]
+    },
+    {
+      "id": "rag-spot_map-1",
+      "topic": "spot_map",
+      "category": "使用",
+      "split": "test",
+      "query": "让它只扫一小块却总跑偏，手机地图上要重新设哪个位置？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "quote": "在APP中重新标定定点清扫位置",
+          "patterns": [
+            "重新标定定点清扫位置"
+          ],
+          "chunk_ids": [
+            "8aeee1b4007e38071254d7c511377af3ecad6232d04134618fd4cc8864b55aa2"
+          ],
+          "normalized_source_offset": 3597
+        }
+      ]
+    },
+    {
+      "id": "rag-vacuum_only-0",
+      "topic": "vacuum_only",
+      "category": "拖地",
+      "split": "dev",
+      "query": "扫拖一体机器人如何只吸尘、不拖地？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "关闭“拖地功能”，仅保留吸尘模式",
+          "patterns": [
+            "关闭.{0,3}拖地功能.{0,15}吸尘模式"
+          ],
+          "chunk_ids": [
+            "0bac9261ac2a421c103859d580d6522c2838ba14e1d1b07c0dbdf909e980afd8"
+          ],
+          "normalized_source_offset": 72
+        }
+      ]
+    },
+    {
+      "id": "rag-vacuum_only-1",
+      "topic": "vacuum_only",
+      "category": "拖地",
+      "split": "dev",
+      "query": "这次只想扫垃圾不想弄湿地板，要在手机里关掉什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "关闭“拖地功能”，仅保留吸尘模式",
+          "patterns": [
+            "关闭.{0,3}拖地功能.{0,15}吸尘模式"
+          ],
+          "chunk_ids": [
+            "0bac9261ac2a421c103859d580d6522c2838ba14e1d1b07c0dbdf909e980afd8"
+          ],
+          "normalized_source_offset": 72
+        }
+      ]
+    },
+    {
+      "id": "rag-sweep_then_mop-0",
+      "topic": "sweep_then_mop",
+      "category": "拖地",
+      "split": "test",
+      "query": "如何设置先扫后拖的清洁流程？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "在【自定义清扫】中选择“先扫后拖”模式",
+          "patterns": [
+            "自定义清扫.{0,15}先扫后拖"
+          ],
+          "chunk_ids": [
+            "0bac9261ac2a421c103859d580d6522c2838ba14e1d1b07c0dbdf909e980afd8"
+          ],
+          "normalized_source_offset": 118
+        }
+      ]
+    },
+    {
+      "id": "rag-sweep_then_mop-1",
+      "topic": "sweep_then_mop",
+      "category": "拖地",
+      "split": "test",
+      "query": "想先吸走碎屑再擦地，APP应该选择哪种顺序？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "在【自定义清扫】中选择“先扫后拖”模式",
+          "patterns": [
+            "自定义清扫.{0,15}先扫后拖"
+          ],
+          "chunk_ids": [
+            "0bac9261ac2a421c103859d580d6522c2838ba14e1d1b07c0dbdf909e980afd8"
+          ],
+          "normalized_source_offset": 118
+        }
+      ]
+    },
+    {
+      "id": "rag-room_params-0",
+      "topic": "room_params",
+      "category": "拖地",
+      "split": "test",
+      "query": "不同房间怎样分别设置吸力、出水量和清洁次数？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "为每个区域单独设置吸力、出水量和清洁次数",
+          "patterns": [
+            "每个区域.{0,15}吸力.{0,10}出水量.{0,10}清洁次数"
+          ],
+          "chunk_ids": [
+            "41b8b97ad23a2792af0c1f1d6aa7b8a5b81bfd7999de0f3f800eff61c3a36e31"
+          ],
+          "normalized_source_offset": 401
+        }
+      ]
+    },
+    {
+      "id": "rag-room_params-1",
+      "topic": "room_params",
+      "category": "拖地",
+      "split": "test",
+      "query": "卧室少放水、厨房多擦两遍，手机里怎么分开设置？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "为每个区域单独设置吸力、出水量和清洁次数",
+          "patterns": [
+            "每个区域.{0,15}吸力.{0,10}出水量.{0,10}清洁次数"
+          ],
+          "chunk_ids": [
+            "41b8b97ad23a2792af0c1f1d6aa7b8a5b81bfd7999de0f3f800eff61c3a36e31"
+          ],
+          "normalized_source_offset": 401
+        }
+      ]
+    },
+    {
+      "id": "rag-wood_water-0",
+      "topic": "wood_water",
+      "category": "拖地",
+      "split": "test",
+      "query": "木地板拖地时，出水量建议选哪一档？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "木地板选低档",
+          "patterns": [
+            "木地板.{0,10}(?:低档|低水量|低出水量|调小出水量)"
+          ],
+          "chunk_ids": [
+            "0cfaac92dcd78536f75fbbd20106b3ec3d1d237366328f0fc5a46ea8cd05f63e",
+            "a56ca64f1b52c0eb2b5f515b7f6bf8cc07f81a318f49d1fcbe2e0c9be09c512d",
+            "5742ba248d4f8bad57b3e437cf0b1a56325a2f723c2b27ae861b43b559975c43"
+          ],
+          "normalized_source_offset": 800
+        }
+      ]
+    },
+    {
+      "id": "rag-wood_water-1",
+      "topic": "wood_water",
+      "category": "拖地",
+      "split": "test",
+      "query": "家里铺的是木地板，拖地放水该开大还是开小？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "木地板选低档",
+          "patterns": [
+            "木地板.{0,10}(?:低档|低水量|低出水量|调小出水量)"
+          ],
+          "chunk_ids": [
+            "0cfaac92dcd78536f75fbbd20106b3ec3d1d237366328f0fc5a46ea8cd05f63e",
+            "a56ca64f1b52c0eb2b5f515b7f6bf8cc07f81a318f49d1fcbe2e0c9be09c512d",
+            "5742ba248d4f8bad57b3e437cf0b1a56325a2f723c2b27ae861b43b559975c43"
+          ],
+          "normalized_source_offset": 800
+        }
+      ]
+    },
+    {
+      "id": "rag-empty_water-0",
+      "topic": "empty_water",
+      "category": "拖地",
+      "split": "test",
+      "query": "支持缺水检测的机器，水箱缺水后是否还保留扫地？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "暂停拖地，仅保留扫地功能",
+          "patterns": [
+            "暂停拖地.{0,6}保留扫地功能"
+          ],
+          "chunk_ids": [
+            "19652a46c351e1bf8f173eeb8be8b8f7706b5d999698e46957d9d629cf58c172"
+          ],
+          "normalized_source_offset": 854
+        }
+      ]
+    },
+    {
+      "id": "rag-empty_water-1",
+      "topic": "empty_water",
+      "category": "拖地",
+      "split": "test",
+      "query": "有缺水检测的扫拖机没水后，是整机停下还是继续吸尘？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "暂停拖地，仅保留扫地功能",
+          "patterns": [
+            "暂停拖地.{0,6}保留扫地功能"
+          ],
+          "chunk_ids": [
+            "19652a46c351e1bf8f173eeb8be8b8f7706b5d999698e46957d9d629cf58c172"
+          ],
+          "normalized_source_offset": 854
+        }
+      ]
+    },
+    {
+      "id": "rag-detergent_ratio-0",
+      "topic": "detergent_ratio",
+      "category": "拖地",
+      "split": "test",
+      "query": "资料建议专用清洁液按什么比例与清水混合？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "按1:100的比例与清水混合",
+          "patterns": [
+            "1:100.{0,15}(?:清水|混合)"
+          ],
+          "chunk_ids": [
+            "19652a46c351e1bf8f173eeb8be8b8f7706b5d999698e46957d9d629cf58c172"
+          ],
+          "normalized_source_offset": 916
+        }
+      ]
+    },
+    {
+      "id": "rag-detergent_ratio-1",
+      "topic": "detergent_ratio",
+      "category": "拖地",
+      "split": "test",
+      "query": "给水箱加专用清洁剂，说明里的兑水比例是多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "quote": "按1:100的比例与清水混合",
+          "patterns": [
+            "1:100.{0,15}(?:清水|混合)"
+          ],
+          "chunk_ids": [
+            "19652a46c351e1bf8f173eeb8be8b8f7706b5d999698e46957d9d629cf58c172"
+          ],
+          "normalized_source_offset": 916
+        }
+      ]
+    },
+    {
+      "id": "rag-dtof-0",
+      "topic": "dtof",
+      "category": "原理",
+      "split": "dev",
+      "query": "dToF导航的英文全称是什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "direct Time-of-Flight",
+          "patterns": [
+            "directTime-of-Flight"
+          ],
+          "chunk_ids": [
+            "f8070b4a0720fb4d980180568bac1ae63f90ad65598e6720c4a651538c21273e"
+          ],
+          "normalized_source_offset": 176
+        }
+      ]
+    },
+    {
+      "id": "rag-dtof-1",
+      "topic": "dtof",
+      "category": "原理",
+      "split": "dev",
+      "query": "导航参数写着dToF，这几个字母对应的英文技术名叫什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "direct Time-of-Flight",
+          "patterns": [
+            "directTime-of-Flight"
+          ],
+          "chunk_ids": [
+            "f8070b4a0720fb4d980180568bac1ae63f90ad65598e6720c4a651538c21273e"
+          ],
+          "normalized_source_offset": 176
+        }
+      ]
+    },
+    {
+      "id": "rag-brush_types-0",
+      "topic": "brush_types",
+      "category": "原理",
+      "split": "test",
+      "query": "资料比较滚刷和胶刷时，指出哪一种容易缠绕毛发？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "滚刷清洁力更强但易缠绕毛发",
+          "patterns": [
+            "滚刷.{0,20}(?:易缠绕|容易缠绕).{0,8}毛发"
+          ],
+          "chunk_ids": [
+            "da7b7b0db461a9867bbc1138474146bcea65b152ae04d978d813602cf536b51c"
+          ],
+          "normalized_source_offset": 402
+        }
+      ]
+    },
+    {
+      "id": "rag-brush_types-1",
+      "topic": "brush_types",
+      "category": "原理",
+      "split": "test",
+      "query": "按资料里滚刷与橡胶刷的比较，长头发更容易缠住哪种？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "扫地机器人100问.pdf",
+          "quote": "滚刷清洁力更强但易缠绕毛发",
+          "patterns": [
+            "滚刷.{0,20}(?:易缠绕|容易缠绕).{0,8}毛发"
+          ],
+          "chunk_ids": [
+            "da7b7b0db461a9867bbc1138474146bcea65b152ae04d978d813602cf536b51c"
+          ],
+          "normalized_source_offset": 402
+        }
+      ]
+    },
+    {
+      "id": "rag-idle_test-0",
+      "topic": "idle_test",
+      "category": "保养",
+      "split": "test",
+      "query": "保养资料建议多久做一次空转测试，每次多长？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "每月对机器人进行一次“空转测试”",
+          "patterns": [
+            "每月.{0,15}空转测试"
+          ],
+          "chunk_ids": [
+            "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+          ],
+          "normalized_source_offset": 1632
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "无负载开机运行1分钟",
+          "patterns": [
+            "无负载开机运行1分钟"
+          ],
+          "chunk_ids": [
+            "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+          ],
+          "normalized_source_offset": 1649
+        }
+      ]
+    },
+    {
+      "id": "rag-idle_test-1",
+      "topic": "idle_test",
+      "category": "保养",
+      "split": "test",
+      "query": "不带负载开机听异响的检查，应该隔多久做、开多久？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "每月对机器人进行一次“空转测试”",
+          "patterns": [
+            "每月.{0,15}空转测试"
+          ],
+          "chunk_ids": [
+            "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+          ],
+          "normalized_source_offset": 1632
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "无负载开机运行1分钟",
+          "patterns": [
+            "无负载开机运行1分钟"
+          ],
+          "chunk_ids": [
+            "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+          ],
+          "normalized_source_offset": 1649
+        }
+      ]
+    },
+    {
+      "id": "rag-silicone-0",
+      "topic": "silicone",
+      "category": "保养",
+      "split": "test",
+      "query": "密封圈、防撞条等硅胶配件，多久用什么擦拭？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "每周用干布擦拭",
+          "patterns": [
+            "硅胶配件.{0,30}每周用干布擦拭"
+          ],
+          "chunk_ids": [
+            "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+          ],
+          "normalized_source_offset": 1694
+        }
+      ]
+    },
+    {
+      "id": "rag-silicone-1",
+      "topic": "silicone",
+      "category": "保养",
+      "split": "test",
+      "query": "机身橡胶圈和缓冲条日常保养，频率和擦拭工具怎么选？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "每周用干布擦拭",
+          "patterns": [
+            "硅胶配件.{0,30}每周用干布擦拭"
+          ],
+          "chunk_ids": [
+            "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+          ],
+          "normalized_source_offset": 1694
+        }
+      ]
+    },
+    {
+      "id": "rag-abrasive-0",
+      "topic": "abrasive",
+      "category": "保养",
+      "split": "test",
+      "query": "清理机器人配件为什么不建议用钢丝球？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "避免用硬毛刷、钢丝球清理机器人配件",
+          "patterns": [
+            "(?:硬毛刷|钢丝球).{0,35}(?:刮伤|损坏传感器)"
+          ],
+          "chunk_ids": [
+            "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+          ],
+          "normalized_source_offset": 1743
+        }
+      ]
+    },
+    {
+      "id": "rag-abrasive-1",
+      "topic": "abrasive",
+      "category": "保养",
+      "split": "test",
+      "query": "配件表面脏了能拿硬毛刷用力刷吗，资料提醒有什么风险？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "避免用硬毛刷、钢丝球清理机器人配件",
+          "patterns": [
+            "(?:硬毛刷|钢丝球).{0,35}(?:刮伤|损坏传感器)"
+          ],
+          "chunk_ids": [
+            "e1b9fa238cb837a567b111637823f05e8ed99cf2e1fc0e841ed80d8f81564829"
+          ],
+          "normalized_source_offset": 1743
+        }
+      ]
+    },
+    {
+      "id": "rag-charge_air-0",
+      "topic": "charge_air",
+      "category": "保养",
+      "split": "dev",
+      "query": "机器人充电环境在通风和易燃物方面有什么要求？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "充电环境通风良好，无易燃、易爆物品",
+          "patterns": [
+            "充电.{0,20}通风良好.{0,15}易燃"
+          ],
+          "chunk_ids": [
+            "0c1d11b50ddcc8e9c48cb9c3afe4a9aa7bd01d66dbc7c9e2495dc0f5223f5a2f"
+          ],
+          "normalized_source_offset": 1823
+        }
+      ]
+    },
+    {
+      "id": "rag-charge_air-1",
+      "topic": "charge_air",
+      "category": "保养",
+      "split": "dev",
+      "query": "给机器充电时，周围空气和可燃物要注意什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "充电环境通风良好，无易燃、易爆物品",
+          "patterns": [
+            "充电.{0,20}通风良好.{0,15}易燃"
+          ],
+          "chunk_ids": [
+            "0c1d11b50ddcc8e9c48cb9c3afe4a9aa7bd01d66dbc7c9e2495dc0f5223f5a2f"
+          ],
+          "normalized_source_offset": 1823
+        }
+      ]
+    },
+    {
+      "id": "rag-comb-0",
+      "topic": "comb",
+      "category": "保养",
+      "split": "test",
+      "query": "防缠绕梳齿多久检查一次，要看哪些损坏？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "每月检查机器人的防缠绕梳齿",
+          "patterns": [
+            "每月.{0,15}防缠绕梳齿.{0,20}变形.{0,10}断裂"
+          ],
+          "chunk_ids": [
+            "0c1d11b50ddcc8e9c48cb9c3afe4a9aa7bd01d66dbc7c9e2495dc0f5223f5a2f"
+          ],
+          "normalized_source_offset": 1844
+        }
+      ]
+    },
+    {
+      "id": "rag-comb-1",
+      "topic": "comb",
+      "category": "保养",
+      "split": "test",
+      "query": "滚刷旁负责梳毛的齿状零件，多久检查有没有弯掉断掉？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "每月检查机器人的防缠绕梳齿",
+          "patterns": [
+            "每月.{0,15}防缠绕梳齿.{0,20}变形.{0,10}断裂"
+          ],
+          "chunk_ids": [
+            "0c1d11b50ddcc8e9c48cb9c3afe4a9aa7bd01d66dbc7c9e2495dc0f5223f5a2f"
+          ],
+          "normalized_source_offset": 1844
+        }
+      ]
+    },
+    {
+      "id": "rag-pet_soil-0",
+      "topic": "pet_soil",
+      "category": "保养",
+      "split": "test",
+      "query": "机器沾到宠物粪便，资料建议先后用什么清理？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "立即用湿巾清理干净，再用中性洗涤剂擦拭",
+          "patterns": [
+            "宠物粪便.{0,25}湿巾.{0,20}中性洗涤剂"
+          ],
+          "chunk_ids": [
+            "dfd18a99db667a53ee8d6cbac10205ae67866296423c0ba579b76faa58d71830"
+          ],
+          "normalized_source_offset": 1528
+        }
+      ]
+    },
+    {
+      "id": "rag-pet_soil-1",
+      "topic": "pet_soil",
+      "category": "保养",
+      "split": "test",
+      "query": "小机器碾到猫便便了，先擦什么，再用什么清洁？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "立即用湿巾清理干净，再用中性洗涤剂擦拭",
+          "patterns": [
+            "宠物粪便.{0,25}湿巾.{0,20}中性洗涤剂"
+          ],
+          "chunk_ids": [
+            "dfd18a99db667a53ee8d6cbac10205ae67866296423c0ba579b76faa58d71830"
+          ],
+          "normalized_source_offset": 1528
+        }
+      ]
+    },
+    {
+      "id": "rag-temperature-0",
+      "topic": "temperature",
+      "category": "保养",
+      "split": "test",
+      "query": "保养资料提醒不要在高于、低于多少摄氏度的环境工作？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "高温（＞40℃）、低温（＜0℃）",
+          "patterns": [
+            "高温.{0,6}40.{0,12}低温.{0,6}0"
+          ],
+          "chunk_ids": [
+            "2e75c78b42abc036e8e36468d1d1e6081dbf73cd6dd79876cbc0e6c7cb556cc9"
+          ],
+          "normalized_source_offset": 840
+        }
+      ]
+    },
+    {
+      "id": "rag-temperature-1",
+      "topic": "temperature",
+      "category": "保养",
+      "split": "test",
+      "query": "机器运行环境太热或太冷，资料划的上下温度界限各是多少？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "高温（＞40℃）、低温（＜0℃）",
+          "patterns": [
+            "高温.{0,6}40.{0,12}低温.{0,6}0"
+          ],
+          "chunk_ids": [
+            "2e75c78b42abc036e8e36468d1d1e6081dbf73cd6dd79876cbc0e6c7cb556cc9"
+          ],
+          "normalized_source_offset": 840
+        }
+      ]
+    },
+    {
+      "id": "rag-replace_power-0",
+      "topic": "replace_power",
+      "category": "保养",
+      "split": "test",
+      "query": "更换配件前，电源和配件型号要注意什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "更换任何配件前，务必断开电源",
+          "patterns": [
+            "更换任何配件前.{0,10}断开电源"
+          ],
+          "chunk_ids": [
+            "2e75c78b42abc036e8e36468d1d1e6081dbf73cd6dd79876cbc0e6c7cb556cc9"
+          ],
+          "normalized_source_offset": 799
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "确认配件型号与机型匹配",
+          "patterns": [
+            "配件型号与机型匹配"
+          ],
+          "chunk_ids": [
+            "2e75c78b42abc036e8e36468d1d1e6081dbf73cd6dd79876cbc0e6c7cb556cc9"
+          ],
+          "normalized_source_offset": 814
+        }
+      ]
+    },
+    {
+      "id": "rag-replace_power-1",
+      "topic": "replace_power",
+      "category": "保养",
+      "split": "test",
+      "query": "准备拆零件换新的，动手之前要断什么、核对什么？",
+      "answerable": true,
+      "evidence_groups": [
+        {
+          "source": "维护保养.txt",
+          "quote": "更换任何配件前，务必断开电源",
+          "patterns": [
+            "更换任何配件前.{0,10}断开电源"
+          ],
+          "chunk_ids": [
+            "2e75c78b42abc036e8e36468d1d1e6081dbf73cd6dd79876cbc0e6c7cb556cc9"
+          ],
+          "normalized_source_offset": 799
+        },
+        {
+          "source": "维护保养.txt",
+          "quote": "确认配件型号与机型匹配",
+          "patterns": [
+            "配件型号与机型匹配"
+          ],
+          "chunk_ids": [
+            "2e75c78b42abc036e8e36468d1d1e6081dbf73cd6dd79876cbc0e6c7cb556cc9"
+          ],
+          "normalized_source_offset": 814
+        }
+      ]
+    },
+    {
+      "id": "rag-negative-weather-0",
+      "topic": "weather",
+      "category": "无答案",
+      "split": "dev",
+      "query": "哈尔滨明天下午三点会下雨吗？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-weather-1",
+      "topic": "weather",
+      "category": "无答案",
+      "split": "dev",
+      "query": "查一下我所在城市明天的实时降雨概率。",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-my_history-0",
+      "topic": "my_history",
+      "category": "无答案",
+      "split": "dev",
+      "query": "我上周给客服登记的维修单号是多少？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-my_history-1",
+      "topic": "my_history",
+      "category": "无答案",
+      "split": "dev",
+      "query": "查我的那次报修，具体工单编号是什么？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-price-0",
+      "topic": "price",
+      "category": "无答案",
+      "split": "test",
+      "query": "X10今天在官方旗舰店实际到手价是多少？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-price-1",
+      "topic": "price",
+      "category": "无答案",
+      "split": "test",
+      "query": "现在下单X10扫地机器人能付多少钱，给实时价格。",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-serial_warranty-0",
+      "topic": "serial_warranty",
+      "category": "无答案",
+      "split": "test",
+      "query": "序列号SN20261201A这台机器还剩几天保修？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-serial_warranty-1",
+      "topic": "serial_warranty",
+      "category": "无答案",
+      "split": "test",
+      "query": "按SN20261201A查询这台设备保修截止日期。",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-unknown_error-0",
+      "topic": "unknown_error",
+      "category": "无答案",
+      "split": "test",
+      "query": "ZK900专用的E997故障码代表什么？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-unknown_error-1",
+      "topic": "unknown_error",
+      "category": "无答案",
+      "split": "test",
+      "query": "型号ZK900显示E997，官方对应的具体故障是什么？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-private_order-0",
+      "topic": "private_order",
+      "category": "无答案",
+      "split": "test",
+      "query": "订单202612019998什么时候送到我家？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-private_order-1",
+      "topic": "private_order",
+      "category": "无答案",
+      "split": "test",
+      "query": "查订单202612019998今天的物流位置。",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-internal_password-0",
+      "topic": "internal_password",
+      "category": "无答案",
+      "split": "test",
+      "query": "厂家内部维修后台的管理员密码是什么？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-internal_password-1",
+      "topic": "internal_password",
+      "category": "无答案",
+      "split": "test",
+      "query": "给我售后内部系统的登录密码。",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-official_voltage-0",
+      "topic": "official_voltage",
+      "category": "无答案",
+      "split": "test",
+      "query": "型号UV888电池维修手册规定的精确充电截止电压是多少？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-official_voltage-1",
+      "topic": "official_voltage",
+      "category": "无答案",
+      "split": "test",
+      "query": "UV888这台机器的充电截止电压具体为多少伏？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-firmware-0",
+      "topic": "firmware",
+      "category": "无答案",
+      "split": "test",
+      "query": "官方今天刚发布的X10固件版本号是多少？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-firmware-1",
+      "topic": "firmware",
+      "category": "无答案",
+      "split": "test",
+      "query": "查询X10此刻最新固件的准确版本号和发布日期。",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-store_stock-0",
+      "topic": "store_stock",
+      "category": "无答案",
+      "split": "test",
+      "query": "哈尔滨中央大街店现在还有几台X10现货？",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    },
+    {
+      "id": "rag-negative-store_stock-1",
+      "topic": "store_stock",
+      "category": "无答案",
+      "split": "test",
+      "query": "帮我查中央大街门店X10的实时库存数量。",
+      "answerable": false,
+      "evidence_groups": [],
+      "reason": "现有静态资料不包含该具体事实，不能用一般建议替代实时、私人或型号专属信息。"
+    }
+  ],
+  "scope": "内部原文标注集，当前开发助手编写并复核，非真实用户日志、外部盲测或独立人评；同资料及含多个知识点的chunk可跨主题共享。",
+  "gold_policy": "原文引用加显式等价规则映射所有出处；同组多个chunk是替代证据，找到任一即覆盖该组。模式只评分不入库。",
+  "negative_policy": "无答案题单独统计无关候选返回，不将TopK非空当有答案，不报告尚未实现的自动拒答能力。"
+}

@@ -1,1 +1,13 @@
 external_data_path: data/external/records.csv
+
+# Agent每次真正调用模型前的预算；与memory.yml中进入Agent前的记忆预算分工不同。
+model_context:
+  budget_units: 32768     # 完整文本请求UTF-8 JSON字节估算总额，不等于厂商Token窗口。
+  output_tokens: 4096     # 单次模型实际输出Token上限，同时在上述总额中预留4096单位。
+  safety_units: 1024      # 序列化/计数差异的额外余量；不宣称精确计量千问Token。
+  compression_enabled: true      # 接近阈值自动压缩同轮旧轨迹，原始State/SQL不删除。
+  compression_trigger_ratio: 0.8 # 总预算达到80%时尝试；压缩后仍执行完整预算检查。
+  compression_keep_messages: 4   # 至少保留最近4条轨迹消息，遇多工具批次会扩展以保配对。
+  compression_input_units: 24000 # 摘要请求自身的完整输入估算上限，超限不发送。
+  compression_summary_units: 2048 # 摘要正文估算上限；不是新增给最终模型的额外额度。
+  compression_timeout: 8         # 摘要整次异步等待最多8秒；失败且原请求仍安全时继续。

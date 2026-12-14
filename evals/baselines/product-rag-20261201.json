@@ -1,0 +1,2585 @@
+{
+  "date": "2026-12-01",
+  "status": "verified",
+  "scope": "内部原文标注集，当前开发助手编写并复核，非真实用户日志、外部盲测或独立人评；同资料及含多个知识点的chunk可跨主题共享。",
+  "first_frozen_run": {
+    "status": "complete",
+    "comparison_complete": true,
+    "protocol": {
+      "dataset_sha256": "db13707ea623f488a64cfee9659b581e75f431b21f23cc1948b95bd96ce91842",
+      "chunks_sha256": "7ce18dde8216043dc0cd022d080ce06553877c28f7745505cef9e46606f04dba",
+      "sources": [
+        {
+          "name": "扫地机器人100问.pdf",
+          "sha256": "f9ee0fea506436d8ea4a5ac6e1c272191023f41e95b677842e527f57745b4eb8",
+          "chunks": 33
+        },
+        {
+          "name": "扫地机器人100问2.txt",
+          "sha256": "57ae8d6f93bbca9a4df5bfdd0a5fb301874404a611af33e5fcce3127d5cf0a0b",
+          "chunks": 41
+        },
+        {
+          "name": "扫拖一体机器人100问.txt",
+          "sha256": "ad8af64df453a7bf3d614473cd66ce530ce707f4cacf549b90cb447889dccebc",
+          "chunks": 51
+        },
+        {
+          "name": "故障排除.txt",
+          "sha256": "a954122a615861d62c74909d84a2f3a61f157d9bf5affa3c5f8ecd28998b84ad",
+          "chunks": 100
+        },
+        {
+          "name": "维护保养.txt",
+          "sha256": "a5159f149789988fb6bb1dd619f0060a84f436746fc32fafb0a2e0e3a39fa23a",
+          "chunks": 53
+        },
+        {
+          "name": "选购指南.txt",
+          "sha256": "e06bb351f6ade02ba52590d98867a6a39a9882524413150b2cc207ace270f726",
+          "chunks": 48
+        }
+      ],
+      "source_fingerprints": {
+        "config/agent.yml": "e82dd0ebd3b2bbec4b8ca1d33a0f6b605e7cb3ccdefd17c44ccbb61db2c9e4aa",
+        "config/chroma.yml": "8b26e53aeee14d5c95b95bf76e584d89caafecb049f3a4fec8baeede8e7804b3",
+        "config/memory.yml": "36c38b84d64b8bb86eabfa3eceb225c49715b3e067977675ad3d88c1dafc6ad9",
+        "config/model_prices.yml": "4c5e76d0af501dcfd5988750aab92a8dc8ce8a4174c648ab91cedde28b24e91b",
+        "config/prompts.yml": "433e5c5a83860f28dd7f0a5413cd91a14b23e451c342d99ebb9d34b3e94b01a4",
+        "config/rag.yml": "04757603deeccc53d6c05d42806e325487df5f4d0f22720ec14e133556dc1124",
+        "evals/build_rag_knowledge_cases.py": "20befd6e36794ede0242a75ad6c52971e2c62eba921cc2fd61777ae854f8dfa0",
+        "evals/rag_retrieval_metrics.py": "705dfb4577dbb0915757a7e7a1ec186585c60306705fbf42b3bbef7b4f6b78ce",
+        "model/embedding_space.py": "48c8d9caeafb419416ba5f0039d879e810e89c0b5380d1213e5e220aba257f7b",
+        "model/factory.py": "d1e20cb061dd8fd59213d87ad3c8b9aa367f10da21ceea78fa022caea89ea1e6",
+        "model/usage.py": "ef83e15e392cf6895ebda11937c0d70cd781d66310b5a55040f78b6ff0bdc23f",
+        "rag/ingestion.py": "a178b80e0bedd2a61f37e946f0517f0c57b2fb760227a6b830f810365515664f",
+        "rag/rag_service.py": "5f702c24ea44555e412e3645161027d307c64e1fac196982c4fa6ebfc6fe5cd1",
+        "rag/vector_store.py": "af7fe0defcd4209bf5fd92a8ef8d3c3e205fcf359c0bb20f9da610a0be60fafd",
+        "scripts/evaluate_rag_retrieval.py": "63f4be41a2662d35a0be0b5de4ec1bf4644433d1e9ecff4446e255e257d26e21",
+        "utils/config_handler.py": "66832effe9ced696648df6fbbeaf578695eb77f75a2447fa531f71f352af1585",
+        "utils/file_handler.py": "e643d4ee601fcbcb046be2acc2c40ef590cdce68e8cd6ff44c15c5507f7c6aa2",
+        "utils/logger_handler.py": "68cf36450d9b0034c1cb6e1270b2ee5c1141cafde182f293570ba282b12ba104",
+        "utils/observability.py": "605f2ae7a96306046b23f7f14297d8fe48fedc70994f9e017f98284322c847be",
+        "utils/path_tool.py": "c03766c4b51c2bd02ea5d90b74075f95e04d32014786ae50d24521f123674781",
+        "utils/pdf_parser.py": "e43b194e349b37ddfe7ed525ed2036ac10067a991a1648b667974059da85e2bc",
+        "utils/prompt_loader.py": "272b314cb56c9343592e1afb2968c36f9c59fb7a2236e57963a481919fa95df3",
+        "utils/rate_limiter.py": "166fa767998f64676d619c5ea9c6e61cafd49caf4277f51fd0558dda9ed57a26",
+        "utils/redis_client.py": "1909648a970d131ee41ff18dade61cbcfccf17fbdc45ba88da1d8874058261fe",
+        "utils/security.py": "b177f08bfe2d673590080c939ac73876baddb3f0c0f56b0a474bc555583352ee"
+      },
+      "model": "text-embedding-v3",
+      "dimensions": 1024,
+      "depth_candidates": [
+        3,
+        10,
+        20
+      ],
+      "final_k": 3,
+      "selection": "仅dev，依次最大化证据覆盖/完整证据/精确率/MRR，同分取更小深度。test不调参。",
+      "scope": "真实Embedding/Chroma/BM25/RRF；不调用聊天模型，不运行Agent查询改写、工具总结或最终回答。",
+      "latency_scope": "共享预计算真实查询向量，报告检索内核P95；API批次耗时单列，不称完整在线查询延迟。"
+    },
+    "setup": {
+      "chroma_write_seconds": 0.2862818001303822,
+      "bm25_build_seconds": 0.796396599849686
+    },
+    "selected_depth": 20,
+    "test": {
+      "bm25_3": {
+        "cases": 80,
+        "answerable": 64,
+        "unanswerable": 16,
+        "errors": 0,
+        "hit_count": 40,
+        "hit_at3": 0.625,
+        "evidence_recall_at3": 0.625,
+        "precision_at3": 0.2708333333333333,
+        "mrr_at3": 0.5572916666666666,
+        "complete_evidence_count": 40,
+        "complete_evidence_rate": 0.625,
+        "negative_nonempty_count": 16,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 1.0901999194175005,
+        "by_category": {
+          "使用": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 7,
+            "hit_at3": 0.7,
+            "evidence_recall_at3": 0.7,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 0.6,
+            "complete_evidence_count": 7,
+            "complete_evidence_rate": 0.7,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 14,
+            "answerable": 14,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 6,
+            "hit_at3": 0.42857142857142855,
+            "evidence_recall_at3": 0.42857142857142855,
+            "precision_at3": 0.14285714285714285,
+            "mrr_at3": 0.39285714285714285,
+            "complete_evidence_count": 6,
+            "complete_evidence_rate": 0.42857142857142855,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.16666666666666666,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 8,
+            "hit_at3": 0.8,
+            "evidence_recall_at3": 0.8,
+            "precision_at3": 0.26666666666666666,
+            "mrr_at3": 0.7,
+            "complete_evidence_count": 8,
+            "complete_evidence_rate": 0.8,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 9,
+            "hit_at3": 0.5625,
+            "evidence_recall_at3": 0.5625,
+            "precision_at3": 0.35416666666666663,
+            "mrr_at3": 0.5625,
+            "complete_evidence_count": 9,
+            "complete_evidence_rate": 0.5625,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 16,
+            "answerable": 0,
+            "unanswerable": 16,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 16,
+            "negative_nonempty_rate": 1
+          },
+          "选购": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 9,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.2777777777777778,
+            "mrr_at3": 0.6527777777777778,
+            "complete_evidence_count": 9,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "vector_3": {
+        "cases": 80,
+        "answerable": 64,
+        "unanswerable": 16,
+        "errors": 0,
+        "hit_count": 38,
+        "hit_at3": 0.59375,
+        "evidence_recall_at3": 0.59375,
+        "precision_at3": 0.24479166666666666,
+        "mrr_at3": 0.515625,
+        "complete_evidence_count": 38,
+        "complete_evidence_rate": 0.59375,
+        "negative_nonempty_count": 16,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 2.031699987128377,
+        "by_category": {
+          "使用": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.4333333333333333,
+            "mrr_at3": 1.0,
+            "complete_evidence_count": 10,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 14,
+            "answerable": 14,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 0.14285714285714285,
+            "evidence_recall_at3": 0.14285714285714285,
+            "precision_at3": 0.047619047619047616,
+            "mrr_at3": 0.07142857142857142,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 0.14285714285714285,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 0.41666666666666663,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 6,
+            "hit_at3": 0.6,
+            "evidence_recall_at3": 0.6,
+            "precision_at3": 0.26666666666666666,
+            "mrr_at3": 0.48333333333333334,
+            "complete_evidence_count": 6,
+            "complete_evidence_rate": 0.6,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 11,
+            "hit_at3": 0.6875,
+            "evidence_recall_at3": 0.6875,
+            "precision_at3": 0.29166666666666663,
+            "mrr_at3": 0.6145833333333334,
+            "complete_evidence_count": 11,
+            "complete_evidence_rate": 0.6875,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 16,
+            "answerable": 0,
+            "unanswerable": 16,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 16,
+            "negative_nonempty_rate": 1
+          },
+          "选购": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 7,
+            "hit_at3": 0.5833333333333334,
+            "evidence_recall_at3": 0.5833333333333334,
+            "precision_at3": 0.2222222222222222,
+            "mrr_at3": 0.5416666666666666,
+            "complete_evidence_count": 7,
+            "complete_evidence_rate": 0.5833333333333334,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "hybrid_3": {
+        "cases": 80,
+        "answerable": 64,
+        "unanswerable": 16,
+        "errors": 0,
+        "hit_count": 47,
+        "hit_at3": 0.734375,
+        "evidence_recall_at3": 0.734375,
+        "precision_at3": 0.30729166666666663,
+        "mrr_at3": 0.6171875,
+        "complete_evidence_count": 47,
+        "complete_evidence_rate": 0.734375,
+        "negative_nonempty_count": 16,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 3.2369999680668116,
+        "by_category": {
+          "使用": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.4666666666666666,
+            "mrr_at3": 0.95,
+            "complete_evidence_count": 10,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 14,
+            "answerable": 14,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 6,
+            "hit_at3": 0.42857142857142855,
+            "evidence_recall_at3": 0.42857142857142855,
+            "precision_at3": 0.14285714285714285,
+            "mrr_at3": 0.25,
+            "complete_evidence_count": 6,
+            "complete_evidence_rate": 0.42857142857142855,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.25,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 8,
+            "hit_at3": 0.8,
+            "evidence_recall_at3": 0.8,
+            "precision_at3": 0.3,
+            "mrr_at3": 0.7,
+            "complete_evidence_count": 8,
+            "complete_evidence_rate": 0.8,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 13,
+            "hit_at3": 0.8125,
+            "evidence_recall_at3": 0.8125,
+            "precision_at3": 0.375,
+            "mrr_at3": 0.71875,
+            "complete_evidence_count": 13,
+            "complete_evidence_rate": 0.8125,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 16,
+            "answerable": 0,
+            "unanswerable": 16,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 16,
+            "negative_nonempty_rate": 1
+          },
+          "选购": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 9,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.3055555555555555,
+            "mrr_at3": 0.625,
+            "complete_evidence_count": 9,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "hybrid_20": {
+        "cases": 80,
+        "answerable": 64,
+        "unanswerable": 16,
+        "errors": 0,
+        "hit_count": 41,
+        "hit_at3": 0.640625,
+        "evidence_recall_at3": 0.640625,
+        "precision_at3": 0.28125,
+        "mrr_at3": 0.5572916666666666,
+        "complete_evidence_count": 41,
+        "complete_evidence_rate": 0.640625,
+        "negative_nonempty_count": 16,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 4.237599903717637,
+        "by_category": {
+          "使用": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.4333333333333333,
+            "mrr_at3": 0.9,
+            "complete_evidence_count": 10,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 14,
+            "answerable": 14,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.21428571428571427,
+            "evidence_recall_at3": 0.21428571428571427,
+            "precision_at3": 0.07142857142857142,
+            "mrr_at3": 0.13095238095238096,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.21428571428571427,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.25,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 7,
+            "hit_at3": 0.7,
+            "evidence_recall_at3": 0.7,
+            "precision_at3": 0.3,
+            "mrr_at3": 0.7,
+            "complete_evidence_count": 7,
+            "complete_evidence_rate": 0.7,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 11,
+            "hit_at3": 0.6875,
+            "evidence_recall_at3": 0.6875,
+            "precision_at3": 0.375,
+            "mrr_at3": 0.625,
+            "complete_evidence_count": 11,
+            "complete_evidence_rate": 0.6875,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 16,
+            "answerable": 0,
+            "unanswerable": 16,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 16,
+            "negative_nonempty_rate": 1
+          },
+          "选购": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 9,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.2777777777777778,
+            "mrr_at3": 0.6111111111111112,
+            "complete_evidence_count": 9,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      }
+    },
+    "dev": {
+      "3": {
+        "cases": 20,
+        "answerable": 16,
+        "unanswerable": 4,
+        "errors": 0,
+        "hit_count": 9,
+        "hit_at3": 0.5625,
+        "evidence_recall_at3": 0.5625,
+        "precision_at3": 0.25,
+        "mrr_at3": 0.53125,
+        "complete_evidence_count": 9,
+        "complete_evidence_rate": 0.5625,
+        "negative_nonempty_count": 4,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 4.315200028941035,
+        "by_category": {
+          "使用": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.25,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": 0,
+            "evidence_recall_at3": 0.0,
+            "precision_at3": 0.0,
+            "mrr_at3": 0,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": 0,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 1.0,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.5,
+            "mrr_at3": 0.75,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 4,
+            "answerable": 0,
+            "unanswerable": 4,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 4,
+            "negative_nonempty_rate": 1
+          },
+          "选购": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "10": {
+        "cases": 20,
+        "answerable": 16,
+        "unanswerable": 4,
+        "errors": 0,
+        "hit_count": 9,
+        "hit_at3": 0.5625,
+        "evidence_recall_at3": 0.5625,
+        "precision_at3": 0.2708333333333333,
+        "mrr_at3": 0.5625,
+        "complete_evidence_count": 9,
+        "complete_evidence_rate": 0.5625,
+        "negative_nonempty_count": 4,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 5.309800151735544,
+        "by_category": {
+          "使用": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": 0,
+            "evidence_recall_at3": 0.0,
+            "precision_at3": 0.0,
+            "mrr_at3": 0,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": 0,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 1.0,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.5,
+            "mrr_at3": 0.75,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 4,
+            "answerable": 0,
+            "unanswerable": 4,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 4,
+            "negative_nonempty_rate": 1
+          },
+          "选购": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "20": {
+        "cases": 20,
+        "answerable": 16,
+        "unanswerable": 4,
+        "errors": 0,
+        "hit_count": 9,
+        "hit_at3": 0.5625,
+        "evidence_recall_at3": 0.5625,
+        "precision_at3": 0.29166666666666663,
+        "mrr_at3": 0.5625,
+        "complete_evidence_count": 9,
+        "complete_evidence_rate": 0.5625,
+        "negative_nonempty_count": 4,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 6.043999921530485,
+        "by_category": {
+          "使用": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": 0,
+            "evidence_recall_at3": 0.0,
+            "precision_at3": 0.0,
+            "mrr_at3": 0,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": 0,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 1.0,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.5833333333333333,
+            "mrr_at3": 0.75,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 4,
+            "answerable": 0,
+            "unanswerable": 4,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 4,
+            "negative_nonempty_rate": 1
+          },
+          "选购": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      }
+    },
+    "all_source_fingerprints_verified": true,
+    "dataset_unchanged": true,
+    "usage": {
+      "currency": "CNY",
+      "pricing_mode": "official_mainland_text_reference",
+      "prices_verified_on": "2026-11-24",
+      "pricing_sources": [
+        "https://help.aliyun.cn/zh/model-studio/qwen3-5-omni-flash",
+        "https://help.aliyun.com/zh/model-studio/embedding-interfaces-compatible-with-openai",
+        "https://help.aliyun.com/zh/model-studio/qwen3-omni-flash",
+        "https://help.aliyun.com/zh/model-studio/text-embedding-synchronous-api"
+      ],
+      "events": [
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1018,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000509
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1062,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000531
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 874,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000437
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1116,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000558
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1133,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005665
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1119,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005595
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1179,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005895
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1044,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000522
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1161,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005805
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1164,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000582
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1060,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.00053
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1053,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005265
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1138,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000569
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1049,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005245
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1085,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005425
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1049,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005245
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1042,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000521
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1036,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000518
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 980,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.00049
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1045,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005225
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1017,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005085
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1055,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005275
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1154,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000577
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1335,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0006675
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1261,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0006305
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1201,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0006005
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1061,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005305
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1167,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0005835
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1348,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000674
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1233,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0006165
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1251,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0006255
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 1281,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0006405
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/documents",
+          "input_tokens": 729,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0003645
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 170,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.5e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 177,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.85e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 179,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.95e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 179,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.95e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 160,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 163,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.15e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 165,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.25e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 156,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 7.8e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 135,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 6.75e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/queries",
+          "input_tokens": 126,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 6.3e-05
+        }
+      ],
+      "stages": {
+        "product_rag/documents": {
+          "calls": 33,
+          "input_tokens_reported": 36500,
+          "output_tokens_reported": 0,
+          "reference_cost_known_subtotal": 0.01825,
+          "unpriced_or_missing_calls": 0
+        },
+        "product_rag/queries": {
+          "calls": 10,
+          "input_tokens_reported": 1610,
+          "output_tokens_reported": 0,
+          "reference_cost_known_subtotal": 0.0008049999999999999,
+          "unpriced_or_missing_calls": 0
+        }
+      },
+      "reference_cost_known_subtotal": 0.019055,
+      "unpriced_or_missing_calls": 0,
+      "reference_cost_complete": true,
+      "actual_paid": null,
+      "free_quota_applied": null,
+      "scope": "接口报告Token的参考原价，不是账单；SDK内部重试未单独暴露时不假装统计全部HTTP尝试。"
+    },
+    "embedding_batches": [
+      {
+        "stage": "documents",
+        "start": 0,
+        "texts": 10,
+        "seconds": 0.4850738998502493
+      },
+      {
+        "stage": "documents",
+        "start": 10,
+        "texts": 10,
+        "seconds": 0.11071450007148087
+      },
+      {
+        "stage": "documents",
+        "start": 20,
+        "texts": 10,
+        "seconds": 0.27946739993058145
+      },
+      {
+        "stage": "documents",
+        "start": 30,
+        "texts": 10,
+        "seconds": 0.11489650001749396
+      },
+      {
+        "stage": "documents",
+        "start": 40,
+        "texts": 10,
+        "seconds": 0.11237529991194606
+      },
+      {
+        "stage": "documents",
+        "start": 50,
+        "texts": 10,
+        "seconds": 0.11526419990696013
+      },
+      {
+        "stage": "documents",
+        "start": 60,
+        "texts": 10,
+        "seconds": 0.11143879988230765
+      },
+      {
+        "stage": "documents",
+        "start": 70,
+        "texts": 10,
+        "seconds": 0.1187322000041604
+      },
+      {
+        "stage": "documents",
+        "start": 80,
+        "texts": 10,
+        "seconds": 0.2804445999208838
+      },
+      {
+        "stage": "documents",
+        "start": 90,
+        "texts": 10,
+        "seconds": 0.15747640002518892
+      },
+      {
+        "stage": "documents",
+        "start": 100,
+        "texts": 10,
+        "seconds": 0.11179709993302822
+      },
+      {
+        "stage": "documents",
+        "start": 110,
+        "texts": 10,
+        "seconds": 0.11664929986000061
+      },
+      {
+        "stage": "documents",
+        "start": 120,
+        "texts": 10,
+        "seconds": 0.27656130003742874
+      },
+      {
+        "stage": "documents",
+        "start": 130,
+        "texts": 10,
+        "seconds": 0.10787479998543859
+      },
+      {
+        "stage": "documents",
+        "start": 140,
+        "texts": 10,
+        "seconds": 0.3020361999515444
+      },
+      {
+        "stage": "documents",
+        "start": 150,
+        "texts": 10,
+        "seconds": 0.10698090004734695
+      },
+      {
+        "stage": "documents",
+        "start": 160,
+        "texts": 10,
+        "seconds": 0.10568580008111894
+      },
+      {
+        "stage": "documents",
+        "start": 170,
+        "texts": 10,
+        "seconds": 0.2695098998956382
+      },
+      {
+        "stage": "documents",
+        "start": 180,
+        "texts": 10,
+        "seconds": 0.3333294000476599
+      },
+      {
+        "stage": "documents",
+        "start": 190,
+        "texts": 10,
+        "seconds": 0.3292990999761969
+      },
+      {
+        "stage": "documents",
+        "start": 200,
+        "texts": 10,
+        "seconds": 0.30177809996530414
+      },
+      {
+        "stage": "documents",
+        "start": 210,
+        "texts": 10,
+        "seconds": 0.31163929984904826
+      },
+      {
+        "stage": "documents",
+        "start": 220,
+        "texts": 10,
+        "seconds": 0.3107756997924298
+      },
+      {
+        "stage": "documents",
+        "start": 230,
+        "texts": 10,
+        "seconds": 0.13040759996511042
+      },
+      {
+        "stage": "documents",
+        "start": 240,
+        "texts": 10,
+        "seconds": 0.24566809996031225
+      },
+      {
+        "stage": "documents",
+        "start": 250,
+        "texts": 10,
+        "seconds": 0.11962660006247461
+      },
+      {
+        "stage": "documents",
+        "start": 260,
+        "texts": 10,
+        "seconds": 0.11259820009581745
+      },
+      {
+        "stage": "documents",
+        "start": 270,
+        "texts": 10,
+        "seconds": 0.10535209998488426
+      },
+      {
+        "stage": "documents",
+        "start": 280,
+        "texts": 10,
+        "seconds": 0.11354219983331859
+      },
+      {
+        "stage": "documents",
+        "start": 290,
+        "texts": 10,
+        "seconds": 0.13471579994075
+      },
+      {
+        "stage": "documents",
+        "start": 300,
+        "texts": 10,
+        "seconds": 0.1322540999390185
+      },
+      {
+        "stage": "documents",
+        "start": 310,
+        "texts": 10,
+        "seconds": 0.2789177999366075
+      },
+      {
+        "stage": "documents",
+        "start": 320,
+        "texts": 6,
+        "seconds": 0.09708360000513494
+      },
+      {
+        "stage": "queries",
+        "start": 0,
+        "texts": 10,
+        "seconds": 0.2948970999568701
+      },
+      {
+        "stage": "queries",
+        "start": 10,
+        "texts": 10,
+        "seconds": 0.3477980000898242
+      },
+      {
+        "stage": "queries",
+        "start": 20,
+        "texts": 10,
+        "seconds": 0.10009160009212792
+      },
+      {
+        "stage": "queries",
+        "start": 30,
+        "texts": 10,
+        "seconds": 0.10282839997671545
+      },
+      {
+        "stage": "queries",
+        "start": 40,
+        "texts": 10,
+        "seconds": 0.3074904000386596
+      },
+      {
+        "stage": "queries",
+        "start": 50,
+        "texts": 10,
+        "seconds": 0.3282280000858009
+      },
+      {
+        "stage": "queries",
+        "start": 60,
+        "texts": 10,
+        "seconds": 0.09992680000141263
+      },
+      {
+        "stage": "queries",
+        "start": 70,
+        "texts": 10,
+        "seconds": 0.25294029992073774
+      },
+      {
+        "stage": "queries",
+        "start": 80,
+        "texts": 10,
+        "seconds": 0.10640409984625876
+      },
+      {
+        "stage": "queries",
+        "start": 90,
+        "texts": 10,
+        "seconds": 0.3152779000811279
+      }
+    ],
+    "limits": [
+      "内部原文标注集，当前开发助手编写并复核，非真实用户日志、外部盲测或独立人评；同资料及含多个知识点的chunk可跨主题共享。",
+      "原文引用加显式等价规则映射所有出处；同组多个chunk是替代证据，找到任一即覆盖该组。模式只评分不入库。",
+      "无答案题单独统计无关候选返回，不将TopK非空当有答案，不报告尚未实现的自动拒答能力。",
+      "共享预计算真实查询向量，报告检索内核P95；API批次耗时单列，不称完整在线查询延迟。",
+      "EvidenceRecall按必要事实组覆盖计，不是所有等价chunk的数量召回；同主题改写相关，不能当独立真实用户。",
+      "只做本次冻结检索验收，不声称最终回答准确率、自动拒答率、线上性能或费用下降。"
+    ]
+  },
+  "label_corrected_scores": {
+    "bm25_3": {
+      "cases": 80,
+      "answerable": 64,
+      "unanswerable": 16,
+      "errors": 0,
+      "hit_count": 40,
+      "hit_at3": 0.625,
+      "evidence_recall_at3": 0.625,
+      "precision_at3": 0.27604166666666663,
+      "mrr_at3": 0.5572916666666666,
+      "complete_evidence_count": 40,
+      "complete_evidence_rate": 0.625,
+      "negative_nonempty_count": 16,
+      "negative_nonempty_rate": 1
+    },
+    "vector_3": {
+      "cases": 80,
+      "answerable": 64,
+      "unanswerable": 16,
+      "errors": 0,
+      "hit_count": 39,
+      "hit_at3": 0.609375,
+      "evidence_recall_at3": 0.609375,
+      "precision_at3": 0.2552083333333333,
+      "mrr_at3": 0.5390625,
+      "complete_evidence_count": 39,
+      "complete_evidence_rate": 0.609375,
+      "negative_nonempty_count": 16,
+      "negative_nonempty_rate": 1
+    },
+    "hybrid_3": {
+      "cases": 80,
+      "answerable": 64,
+      "unanswerable": 16,
+      "errors": 0,
+      "hit_count": 48,
+      "hit_at3": 0.75,
+      "evidence_recall_at3": 0.75,
+      "precision_at3": 0.3177083333333333,
+      "mrr_at3": 0.640625,
+      "complete_evidence_count": 48,
+      "complete_evidence_rate": 0.75,
+      "negative_nonempty_count": 16,
+      "negative_nonempty_rate": 1
+    },
+    "hybrid_20": {
+      "cases": 80,
+      "answerable": 64,
+      "unanswerable": 16,
+      "errors": 0,
+      "hit_count": 41,
+      "hit_at3": 0.640625,
+      "evidence_recall_at3": 0.640625,
+      "precision_at3": 0.2864583333333333,
+      "mrr_at3": 0.5651041666666666,
+      "complete_evidence_count": 41,
+      "complete_evidence_rate": 0.640625,
+      "negative_nonempty_count": 16,
+      "negative_nonempty_rate": 1
+    }
+  },
+  "label_corrections": [
+    {
+      "id": "rag-map_reflection-0",
+      "topic": "map_reflection",
+      "group": 0,
+      "added_chunk_ids": [
+        "723656e32b9a1184c15bb041d79d8c6fab54e37e0fe282bcd2272538a2baed2e"
+      ]
+    },
+    {
+      "id": "rag-map_reflection-1",
+      "topic": "map_reflection",
+      "group": 0,
+      "added_chunk_ids": [
+        "723656e32b9a1184c15bb041d79d8c6fab54e37e0fe282bcd2272538a2baed2e"
+      ]
+    },
+    {
+      "id": "rag-overheat_shutdown-0",
+      "topic": "overheat_shutdown",
+      "group": 0,
+      "added_chunk_ids": [
+        "2a1c4c7bd87e22e120d249ec0535b82c41ec376741c970a2759d809ffa282e5e"
+      ]
+    },
+    {
+      "id": "rag-overheat_shutdown-1",
+      "topic": "overheat_shutdown",
+      "group": 0,
+      "added_chunk_ids": [
+        "2a1c4c7bd87e22e120d249ec0535b82c41ec376741c970a2759d809ffa282e5e"
+      ]
+    }
+  ],
+  "correction_scope": "原冻结输出的标签勘误回算，非新增独立验收或重新调参；当前助手复核，非独立人评。",
+  "multi_evidence_diagnostic": {
+    "protocol": {
+      "model": "text-embedding-v3",
+      "dimensions": 1024,
+      "vectors_sha256": "b0b751856e278993172fe93c46b8c0f30e94a67737802c5c5d1ee3c1e5d4530c",
+      "cases_sha256": "32828fd9ef12ad250e10eb464e1ed09ecdae2d0da12cc2039e3b0fc90e6f54d4",
+      "sources": [
+        {
+          "name": "扫地机器人100问.pdf",
+          "sha256": "f9ee0fea506436d8ea4a5ac6e1c272191023f41e95b677842e527f57745b4eb8",
+          "chunks": 33
+        },
+        {
+          "name": "扫地机器人100问2.txt",
+          "sha256": "57ae8d6f93bbca9a4df5bfdd0a5fb301874404a611af33e5fcce3127d5cf0a0b",
+          "chunks": 41
+        },
+        {
+          "name": "扫拖一体机器人100问.txt",
+          "sha256": "ad8af64df453a7bf3d614473cd66ce530ce707f4cacf549b90cb447889dccebc",
+          "chunks": 51
+        },
+        {
+          "name": "故障排除.txt",
+          "sha256": "a954122a615861d62c74909d84a2f3a61f157d9bf5affa3c5f8ecd28998b84ad",
+          "chunks": 100
+        },
+        {
+          "name": "维护保养.txt",
+          "sha256": "a5159f149789988fb6bb1dd619f0060a84f436746fc32fafb0a2e0e3a39fa23a",
+          "chunks": 53
+        },
+        {
+          "name": "选购指南.txt",
+          "sha256": "e06bb351f6ade02ba52590d98867a6a39a9882524413150b2cc207ace270f726",
+          "chunks": 48
+        }
+      ],
+      "fingerprints": {
+        "config/agent.yml": "e82dd0ebd3b2bbec4b8ca1d33a0f6b605e7cb3ccdefd17c44ccbb61db2c9e4aa",
+        "config/chroma.yml": "8b26e53aeee14d5c95b95bf76e584d89caafecb049f3a4fec8baeede8e7804b3",
+        "config/memory.yml": "36c38b84d64b8bb86eabfa3eceb225c49715b3e067977675ad3d88c1dafc6ad9",
+        "config/model_prices.yml": "4c5e76d0af501dcfd5988750aab92a8dc8ce8a4174c648ab91cedde28b24e91b",
+        "config/prompts.yml": "433e5c5a83860f28dd7f0a5413cd91a14b23e451c342d99ebb9d34b3e94b01a4",
+        "config/rag.yml": "04757603deeccc53d6c05d42806e325487df5f4d0f22720ec14e133556dc1124",
+        "evals/build_rag_knowledge_cases.py": "1f26916ba2787f32b14f8d40f1ba04f98264e3907b9d88c3254da56f95a9ebba",
+        "evals/rag_retrieval_metrics.py": "705dfb4577dbb0915757a7e7a1ec186585c60306705fbf42b3bbef7b4f6b78ce",
+        "model/embedding_space.py": "48c8d9caeafb419416ba5f0039d879e810e89c0b5380d1213e5e220aba257f7b",
+        "model/factory.py": "d1e20cb061dd8fd59213d87ad3c8b9aa367f10da21ceea78fa022caea89ea1e6",
+        "model/usage.py": "ef83e15e392cf6895ebda11937c0d70cd781d66310b5a55040f78b6ff0bdc23f",
+        "rag/ingestion.py": "a178b80e0bedd2a61f37e946f0517f0c57b2fb760227a6b830f810365515664f",
+        "rag/rag_service.py": "5f702c24ea44555e412e3645161027d307c64e1fac196982c4fa6ebfc6fe5cd1",
+        "rag/vector_store.py": "af7fe0defcd4209bf5fd92a8ef8d3c3e205fcf359c0bb20f9da610a0be60fafd",
+        "scripts/evaluate_rag_retrieval.py": "63f4be41a2662d35a0be0b5de4ec1bf4644433d1e9ecff4446e255e257d26e21",
+        "utils/config_handler.py": "66832effe9ced696648df6fbbeaf578695eb77f75a2447fa531f71f352af1585",
+        "utils/file_handler.py": "e643d4ee601fcbcb046be2acc2c40ef590cdce68e8cd6ff44c15c5507f7c6aa2",
+        "utils/logger_handler.py": "68cf36450d9b0034c1cb6e1270b2ee5c1141cafde182f293570ba282b12ba104",
+        "utils/observability.py": "605f2ae7a96306046b23f7f14297d8fe48fedc70994f9e017f98284322c847be",
+        "utils/path_tool.py": "c03766c4b51c2bd02ea5d90b74075f95e04d32014786ae50d24521f123674781",
+        "utils/pdf_parser.py": "e43b194e349b37ddfe7ed525ed2036ac10067a991a1648b667974059da85e2bc",
+        "utils/prompt_loader.py": "272b314cb56c9343592e1afb2968c36f9c59fb7a2236e57963a481919fa95df3",
+        "utils/rate_limiter.py": "166fa767998f64676d619c5ea9c6e61cafd49caf4277f51fd0558dda9ed57a26",
+        "utils/redis_client.py": "1909648a970d131ee41ff18dade61cbcfccf17fbdc45ba88da1d8874058261fe",
+        "utils/security.py": "b177f08bfe2d673590080c939ac73876baddb3f0c0f56b0a474bc555583352ee"
+      },
+      "script_sha256": "c4e1300f4d231085304f12c35b0c4ba90b552225b7a811830eeefd7bf89c031b",
+      "modes": [
+        "bm25_3",
+        "vector_3",
+        "hybrid_3",
+        "hybrid_20"
+      ],
+      "scope": "首轮验收后补的10题组合诊断；已有事实重新组合，非新增独立盲测，不合并原80题，不据此修改参数。"
+    },
+    "scores": {
+      "bm25_3": {
+        "cases": 10,
+        "answerable": 10,
+        "unanswerable": 0,
+        "errors": 0,
+        "hit_count": 9,
+        "hit_at3": 0.9,
+        "evidence_recall_at3": 0.65,
+        "precision_at3": 0.5333333333333333,
+        "mrr_at3": 0.8,
+        "complete_evidence_count": 4,
+        "complete_evidence_rate": 0.4,
+        "negative_nonempty_count": 0,
+        "negative_nonempty_rate": null,
+        "search_kernel_p95_ms": 7.512899814173579,
+        "by_category": {
+          "跨片段组合": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 9,
+            "hit_at3": 0.9,
+            "evidence_recall_at3": 0.65,
+            "precision_at3": 0.5333333333333333,
+            "mrr_at3": 0.8,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 0.4,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "vector_3": {
+        "cases": 10,
+        "answerable": 10,
+        "unanswerable": 0,
+        "errors": 0,
+        "hit_count": 6,
+        "hit_at3": 0.6,
+        "evidence_recall_at3": 0.2833333333333333,
+        "precision_at3": 0.19999999999999998,
+        "mrr_at3": 0.5,
+        "complete_evidence_count": 0,
+        "complete_evidence_rate": 0,
+        "negative_nonempty_count": 0,
+        "negative_nonempty_rate": null,
+        "search_kernel_p95_ms": 3.083700081333518,
+        "by_category": {
+          "跨片段组合": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 6,
+            "hit_at3": 0.6,
+            "evidence_recall_at3": 0.2833333333333333,
+            "precision_at3": 0.19999999999999998,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": 0,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "hybrid_3": {
+        "cases": 10,
+        "answerable": 10,
+        "unanswerable": 0,
+        "errors": 0,
+        "hit_count": 10,
+        "hit_at3": 1,
+        "evidence_recall_at3": 0.5666666666666667,
+        "precision_at3": 0.4333333333333333,
+        "mrr_at3": 0.7166666666666667,
+        "complete_evidence_count": 2,
+        "complete_evidence_rate": 0.2,
+        "negative_nonempty_count": 0,
+        "negative_nonempty_rate": null,
+        "search_kernel_p95_ms": 4.696599906310439,
+        "by_category": {
+          "跨片段组合": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 1,
+            "evidence_recall_at3": 0.5666666666666667,
+            "precision_at3": 0.4333333333333333,
+            "mrr_at3": 0.7166666666666667,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 0.2,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "hybrid_20": {
+        "cases": 10,
+        "answerable": 10,
+        "unanswerable": 0,
+        "errors": 0,
+        "hit_count": 8,
+        "hit_at3": 0.8,
+        "evidence_recall_at3": 0.4166666666666667,
+        "precision_at3": 0.36666666666666664,
+        "mrr_at3": 0.7,
+        "complete_evidence_count": 1,
+        "complete_evidence_rate": 0.1,
+        "negative_nonempty_count": 0,
+        "negative_nonempty_rate": null,
+        "search_kernel_p95_ms": 5.8663999661803246,
+        "by_category": {
+          "跨片段组合": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 8,
+            "hit_at3": 0.8,
+            "evidence_recall_at3": 0.4166666666666667,
+            "precision_at3": 0.36666666666666664,
+            "mrr_at3": 0.7,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      }
+    },
+    "usage": {
+      "currency": "CNY",
+      "pricing_mode": "official_mainland_text_reference",
+      "prices_verified_on": "2026-11-24",
+      "pricing_sources": [
+        "https://help.aliyun.cn/zh/model-studio/qwen3-5-omni-flash",
+        "https://help.aliyun.com/zh/model-studio/embedding-interfaces-compatible-with-openai",
+        "https://help.aliyun.com/zh/model-studio/qwen3-omni-flash",
+        "https://help.aliyun.com/zh/model-studio/text-embedding-synchronous-api"
+      ],
+      "events": [
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "product_rag/multi_evidence_queries",
+          "input_tokens": 280,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.00014
+        }
+      ],
+      "stages": {
+        "product_rag/multi_evidence_queries": {
+          "calls": 1,
+          "input_tokens_reported": 280,
+          "output_tokens_reported": 0,
+          "reference_cost_known_subtotal": 0.00014,
+          "unpriced_or_missing_calls": 0
+        }
+      },
+      "reference_cost_known_subtotal": 0.00014,
+      "unpriced_or_missing_calls": 0,
+      "reference_cost_complete": true,
+      "actual_paid": null,
+      "free_quota_applied": null,
+      "scope": "接口报告Token的参考原价，不是账单；SDK内部重试未单独暴露时不假装统计全部HTTP尝试。"
+    },
+    "fingerprints_verified": true,
+    "original_vectors_unchanged": true
+  },
+  "failure_diagnostics": {
+    "counts": {
+      "candidate_miss": 5,
+      "ranking_drop": 11
+    },
+    "bad_cases": [
+      {
+        "id": "rag-fluid_residue-1",
+        "query": "拖完地还黏着很多洗涤液，液体加多少和放水大小分别怎么改？",
+        "kind": "candidate_miss",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": null,
+            "quote": "减少清洁液用量"
+          },
+          {
+            "bm25": null,
+            "vector": null,
+            "quote": "调小出水量"
+          }
+        ],
+        "top3": [
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "text": "- 在APP【清扫设置】中选择“清洁次数”，支持1-3次调节，顽固污渍区域可设置多次扫拖。"
+          },
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "text": "- 不建议，一次性拖布的吸水性和清洁性为单次设计，水洗后会变硬、掉毛，影响拖地效果，还可能堵塞拖地模组。"
+          },
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "text": "28. **地面有口香糖、粘胶等顽固污渍怎么处理？**\n- 不可用机器人直接清理，需手动用刮刀清理表层粘胶，再用清洁剂擦拭后，让机器人进行常规拖扫。\n29. **地毯区域不想拖地怎么设置？**\n- 在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。\n30. **大户型房屋拖地中途水箱缺水怎么解决？**"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "故障排除.txt",
+            "quote": "减少清洁液用量"
+          },
+          {
+            "source": "故障排除.txt",
+            "quote": "调小出水量"
+          }
+        ]
+      },
+      {
+        "id": "rag-overheat_shutdown-1",
+        "query": "清扫中途热得停下来了，要移到什么环境等它降温？",
+        "kind": "candidate_miss",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": null,
+            "quote": "移至通风处冷却"
+          }
+        ],
+        "top3": [
+          {
+            "source": "维护保养.txt",
+            "text": "17. 有门槛/台阶的环境：机器人跨越后，检查轮组、拖地模组是否卡顿，手动辅助清理门槛处的灰尘。\n18. 夏季高温环境：避免机器人在阳光直射处工作，充电环境通风良好，每周检查电池温度，防止过热。\n19. 冬季低温环境：机器人工作前在室温环境静置30分钟，避免电池续航衰减，充电时保证环境温度≥5℃。"
+          },
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "80. **别墅使用有什么建议？**\r\n- 选择大电池+自动集尘机型，设置多楼层地图。\r\n81. **租房使用要注意什么？**\r\n- 选择轻便易搬运机型，注意租房电路安全。\r\n82. **商业场所适合用吗？**\r\n- 适合小面积场所，大面积需专业商用机型。\r\n### 季节应对\r\n83. **冬季使用需要注意什么？**\r\n- 避免在低温环境(≤0℃)充电，可能损坏电池。"
+          },
+          {
+            "source": "扫地机器人100问2.txt",
+            "text": "- 若床底、沙发底高度≥机器人高度，可开启“深度清扫”模式清理，提前清理底部缠绕物，设置无禁区。\n79. **冬季使用机器人需要注意什么？**\n- 避免机器人在低温环境下长时间工作，电池在低温下续航会衰减，及时回充，清理机身表面冰霜。\n80. **夏季使用机器人需要注意什么？**\n- 避免机器人在暴晒环境下工作，定期清理电机散热口，防止过热保护，及时补充水箱水量。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "故障排除.txt",
+            "quote": "移至通风处冷却"
+          }
+        ]
+      },
+      {
+        "id": "rag-dust_bag_volume-1",
+        "query": "不想总换基站垃圾袋，选购资料推荐袋子至少多大？",
+        "kind": "candidate_miss",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": null,
+            "quote": "集尘袋容量≥2.5L"
+          }
+        ],
+        "top3": [
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "## 五、选购指南类\r\n### 选购要素\r\n39. **选购时最应该关注哪些参数？**\r\n- 导航类型、吸力大小、电池容量、尘盒/水箱容量。\r\n40. **小户型适合哪种扫地机器人？**\r\n- 基础激光导航机型即可，如米家 1C、石头 T4。\r\n41. **大户型应该注意什么？**\r\n- 选择大电池(>5200mAh)、自动集尘或自动洗拖布机型。\r\n42. **有宠物的家庭怎么选？**"
+          },
+          {
+            "source": "选购指南.txt",
+            "text": "39. 驱动轮材质：橡胶材质防滑性优于塑料，带纹路设计增强抓地力，适配地毯和湿滑地面。\n\n40. 万向轮设计：可360°旋转无卡顿，带防缠绕盖，避免毛发缠绕影响转向。\n\n41. 清洁覆盖率：选购时可参考实测覆盖率≥98%，避免漏扫大片区域，优先选规划式清扫机型。\n\n42. 出水量调节：至少分3档调节，木地板用低档、瓷砖用中档、顽固污渍用高档，精准适配场景。"
+          },
+          {
+            "source": "选购指南.txt",
+            "text": "4. 避障能力：3D结构光避障识别精度优于红外，可有效避开细小杂物，带宠物家庭优先选此配置。\n\n5. 续航时长：小户型（≤80㎡）需≥60分钟，大户型（≥120㎡）建议≥120分钟，支持断点续扫更实用。\n\n6. 水箱容量：清水箱≥300ml、污水箱≥250ml适配大户型，小户型可选择200ml左右容量，减少机身重量。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "选购指南.txt",
+            "quote": "集尘袋容量≥2.5L"
+          }
+        ]
+      },
+      {
+        "id": "rag-child_lock-1",
+        "query": "孩子总去按扫地机器人的按钮，买机器应该看哪个防误操作功能？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": 16,
+            "quote": "有小孩家庭需开启童锁"
+          }
+        ],
+        "top3": [
+          {
+            "source": "维护保养.txt",
+            "text": "## 故障预防维护（20条）\n1. 定期更新机器人固件和APP，保证系统功能正常，减少软件故障导致的操作异常。\n2. 避免机器人长时间连续工作，大户型分批次清扫，防止电机、电池过热导致故障。\n3. 每次使用前，检查地面是否有尖锐硬物、电线、绳子等，避免卡死机件、缠绕配件。\n4. 严格按机型说明使用，不可超重负载，避免机器人在超出清扫面积的环境工作。"
+          },
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "### 清扫功能\r\n11. **扫地机器人能清扫哪些类型的地面？**\r\n- 瓷砖、木地板、短毛地毯等，长毛地毯需确认机器越障能力。\r\n12. **最大越障高度是多少？**\r\n- 多数机型 1.5-2cm，高端机型可达 2.5cm。"
+          },
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "## 五、选购指南类\r\n### 选购要素\r\n39. **选购时最应该关注哪些参数？**\r\n- 导航类型、吸力大小、电池容量、尘盒/水箱容量。\r\n40. **小户型适合哪种扫地机器人？**\r\n- 基础激光导航机型即可，如米家 1C、石头 T4。\r\n41. **大户型应该注意什么？**\r\n- 选择大电池(>5200mAh)、自动集尘或自动洗拖布机型。\r\n42. **有宠物的家庭怎么选？**"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "选购指南.txt",
+            "quote": "有小孩家庭需开启童锁"
+          }
+        ]
+      },
+      {
+        "id": "rag-warranty_advice-1",
+        "query": "资料里买机器时对整机、电池电机保修年限的建议各是多少？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": 3,
+            "vector": 5,
+            "quote": "整机保修≥2年"
+          },
+          {
+            "bm25": 3,
+            "vector": 5,
+            "quote": "核心部件（电机、电池）保修≥3年"
+          }
+        ],
+        "top3": [
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "text": "### 售后与升级类\n91. **扫拖一体机器人的保修范围包括拖地模组吗？**\n- 包括，整机保修范围内（一般1-2年），拖地模组的电机、水箱、拖布支架等非易损件出现故障可免费维修或更换，易损件（拖布、密封圈）不在保修范围内。\n92. **过保后拖地系统故障，维修费用高吗？**"
+          },
+          {
+            "source": "选购指南.txt",
+            "text": "74. 充电功率：充电功率≥15W充电速度更快，功率≤10W更节能，根据使用需求选择。\n\n75. 电池循环寿命：≥500次循环后容量衰减≤20%，优质电池可使用2-3年无需更换。\n\n76. 防氧化处理：充电触点、螺丝等金属部件带防氧化处理，延长机身使用寿命，避免生锈。\n\n77. 清洁模式记忆：可记忆上次使用的清洁模式和参数，下次开机直接沿用，无需重复设置。"
+          },
+          {
+            "source": "扫地机器人100问2.txt",
+            "text": "86. **机器人过保后出现故障怎么办？**\n- 联系品牌官方售后，付费维修，或选择第三方专业维修机构，切勿自行拆解机器人。\n87. **如何查询机器人的保修期限？**\n- 查看机器人产品说明书、购买发票，或在APP中进入【设备信息】查看保修时间，一般整机保修1-2年，电池保修6个月。\n88. **更换WiFi名称、密码后机器人无法连接怎么办？**"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "选购指南.txt",
+            "quote": "整机保修≥2年"
+          },
+          {
+            "source": "选购指南.txt",
+            "quote": "核心部件（电机、电池）保修≥3年"
+          }
+        ]
+      },
+      {
+        "id": "rag-sweep_then_mop-1",
+        "query": "想先吸走碎屑再擦地，APP应该选择哪种顺序？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": 9,
+            "quote": "在【自定义清扫】中选择“先扫后拖”模式"
+          }
+        ],
+        "top3": [
+          {
+            "source": "扫地机器人100问2.txt",
+            "text": "19. **不同地面清洁效果不一致怎么处理？**\n- 在APP中设置“分区清扫”，针对地毯、瓷砖分别调整吸力和拖地模式，优化清洁参数。\n20. **清扫后地面有拖布的毛絮怎么办？**\n- 更换全新的无尘拖布，使用前将拖布浸泡拧干，避免拖布掉毛，清扫后用干布轻擦地面。"
+          },
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "## 五、选购指南类\r\n### 选购要素\r\n39. **选购时最应该关注哪些参数？**\r\n- 导航类型、吸力大小、电池容量、尘盒/水箱容量。\r\n40. **小户型适合哪种扫地机器人？**\r\n- 基础激光导航机型即可，如米家 1C、石头 T4。\r\n41. **大户型应该注意什么？**\r\n- 选择大电池(>5200mAh)、自动集尘或自动洗拖布机型。\r\n42. **有宠物的家庭怎么选？**"
+          },
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "text": "- 在APP【清扫设置】中选择“清洁次数”，支持1-3次调节，顽固污渍区域可设置多次扫拖。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "quote": "在【自定义清扫】中选择“先扫后拖”模式"
+          }
+        ]
+      },
+      {
+        "id": "rag-room_params-1",
+        "query": "卧室少放水、厨房多擦两遍，手机里怎么分开设置？",
+        "kind": "candidate_miss",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": null,
+            "quote": "为每个区域单独设置吸力、出水量和清洁次数"
+          }
+        ],
+        "top3": [
+          {
+            "source": "选购指南.txt",
+            "text": "15. 边刷配置：双边刷清扫覆盖率优于单边刷，边角清洁更到位，可调节转速款适配不同地面。\n\n16. APP功能：支持分区清扫、禁区设置、定时任务为基础功能，高阶可选语音控制、多楼层地图。\n\n17. 网络适配：确认支持2.4G/5G双频WiFi，单2.4G机型需确保路由器信号覆盖无死角。\n\n18. 噪音控制：工作噪音≤55dB更适合卧室使用，地毯模式噪音会升高，优先选降噪电机机型。"
+          },
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "text": "- 在APP【清扫设置】中选择“清洁次数”，支持1-3次调节，顽固污渍区域可设置多次扫拖。"
+          },
+          {
+            "source": "选购指南.txt",
+            "text": "194. 语音反馈：执行指令后有语音反馈，确认操作成功，盲人用户也可使用。\n\n195. 场景模式：预设客厅、卧室、厨房等场景模式，一键切换适配不同区域清洁需求。\n\n196. 能耗显示：APP显示实时能耗和累计能耗，了解使用成本，优化清洁计划。\n\n197. 机身耐用性：正常使用情况下机身寿命≥5年，核心部件寿命≥8年。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "quote": "为每个区域单独设置吸力、出水量和清洁次数"
+          }
+        ]
+      },
+      {
+        "id": "rag-brush_types-1",
+        "query": "按资料里滚刷与橡胶刷的比较，长头发更容易缠住哪种？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": 3,
+            "quote": "滚刷清洁力更强但易缠绕毛发"
+          }
+        ],
+        "top3": [
+          {
+            "source": "扫地机器人100问2.txt",
+            "text": "35. **主刷缠绕毛发怎么清理？**\n- 拆卸主刷两端卡扣，取下主刷，用剪刀剪断缠绕的毛发，用毛刷清理滚刷仓内杂物。"
+          },
+          {
+            "source": "扫地机器人100问2.txt",
+            "text": "### 特殊场景与使用类\n66. **宠物家庭如何优化清扫效果？**\n- 更换防缠绕主刷和高密度滤网，开启“宠物模式”，增大吸力和清扫频次，每天清理尘盒和滚刷。\n67. **大户型房屋如何规划清扫？**\n- 采用“分区清扫”，分批次清扫不同区域，若机器人续航不足，设置“断点续扫”，完成后自动回充。\n68. **木地板上拖地需要注意什么？**"
+          },
+          {
+            "source": "选购指南.txt",
+            "text": "159. 边刷材质：尼龙+硅胶混合材质边刷，耐磨且不易变形，清洁效果优于纯尼龙边刷。\n\n160. 主刷材质：橡胶+尼龙组合主刷，防缠绕且去污力强，适配不同地面。\n\n161. 充电座占地面积：充电座尺寸≤30cm×20cm，节省空间，便于摆放。\n\n162. 机身底部设计：底部平整无凸起，避免勾住地毯边缘或电线。\n\n163. 防毛发缠绕电机：电机带防毛发缠绕设计，减少毛发进入电机影响运转。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "扫地机器人100问.pdf",
+            "quote": "滚刷清洁力更强但易缠绕毛发"
+          }
+        ]
+      },
+      {
+        "id": "rag-idle_test-0",
+        "query": "保养资料建议多久做一次空转测试，每次多长？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": 7,
+            "vector": 18,
+            "quote": "每月对机器人进行一次“空转测试”"
+          },
+          {
+            "bm25": 7,
+            "vector": 18,
+            "quote": "无负载开机运行1分钟"
+          }
+        ],
+        "top3": [
+          {
+            "source": "维护保养.txt",
+            "text": "12. 电池：正常使用2-3年更换，若续航衰减至原续航50%以下、充不进电或鼓包，立即更换原装电池。\n13. 一次性拖布：单次使用，随用随换，不可重复使用。\n14. 防缠绕梳齿：出现变形、断裂时更换，一般6-12个月检查一次，宠物家庭3个月检查一次。\n15. 充电触点铜片：若出现氧化、生锈，用除锈剂轻擦，无法修复时更换触点配件。"
+          },
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "text": "- 检查机身、拖地模组是否有磕碰损坏，清理尘盒、滤网、拖布和传感器，重新建图并校准扫拖参数，测试各项功能是否正常。\n99. **扫拖一体机器人可以寄回厂家做深度保养吗？**\n- 可以，品牌官方一般支持寄回深度保养服务，包括整机清洁、耗材更换、功能校准等，具体费用和流程可咨询官方客服。\n100. **如何判断扫拖一体机器人是否需要更换新机？**"
+          },
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "### 日常维护\r\n29. **尘盒应该多久清理一次？**\r\n- 每次使用后清理最佳，至少每 2-3 次清扫清理一次。\r\n30. **HEPA 滤网需要更换吗？**\r\n- 建议每 3-6 个月更换，水洗会降低过滤效果。\r\n31. **边刷需要更换吗？**\r\n- 每 6-12 个月检查磨损情况，变形严重时需要更换。\r\n32. **如何清理传感器？**"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "维护保养.txt",
+            "quote": "每月对机器人进行一次“空转测试”"
+          },
+          {
+            "source": "维护保养.txt",
+            "quote": "无负载开机运行1分钟"
+          }
+        ]
+      },
+      {
+        "id": "rag-idle_test-1",
+        "query": "不带负载开机听异响的检查，应该隔多久做、开多久？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": 4,
+            "vector": null,
+            "quote": "每月对机器人进行一次“空转测试”"
+          },
+          {
+            "bm25": 4,
+            "vector": null,
+            "quote": "无负载开机运行1分钟"
+          }
+        ],
+        "top3": [
+          {
+            "source": "选购指南.txt",
+            "text": "155. 电机启动噪音：电机启动时噪音≤55dB，避免突然噪音惊吓家人和宠物。\n\n156. 机身振动：工作时机身振动≤0.5mm，避免振动过大导致移位或损坏家具。\n\n157. 清洁液残留：拖布清洁后无清洁液残留，避免地面发黏，影响行走体验。\n\n158. 尘盒异味：密封尘盒+活性炭滤网可吸附异味，避免灰尘异味扩散。"
+          },
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "- 选择带专用地毯增压模式的机型。\r\n## 八、配件与耗材类\r\n### 耗材更换\r\n65. **滤网应该多久更换？**\r\n- HEPA 滤网 3-6 个月，海绵滤网可水洗但需定期更换。\r\n66. **边刷寿命一般是多久？**\r\n- 约 6-12 个月，视使用频率而定。\r\n67. **主刷需要更换吗？**\r\n- 胶刷 1-2 年，毛刷 6-12 个月检查磨损情况。"
+          },
+          {
+            "source": "维护保养.txt",
+            "text": "13. 电动拖布机型，每次使用后检查拖布电机，无异常发热、异响，及时清理电机周围杂物。\n14. 拖布若有异味，用温水+中性洗涤剂浸泡15分钟，刷洗干净后用开水烫一遍，晾干后使用。\n15. 每次安装水箱前，检查机身水箱接口，无灰尘、杂物，保证连接顺畅不漏水。\n16. 自动抬升拖布机型，每日检查抬升模块，确保无卡顿、偏移，拖布抬升、放下正常。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "维护保养.txt",
+            "quote": "每月对机器人进行一次“空转测试”"
+          },
+          {
+            "source": "维护保养.txt",
+            "quote": "无负载开机运行1分钟"
+          }
+        ]
+      },
+      {
+        "id": "rag-silicone-1",
+        "query": "机身橡胶圈和缓冲条日常保养，频率和擦拭工具怎么选？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": 19,
+            "quote": "每周用干布擦拭"
+          }
+        ],
+        "top3": [
+          {
+            "source": "维护保养.txt",
+            "text": "8. 清洁刷（自动洗拖布款）：每周清理毛发，每月用清水冲洗，3-6个月更换，出现磨损、变形立即更换。\n9. 万向轮/驱动轮：轮面磨损严重、转动卡顿或异响时更换，一般1-2年更换一次，粗糙地面6-12个月更换。\n10. 滚刷胶条（主刷配件）：出现磨损、开裂、脱落时更换，一般与主刷同步更换。\n11. 污水仓滤网（扫拖一体）：每周用清水冲洗，晾干后使用，6个月更换一次，破损立即更换。"
+          },
+          {
+            "source": "维护保养.txt",
+            "text": "# 扫地机器人+扫拖一体机器人 维护保养200条（纯保养维度，分通用基础/扫地专属/扫拖一体拖地专属/耗材专项/环境适配/长期存放/故障预防，覆盖全机型日常维护）\n## 通用基础维护（50条）\n1. 每日使用后，用干软布擦拭机器人机身外壳，去除灰尘、水渍，避免污渍附着硬化。\n2. 每次清扫完成，及时清理机身防撞条缝隙的毛发、线头，防止卡扣卡顿影响回弹。"
+          },
+          {
+            "source": "维护保养.txt",
+            "text": "27. 自动洗拖布机型，每周检查污水仓滤网，无堵塞、破损，确保过滤效果，避免污水回流。\n28. 每次拖地前，将拖布轻轻拍打，去除浮灰，再安装使用，避免浮灰污染地面。\n29. 水箱长期不用时，用干布擦拭密封圈，在密封圈处涂一层薄硅胶油，防止老化。\n30. 电动拖布机型，每月检查拖布的旋转速度，确保无变慢、卡顿，如有及时清理或维修。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "维护保养.txt",
+            "quote": "每周用干布擦拭"
+          }
+        ]
+      },
+      {
+        "id": "rag-comb-1",
+        "query": "滚刷旁负责梳毛的齿状零件，多久检查有没有弯掉断掉？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": 20,
+            "quote": "每月检查机器人的防缠绕梳齿"
+          }
+        ],
+        "top3": [
+          {
+            "source": "维护保养.txt",
+            "text": "8. 清洁刷（自动洗拖布款）：每周清理毛发，每月用清水冲洗，3-6个月更换，出现磨损、变形立即更换。\n9. 万向轮/驱动轮：轮面磨损严重、转动卡顿或异响时更换，一般1-2年更换一次，粗糙地面6-12个月更换。\n10. 滚刷胶条（主刷配件）：出现磨损、开裂、脱落时更换，一般与主刷同步更换。\n11. 污水仓滤网（扫拖一体）：每周用清水冲洗，晾干后使用，6个月更换一次，破损立即更换。"
+          },
+          {
+            "source": "扫地机器人100问2.txt",
+            "text": "76. **镜面、玻璃旁机器人建图错乱怎么解决？**\n- 在镜面、玻璃旁设置禁区，或用遮光布遮挡镜面，避免反光影响传感器，重新建图。\n77. **家具底部空间矮，机器人进不去怎么办？**\n- 测量家具底部高度，确认是否在机器人可进入范围内，若无法进入，手动清理家具底部，或更换超薄款机器人。\n78. **机器人可以清理床底、沙发底吗？**"
+          },
+          {
+            "source": "维护保养.txt",
+            "text": "21. 吸口滚刷（无主刷机型）：与主刷更换周期一致，3-6个月更换，宠物家庭1-3个月更换。\n22. 水箱出水阀：出现漏水、开合卡顿无法修复时，更换原装出水阀配件。\n23. 防撞条：出现开裂、脱落、回弹异常时，更换原装防撞条，不可用普通胶条替代。\n24. 清洁液：开封后3个月内用完，密封存放于阴凉干燥处，避免阳光直射。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "维护保养.txt",
+            "quote": "每月检查机器人的防缠绕梳齿"
+          }
+        ]
+      },
+      {
+        "id": "rag-pet_soil-1",
+        "query": "小机器碾到猫便便了，先擦什么，再用什么清洁？",
+        "kind": "candidate_miss",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": null,
+            "quote": "立即用湿巾清理干净，再用中性洗涤剂擦拭"
+          }
+        ],
+        "top3": [
+          {
+            "source": "扫拖一体机器人100问.txt",
+            "text": "### 清洁效果优化类\n26. **厨房重油污地面拖不干净怎么办？**\n- 先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。\n27. **宠物尿液渍怎么清理？**\n- 先用纸巾吸干大部分尿液，再用宠物专用除味清洁液稀释后加注水箱，开启定点拖地模式，多次清洁后用干拖模式吸干水分。"
+          },
+          {
+            "source": "扫地机器人100问2.txt",
+            "text": "71. **租房党、小户型适合什么清扫模式？**\n- 开启“一键清扫”或“迷你清扫”模式，设置定时清扫，每天短时间清扫，保证地面干净。\n72. **机器人可以清理宠物猫砂、狗砂吗？**\n- 可清理轻微散落的猫砂、狗砂，调至大吸力模式，避免大颗粒猫砂卡入滚刷，及时清理尘盒。\n73. **厨房地面有油污怎么清理？**"
+          },
+          {
+            "source": "维护保养.txt",
+            "text": "4. 短毛地毯环境：使用地毯增压功能后，检查主刷是否复位，每周清理地毯边缘的灰尘，避免机器人漏扫。\n5. 水泥地/老旧地砖环境：清扫后立即清理机身底部、轮组的泥沙，防止磨损配件，减少拖地频次，避免灰尘结块。\n6. 宠物家庭：每次清扫后全面清理主刷、尘盒、拖布，每周对机器人进行除味消毒，耗材更换周期缩短50%。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "维护保养.txt",
+            "quote": "立即用湿巾清理干净，再用中性洗涤剂擦拭"
+          }
+        ]
+      },
+      {
+        "id": "rag-temperature-0",
+        "query": "保养资料提醒不要在高于、低于多少摄氏度的环境工作？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": 5,
+            "quote": "高温（＞40℃）、低温（＜0℃）"
+          }
+        ],
+        "top3": [
+          {
+            "source": "维护保养.txt",
+            "text": "17. 有门槛/台阶的环境：机器人跨越后，检查轮组、拖地模组是否卡顿，手动辅助清理门槛处的灰尘。\n18. 夏季高温环境：避免机器人在阳光直射处工作，充电环境通风良好，每周检查电池温度，防止过热。\n19. 冬季低温环境：机器人工作前在室温环境静置30分钟，避免电池续航衰减，充电时保证环境温度≥5℃。"
+          },
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "20. **为什么有些机型拖地时会抬起滚刷？**\r\n- 防止干湿混合污染，保持拖地时地面干燥。\r\n## 三、智能交互类\r\n### APP 控制\r\n21. **APP 通常提供哪些高级功能？**\r\n- 多地图管理、清洁记录、耗材提醒、语音控制等。\r\n22. **如何设置定时清扫？**\r\n- 在 APP 中选择时间、区域和清洁模式，保存为自动化任务。\r\n23. **禁区设置有多少种类型？**"
+          },
+          {
+            "source": "扫地机器人100问2.txt",
+            "text": "- 若床底、沙发底高度≥机器人高度，可开启“深度清扫”模式清理，提前清理底部缠绕物，设置无禁区。\n79. **冬季使用机器人需要注意什么？**\n- 避免机器人在低温环境下长时间工作，电池在低温下续航会衰减，及时回充，清理机身表面冰霜。\n80. **夏季使用机器人需要注意什么？**\n- 避免机器人在暴晒环境下工作，定期清理电机散热口，防止过热保护，及时补充水箱水量。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "维护保养.txt",
+            "quote": "高温（＞40℃）、低温（＜0℃）"
+          }
+        ]
+      },
+      {
+        "id": "rag-temperature-1",
+        "query": "机器运行环境太热或太冷，资料划的上下温度界限各是多少？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": 18,
+            "quote": "高温（＞40℃）、低温（＜0℃）"
+          }
+        ],
+        "top3": [
+          {
+            "source": "维护保养.txt",
+            "text": "17. 有门槛/台阶的环境：机器人跨越后，检查轮组、拖地模组是否卡顿，手动辅助清理门槛处的灰尘。\n18. 夏季高温环境：避免机器人在阳光直射处工作，充电环境通风良好，每周检查电池温度，防止过热。\n19. 冬季低温环境：机器人工作前在室温环境静置30分钟，避免电池续航衰减，充电时保证环境温度≥5℃。"
+          },
+          {
+            "source": "故障排除.txt",
+            "text": "173. 故障现象：机器人无法在低温环境（＜5℃）开机工作；检测：电池是否低温保护，机身是否结冰；修复：移至室温环境静置30分钟，解冻后充电开机。\n\n174. 故障现象：APP无法查看机器人位置，定位丢失；检测：地图是否完整，传感器是否正常，是否开启定位功能；修复：重新建图，擦拭传感器，开启定位功能。"
+          },
+          {
+            "source": "故障排除.txt",
+            "text": "147. 故障现象：机器人工作时电池温度过高，触发保护；检测：是否在高温环境工作，是否长时间连续工作；修复：移至阴凉处冷却，分批次清扫，避免长时间工作。\n\n148. 故障现象：APP无法共享设备给家人；检测：共享权限是否开启，家人账号是否正确，网络是否正常；修复：开启共享权限，核对账号，确保网络通畅。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "维护保养.txt",
+            "quote": "高温（＞40℃）、低温（＜0℃）"
+          }
+        ]
+      },
+      {
+        "id": "rag-replace_power-1",
+        "query": "准备拆零件换新的，动手之前要断什么、核对什么？",
+        "kind": "ranking_drop",
+        "groups": [
+          {
+            "bm25": null,
+            "vector": 10,
+            "quote": "更换任何配件前，务必断开电源"
+          },
+          {
+            "bm25": null,
+            "vector": 10,
+            "quote": "确认配件型号与机型匹配"
+          }
+        ],
+        "top3": [
+          {
+            "source": "维护保养.txt",
+            "text": "16. 拖地模组清洁刷（扫拖一体）：与拖布同步更换，出现磨损、掉毛立即更换。\n17. 风道滤网：每3-6个月清理一次，1-2年更换一次，堵塞严重时提前更换。\n18. 边刷卡扣：出现断裂、松动无法固定边刷时，立即更换同款原装卡扣。\n19. 拖布支架：卡扣断裂、变形或转轴卡顿无法修复时，更换原装支架。\n20. 集尘座滤网（集尘款）：每月清理，每6个月更换一次，破损或堵塞严重时提前更换。"
+          },
+          {
+            "source": "扫地机器人100问.pdf",
+            "text": "- 不会，现代锂电池有过充保护。\r\n77. **机器人工作时可以碰它吗？**\r\n- 可以，但突然移动可能导致定位丢失。\r\n78. **有儿童的家庭需要注意什么？**\r\n- 开启童锁功能，避免小零件被误吞。\r\n79. **宠物会攻击机器人吗？**\r\n- 少数情况会，建议先让宠物适应机器人存在。\r\n## 十、特殊场景类\r\n### 不同环境\r\n80. **别墅使用有什么建议？**"
+          },
+          {
+            "source": "维护保养.txt",
+            "text": "40. 拖地模组的所有配件，拆卸清理后需晾干再安装，避免进水导致电机、电路损坏。"
+          }
+        ],
+        "corrected_gold": [
+          {
+            "source": "维护保养.txt",
+            "quote": "更换任何配件前，务必断开电源"
+          },
+          {
+            "source": "维护保养.txt",
+            "quote": "确认配件型号与机型匹配"
+          }
+        ]
+      }
+    ],
+    "precision_at3_label_ceiling": 0.5416666666666666,
+    "expanded_regressions": [
+      "rag-fluid_residue-0",
+      "rag-map_reflection-1",
+      "rag-overheat_shutdown-0",
+      "rag-dust_bag_volume-0",
+      "rag-room_params-0",
+      "rag-silicone-0",
+      "rag-abrasive-1",
+      "rag-replace_power-0"
+    ],
+    "expanded_gains": [
+      "rag-warranty_advice-1"
+    ],
+    "scope": "使用同一真实向量的诊断；Top20排名用于解释失败，没有再次选择参数或改写验收预测。"
+  },
+  "regression": {
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 46
+  },
+  "chat_api_calls": 0,
+  "embedding_sdk_batches": 44,
+  "embedding_input_tokens": 38390,
+  "actual_bill_paid": null,
+  "production_algorithm_changed": false,
+  "production_config_changed": false,
+  "first_source_archive_sha256": "5b07a86e6e15462bda03463c34ded2d9fa1a977d0759cf29b46a21f3df674c82",
+  "authoritative_raw_directory": "C:\\Users\\25240\\Documents\\Codex\\2026-11-17\\d-rag-agent\\work\\rag-retrieval-20261201\\live-v1"
+}

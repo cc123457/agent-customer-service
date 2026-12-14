@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 
 class ChatRequest(BaseModel):
     """请求体：用户输入的一句话 + 会话 ID"""
+    # 请求体只含消息/会话/请求编号；user_id必须从JWT依赖获得，不接受客户端自行指定身份。
     message: str = Field(min_length=1, max_length=4000)
     session_id: str = Field(min_length=1, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")
     request_id: str | None = Field(default=None, min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
@@ -58,6 +59,8 @@ async def chat(
 
     需登录（Authorization: Bearer <token>），并受每分钟限流约束。
     """
+    # 到此req已通过字段校验，user_id已通过鉴权与限流；service是共享组件，不是用户记忆。
+    # 当前依赖声明先取得service，再解析user_id依赖；两者都成功后才会进入本函数体。
     # 1. 归档本轮用户输入，准备预算内上下文；不把完整档案直接传给模型。
     try:
         if req.request_id:
@@ -88,7 +91,7 @@ def stream_response(service, turn, user_id):
         """StreamingResponse 消费的异步生成器，捕获外层 turn 和认证 user_id。
 
         调用 reply_turn 并将事件字典序列化为 SSE；流中普通错误发送 error，
-        取消向上传播，finally 释放租约；连接仍可用且清理成功时发送 DONE。
+        预算超限给出缩小范围的说明；取消向上传播，finally 释放租约，连接可用时发送 DONE。
         此处负责传输与错误展示，不负责模型决策或直接操作 Redis。
         """
         try:
@@ -96,6 +99,11 @@ def stream_response(service, turn, user_id):
                 yield f"data: {json.dumps(item, ensure_ascii=False)}\n\n"
         except asyncio.CancelledError:
             raise
+        except ContextBudgetError as error:
+            # 继续发送相同超限输入不会自行恢复；提示用户缩小范围，不伪装成模型不知道答案。
+            item = {"type": "error", "code": "context_budget_exceeded", "content": str(error),
+                    "request_id": getattr(turn, "request_id", None), "resumable": False}
+            yield f"data: {json.dumps(item, ensure_ascii=False)}\n\n"
         except Exception:
             logger.exception("聊天执行失败")
             item = {"type": "error", "content": "本轮处理或回答保存失败，请稍后重试；未删除已有历史。",

@@ -1,0 +1,3109 @@
+{
+  "date": "2026-12-01",
+  "status": "verified",
+  "development": {
+    "phase": "development",
+    "comparison_complete": true,
+    "development_acceptance": true,
+    "expected_cases": 110,
+    "scores": {
+      "original_rrf": {
+        "cases": 110,
+        "answerable": 90,
+        "unanswerable": 20,
+        "errors": 0,
+        "hit_count": 67,
+        "hit_at3": 0.7444444444444445,
+        "evidence_recall_at3": 0.6962962962962963,
+        "precision_at3": 0.3185185185185185,
+        "mrr_at3": 0.6296296296296297,
+        "complete_evidence_count": 59,
+        "complete_evidence_rate": 0.6555555555555556,
+        "negative_nonempty_count": 20,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 6.443300051614642,
+        "by_category": {
+          "使用": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 11,
+            "hit_at3": 0.9166666666666666,
+            "evidence_recall_at3": 0.9166666666666666,
+            "precision_at3": 0.41666666666666663,
+            "mrr_at3": 0.8333333333333334,
+            "complete_evidence_count": 11,
+            "complete_evidence_rate": 0.9166666666666666,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 6,
+            "hit_at3": 0.375,
+            "evidence_recall_at3": 0.375,
+            "precision_at3": 0.125,
+            "mrr_at3": 0.21875,
+            "complete_evidence_count": 6,
+            "complete_evidence_rate": 0.375,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.25,
+            "mrr_at3": 0.625,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 9,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.2777777777777778,
+            "mrr_at3": 0.6666666666666666,
+            "complete_evidence_count": 9,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 20,
+            "answerable": 20,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 17,
+            "hit_at3": 0.85,
+            "evidence_recall_at3": 0.85,
+            "precision_at3": 0.4333333333333333,
+            "mrr_at3": 0.8,
+            "complete_evidence_count": 17,
+            "complete_evidence_rate": 0.85,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 20,
+            "answerable": 0,
+            "unanswerable": 20,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 20,
+            "negative_nonempty_rate": 1
+          },
+          "跨片段组合": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 1,
+            "evidence_recall_at3": 0.5666666666666667,
+            "precision_at3": 0.4333333333333333,
+            "mrr_at3": 0.7166666666666667,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 0.2,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "选购": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 11,
+            "hit_at3": 0.6875,
+            "evidence_recall_at3": 0.6875,
+            "precision_at3": 0.2708333333333333,
+            "mrr_at3": 0.59375,
+            "complete_evidence_count": 11,
+            "complete_evidence_rate": 0.6875,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "wide_rrf": {
+        "cases": 110,
+        "answerable": 90,
+        "unanswerable": 20,
+        "errors": 0,
+        "hit_count": 58,
+        "hit_at3": 0.6444444444444445,
+        "evidence_recall_at3": 0.6018518518518519,
+        "precision_at3": 0.2962962962962963,
+        "mrr_at3": 0.5796296296296296,
+        "complete_evidence_count": 51,
+        "complete_evidence_rate": 0.5666666666666667,
+        "negative_nonempty_count": 20,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 6.491099949926138,
+        "by_category": {
+          "使用": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 11,
+            "hit_at3": 0.9166666666666666,
+            "evidence_recall_at3": 0.9166666666666666,
+            "precision_at3": 0.41666666666666663,
+            "mrr_at3": 0.8333333333333334,
+            "complete_evidence_count": 11,
+            "complete_evidence_rate": 0.9166666666666666,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.1875,
+            "evidence_recall_at3": 0.1875,
+            "precision_at3": 0.0625,
+            "mrr_at3": 0.11458333333333333,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.1875,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.75,
+            "evidence_recall_at3": 0.75,
+            "precision_at3": 0.25,
+            "mrr_at3": 0.625,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.75,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 8,
+            "hit_at3": 0.6666666666666666,
+            "evidence_recall_at3": 0.6666666666666666,
+            "precision_at3": 0.2777777777777778,
+            "mrr_at3": 0.6666666666666666,
+            "complete_evidence_count": 8,
+            "complete_evidence_rate": 0.6666666666666666,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 20,
+            "answerable": 20,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 14,
+            "hit_at3": 0.7,
+            "evidence_recall_at3": 0.7,
+            "precision_at3": 0.4333333333333333,
+            "mrr_at3": 0.675,
+            "complete_evidence_count": 14,
+            "complete_evidence_rate": 0.7,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 20,
+            "answerable": 0,
+            "unanswerable": 20,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 20,
+            "negative_nonempty_rate": 1
+          },
+          "跨片段组合": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 8,
+            "hit_at3": 0.8,
+            "evidence_recall_at3": 0.4166666666666667,
+            "precision_at3": 0.36666666666666664,
+            "mrr_at3": 0.7,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "选购": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 11,
+            "hit_at3": 0.6875,
+            "evidence_recall_at3": 0.6875,
+            "precision_at3": 0.25,
+            "mrr_at3": 0.5833333333333334,
+            "complete_evidence_count": 11,
+            "complete_evidence_rate": 0.6875,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "rerank": {
+        "cases": 110,
+        "answerable": 90,
+        "unanswerable": 20,
+        "errors": 0,
+        "hit_count": 83,
+        "hit_at3": 0.9222222222222223,
+        "evidence_recall_at3": 0.9,
+        "precision_at3": 0.4111111111111111,
+        "mrr_at3": 0.8425925925925926,
+        "complete_evidence_count": 79,
+        "complete_evidence_rate": 0.8777777777777778,
+        "negative_nonempty_count": 20,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 290.8590999431908,
+        "by_category": {
+          "使用": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 12,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.4722222222222222,
+            "mrr_at3": 0.8472222222222222,
+            "complete_evidence_count": 12,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 14,
+            "hit_at3": 0.875,
+            "evidence_recall_at3": 0.875,
+            "precision_at3": 0.29166666666666663,
+            "mrr_at3": 0.78125,
+            "complete_evidence_count": 14,
+            "complete_evidence_rate": 0.875,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 4,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 1.0,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "拖地": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 0.8333333333333334,
+            "evidence_recall_at3": 0.8333333333333334,
+            "precision_at3": 0.3611111111111111,
+            "mrr_at3": 0.7777777777777778,
+            "complete_evidence_count": 10,
+            "complete_evidence_rate": 0.8333333333333334,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 20,
+            "answerable": 20,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 18,
+            "hit_at3": 0.9,
+            "evidence_recall_at3": 0.9,
+            "precision_at3": 0.48333333333333334,
+            "mrr_at3": 0.85,
+            "complete_evidence_count": 18,
+            "complete_evidence_rate": 0.9,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 20,
+            "answerable": 0,
+            "unanswerable": 20,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 20,
+            "negative_nonempty_rate": 1
+          },
+          "跨片段组合": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 1,
+            "evidence_recall_at3": 0.8,
+            "precision_at3": 0.5333333333333333,
+            "mrr_at3": 0.8833333333333333,
+            "complete_evidence_count": 6,
+            "complete_evidence_rate": 0.6,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "选购": {
+            "cases": 16,
+            "answerable": 16,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 15,
+            "hit_at3": 0.9375,
+            "evidence_recall_at3": 0.9375,
+            "precision_at3": 0.375,
+            "mrr_at3": 0.875,
+            "complete_evidence_count": 15,
+            "complete_evidence_rate": 0.9375,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      }
+    },
+    "usage": {
+      "currency": "CNY",
+      "pricing_mode": "official_mainland_text_reference",
+      "prices_verified_on": "2026-11-24",
+      "pricing_sources": [
+        "https://help.aliyun.cn/zh/model-studio/qwen3-5-omni-flash",
+        "https://help.aliyun.com/zh/model-studio/embedding-interfaces-compatible-with-openai",
+        "https://help.aliyun.com/zh/model-studio/qwen3-omni-flash",
+        "https://help.aliyun.com/zh/model-studio/text-embedding-synchronous-api"
+      ],
+      "events": [
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 280,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.00014
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4337,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5621,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4704,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5089,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4666,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5272,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4768,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5366,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4175,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4234,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 3952,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5014,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4329,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5100,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4098,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 3851,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4140,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5409,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5082,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5449,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4258,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5635,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4877,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5302,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4867,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5651,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4543,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 6004,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5010,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5156,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4990,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4816,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5029,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5024,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4153,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4453,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4095,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4789,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4708,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4459,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4761,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4695,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4082,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5286,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4541,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5207,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4691,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4261,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4906,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5082,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4094,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5101,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4714,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5178,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4838,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4649,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5148,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5413,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4761,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5358,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4825,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4765,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5086,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5941,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4717,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5596,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5625,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5987,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4865,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5635,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4587,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4919,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4458,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5338,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5631,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5536,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5233,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4888,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5145,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5534,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4932,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5632,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5011,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5475,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5458,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4738,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5238,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5420,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5516,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5554,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5682,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5194,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4937,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4654,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4817,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5341,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4732,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4312,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5411,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5623,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5819,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5548,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5716,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5267,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4943,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5854,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5662,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5312,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5905,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4181,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        }
+      ],
+      "stages": {
+        "rerank_eval/query_embedding": {
+          "calls": 1,
+          "input_tokens_reported": 280,
+          "output_tokens_reported": 0,
+          "reference_cost_known_subtotal": 0.00014,
+          "unpriced_or_missing_calls": 0
+        },
+        "rerank_eval/text_rerank": {
+          "calls": 110,
+          "input_tokens_reported": 551436,
+          "output_tokens_reported": 0,
+          "reference_cost_known_subtotal": 0.0,
+          "unpriced_or_missing_calls": 110
+        }
+      },
+      "reference_cost_known_subtotal": 0.00014,
+      "unpriced_or_missing_calls": 110,
+      "reference_cost_complete": false,
+      "actual_paid": null,
+      "free_quota_applied": null,
+      "scope": "接口报告Token的参考原价，不是账单；SDK内部重试未单独暴露时不假装统计全部HTTP尝试。"
+    },
+    "protocol": {
+      "phase": "development",
+      "cases": 110,
+      "source_fingerprints": {
+        "config/agent.yml": "e82dd0ebd3b2bbec4b8ca1d33a0f6b605e7cb3ccdefd17c44ccbb61db2c9e4aa",
+        "config/chroma.yml": "7fc495161ad40a5ae55e02274ef2fd24b9fefd3629e7eac1aa76d76a6cce4670",
+        "config/memory.yml": "36c38b84d64b8bb86eabfa3eceb225c49715b3e067977675ad3d88c1dafc6ad9",
+        "config/model_prices.yml": "4c5e76d0af501dcfd5988750aab92a8dc8ce8a4174c648ab91cedde28b24e91b",
+        "config/prompts.yml": "433e5c5a83860f28dd7f0a5413cd91a14b23e451c342d99ebb9d34b3e94b01a4",
+        "config/rag.yml": "04757603deeccc53d6c05d42806e325487df5f4d0f22720ec14e133556dc1124",
+        "evals/build_rag_knowledge_cases.py": "1f26916ba2787f32b14f8d40f1ba04f98264e3907b9d88c3254da56f95a9ebba",
+        "evals/rag_retrieval_metrics.py": "705dfb4577dbb0915757a7e7a1ec186585c60306705fbf42b3bbef7b4f6b78ce",
+        "model/embedding_space.py": "48c8d9caeafb419416ba5f0039d879e810e89c0b5380d1213e5e220aba257f7b",
+        "model/factory.py": "d1e20cb061dd8fd59213d87ad3c8b9aa367f10da21ceea78fa022caea89ea1e6",
+        "model/reranker.py": "80325b95311607ab871bb293ed3af6339ac2417653af235d464d73e2dc3bfbcf",
+        "model/usage.py": "ef83e15e392cf6895ebda11937c0d70cd781d66310b5a55040f78b6ff0bdc23f",
+        "rag/ingestion.py": "a178b80e0bedd2a61f37e946f0517f0c57b2fb760227a6b830f810365515664f",
+        "rag/rag_service.py": "5f702c24ea44555e412e3645161027d307c64e1fac196982c4fa6ebfc6fe5cd1",
+        "rag/vector_store.py": "4e44f232889d2db9e452f9f4a6275233a29ca79755ba83ee47d49337a5497bdd",
+        "scripts/evaluate_rag_retrieval.py": "64ebb466216b2eb55abb3f3d27361633d719af11f4e4a0b1d99172c2058dd6e0",
+        "utils/config_handler.py": "66832effe9ced696648df6fbbeaf578695eb77f75a2447fa531f71f352af1585",
+        "utils/file_handler.py": "e643d4ee601fcbcb046be2acc2c40ef590cdce68e8cd6ff44c15c5507f7c6aa2",
+        "utils/logger_handler.py": "68cf36450d9b0034c1cb6e1270b2ee5c1141cafde182f293570ba282b12ba104",
+        "utils/observability.py": "605f2ae7a96306046b23f7f14297d8fe48fedc70994f9e017f98284322c847be",
+        "utils/path_tool.py": "c03766c4b51c2bd02ea5d90b74075f95e04d32014786ae50d24521f123674781",
+        "utils/pdf_parser.py": "e43b194e349b37ddfe7ed525ed2036ac10067a991a1648b667974059da85e2bc",
+        "utils/prompt_loader.py": "272b314cb56c9343592e1afb2968c36f9c59fb7a2236e57963a481919fa95df3",
+        "utils/rate_limiter.py": "166fa767998f64676d619c5ea9c6e61cafd49caf4277f51fd0558dda9ed57a26",
+        "utils/redis_client.py": "1909648a970d131ee41ff18dade61cbcfccf17fbdc45ba88da1d8874058261fe",
+        "utils/security.py": "b177f08bfe2d673590080c939ac73876baddb3f0c0f56b0a474bc555583352ee",
+        "scripts/evaluate_rag_rerank.py": "43de59ca1777c8ea82bf995459f8a68b2aef30b815d9119a336ebd5056b5993a",
+        "evals/build_rag_rerank_holdout.py": "907b71d1a90eb71dcee4b7a3857aba1607e4f8f246bf81b1c32a38a9305e944e"
+      },
+      "holdout_freeze": {
+        "frozen_at": "2026-12-01T04:54:07.342883+00:00",
+        "cases_sha256": "88a704f5de2ce743815b9f74c11611c82fce59003da3aff01870df086fbd3e6d",
+        "chunks_sha256": "7ce18dde8216043dc0cd022d080ce06553877c28f7745505cef9e46606f04dba",
+        "builder_sha256": "907b71d1a90eb71dcee4b7a3857aba1607e4f8f246bf81b1c32a38a9305e944e",
+        "cases": 80,
+        "positive": 64,
+        "negative": 16,
+        "before_rerank_development": true,
+        "reviewer": "implementation assistant",
+        "independent_human_review": false
+      },
+      "holdout_cases_sha256": "88a704f5de2ce743815b9f74c11611c82fce59003da3aff01870df086fbd3e6d",
+      "previous_vectors_sha256": "b0b751856e278993172fe93c46b8c0f30e94a67737802c5c5d1ee3c1e5d4530c",
+      "embedding_model": "text-embedding-v3",
+      "embedding_dimensions": 1024,
+      "rerank_model": "qwen3-rerank",
+      "candidate_k": 20,
+      "final_k": 3,
+      "rerank_timeout_seconds": 5,
+      "max_rerank_calls": 120,
+      "max_reported_rerank_input_tokens": 1200000,
+      "development_rule": "新方案的有答案Hit及事实组覆盖均不下降，且至少一项提升；所有调用真实重排成功。延迟及未知费用单列。",
+      "scope": "同一文档与查询向量，真实Chroma/BM25/RRF及百炼原生排序；不调用回答模型。查询向量缓存复用，耗时不等于完整在线延迟。"
+    },
+    "source_fingerprints_verified": true,
+    "holdout_unchanged": true,
+    "limits": [
+      "开发阶段旧题已分析，非新题成绩。新题阶段80题在调参前冻结，只运行一次。",
+      "只做检索，不测最终回答/自动拒答；重排分数是请求内相对相关性，不是答案正确概率。",
+      "检索耗时包含真实排序HTTP但不含缓存复用的查询Embedding，亦不含回答模型。参考价格未知，实际账单未知。"
+    ]
+  },
+  "first_frozen_holdout": {
+    "phase": "holdout",
+    "comparison_complete": true,
+    "development_acceptance": true,
+    "expected_cases": 80,
+    "scores": {
+      "original_rrf": {
+        "cases": 80,
+        "answerable": 64,
+        "unanswerable": 16,
+        "errors": 0,
+        "hit_count": 44,
+        "hit_at3": 0.6875,
+        "evidence_recall_at3": 0.5963541666666666,
+        "precision_at3": 0.28125,
+        "mrr_at3": 0.5520833333333334,
+        "complete_evidence_count": 32,
+        "complete_evidence_rate": 0.5,
+        "negative_nonempty_count": 16,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 5.044999998062849,
+        "by_category": {
+          "使用": {
+            "cases": 6,
+            "answerable": 6,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 4,
+            "hit_at3": 0.6666666666666666,
+            "evidence_recall_at3": 0.6666666666666666,
+            "precision_at3": 0.2222222222222222,
+            "mrr_at3": 0.3888888888888889,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 0.6666666666666666,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 6,
+            "hit_at3": 0.6,
+            "evidence_recall_at3": 0.6,
+            "precision_at3": 0.19999999999999998,
+            "mrr_at3": 0.48333333333333334,
+            "complete_evidence_count": 6,
+            "complete_evidence_rate": 0.6,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 4,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 0.875,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 6,
+            "answerable": 6,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.2777777777777778,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 16,
+            "answerable": 0,
+            "unanswerable": 16,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 16,
+            "negative_nonempty_rate": 1
+          },
+          "跨片段组合": {
+            "cases": 24,
+            "answerable": 24,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 16,
+            "hit_at3": 0.6666666666666666,
+            "evidence_recall_at3": 0.4236111111111111,
+            "precision_at3": 0.3055555555555555,
+            "mrr_at3": 0.5277777777777778,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 0.16666666666666666,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "选购": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 0.8333333333333334,
+            "evidence_recall_at3": 0.8333333333333334,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 0.6666666666666666,
+            "complete_evidence_count": 10,
+            "complete_evidence_rate": 0.8333333333333334,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "隐私": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 1,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.16666666666666666,
+            "mrr_at3": 0.5,
+            "complete_evidence_count": 1,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "wide_rrf": {
+        "cases": 80,
+        "answerable": 64,
+        "unanswerable": 16,
+        "errors": 0,
+        "hit_count": 50,
+        "hit_at3": 0.78125,
+        "evidence_recall_at3": 0.6875,
+        "precision_at3": 0.296875,
+        "mrr_at3": 0.6067708333333334,
+        "complete_evidence_count": 37,
+        "complete_evidence_rate": 0.578125,
+        "negative_nonempty_count": 16,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 5.082499934360385,
+        "by_category": {
+          "使用": {
+            "cases": 6,
+            "answerable": 6,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 5,
+            "hit_at3": 0.8333333333333334,
+            "evidence_recall_at3": 0.8333333333333334,
+            "precision_at3": 0.2777777777777778,
+            "mrr_at3": 0.5833333333333334,
+            "complete_evidence_count": 5,
+            "complete_evidence_rate": 0.8333333333333334,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 9,
+            "hit_at3": 0.9,
+            "evidence_recall_at3": 0.9,
+            "precision_at3": 0.3,
+            "mrr_at3": 0.5666666666666667,
+            "complete_evidence_count": 9,
+            "complete_evidence_rate": 0.9,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 4,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 0.875,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 6,
+            "answerable": 6,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 3,
+            "hit_at3": 0.5,
+            "evidence_recall_at3": 0.5,
+            "precision_at3": 0.2777777777777778,
+            "mrr_at3": 0.4166666666666667,
+            "complete_evidence_count": 3,
+            "complete_evidence_rate": 0.5,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 16,
+            "answerable": 0,
+            "unanswerable": 16,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 16,
+            "negative_nonempty_rate": 1
+          },
+          "跨片段组合": {
+            "cases": 24,
+            "answerable": 24,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 17,
+            "hit_at3": 0.7083333333333334,
+            "evidence_recall_at3": 0.4583333333333333,
+            "precision_at3": 0.3055555555555555,
+            "mrr_at3": 0.5694444444444444,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 0.16666666666666666,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "选购": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 10,
+            "hit_at3": 0.8333333333333334,
+            "evidence_recall_at3": 0.8333333333333334,
+            "precision_at3": 0.2777777777777778,
+            "mrr_at3": 0.7083333333333334,
+            "complete_evidence_count": 10,
+            "complete_evidence_rate": 0.8333333333333334,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "隐私": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 0.75,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      },
+      "rerank": {
+        "cases": 80,
+        "answerable": 64,
+        "unanswerable": 16,
+        "errors": 0,
+        "hit_count": 57,
+        "hit_at3": 0.890625,
+        "evidence_recall_at3": 0.8020833333333334,
+        "precision_at3": 0.40625,
+        "mrr_at3": 0.796875,
+        "complete_evidence_count": 45,
+        "complete_evidence_rate": 0.703125,
+        "negative_nonempty_count": 16,
+        "negative_nonempty_rate": 1,
+        "search_kernel_p95_ms": 264.70179995521903,
+        "by_category": {
+          "使用": {
+            "cases": 6,
+            "answerable": 6,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 4,
+            "hit_at3": 0.6666666666666666,
+            "evidence_recall_at3": 0.6666666666666666,
+            "precision_at3": 0.2222222222222222,
+            "mrr_at3": 0.4166666666666667,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 0.6666666666666666,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "保养": {
+            "cases": 10,
+            "answerable": 10,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 9,
+            "hit_at3": 0.9,
+            "evidence_recall_at3": 0.9,
+            "precision_at3": 0.3,
+            "mrr_at3": 0.85,
+            "complete_evidence_count": 9,
+            "complete_evidence_rate": 0.9,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "原理": {
+            "cases": 4,
+            "answerable": 4,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 4,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.5,
+            "mrr_at3": 1.0,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "故障": {
+            "cases": 6,
+            "answerable": 6,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 4,
+            "hit_at3": 0.6666666666666666,
+            "evidence_recall_at3": 0.6666666666666666,
+            "precision_at3": 0.38888888888888884,
+            "mrr_at3": 0.6666666666666666,
+            "complete_evidence_count": 4,
+            "complete_evidence_rate": 0.6666666666666666,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "无答案": {
+            "cases": 16,
+            "answerable": 0,
+            "unanswerable": 16,
+            "errors": 0,
+            "hit_count": 0,
+            "hit_at3": null,
+            "evidence_recall_at3": null,
+            "precision_at3": null,
+            "mrr_at3": null,
+            "complete_evidence_count": 0,
+            "complete_evidence_rate": null,
+            "negative_nonempty_count": 16,
+            "negative_nonempty_rate": 1
+          },
+          "跨片段组合": {
+            "cases": 24,
+            "answerable": 24,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 22,
+            "hit_at3": 0.9166666666666666,
+            "evidence_recall_at3": 0.6805555555555556,
+            "precision_at3": 0.5,
+            "mrr_at3": 0.75,
+            "complete_evidence_count": 10,
+            "complete_evidence_rate": 0.4166666666666667,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "选购": {
+            "cases": 12,
+            "answerable": 12,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 12,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.38888888888888884,
+            "mrr_at3": 1.0,
+            "complete_evidence_count": 12,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          },
+          "隐私": {
+            "cases": 2,
+            "answerable": 2,
+            "unanswerable": 0,
+            "errors": 0,
+            "hit_count": 2,
+            "hit_at3": 1,
+            "evidence_recall_at3": 1.0,
+            "precision_at3": 0.3333333333333333,
+            "mrr_at3": 1.0,
+            "complete_evidence_count": 2,
+            "complete_evidence_rate": 1,
+            "negative_nonempty_count": 0,
+            "negative_nonempty_rate": null
+          }
+        }
+      }
+    },
+    "usage": {
+      "currency": "CNY",
+      "pricing_mode": "official_mainland_text_reference",
+      "prices_verified_on": "2026-11-24",
+      "pricing_sources": [
+        "https://help.aliyun.cn/zh/model-studio/qwen3-5-omni-flash",
+        "https://help.aliyun.com/zh/model-studio/embedding-interfaces-compatible-with-openai",
+        "https://help.aliyun.com/zh/model-studio/qwen3-omni-flash",
+        "https://help.aliyun.com/zh/model-studio/text-embedding-synchronous-api"
+      ],
+      "events": [
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 181,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 9.05e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 155,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 7.75e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 172,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.6e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 192,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 9.6e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 239,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.0001195
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 252,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 0.000126
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 172,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.6e-05
+        },
+        {
+          "model": "text-embedding-v3",
+          "kind": "embedding",
+          "stage": "rerank_eval/query_embedding",
+          "input_tokens": 168,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": 8.4e-05
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4658,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5564,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4951,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4756,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4650,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5238,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4956,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5585,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4887,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5053,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5111,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4857,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4728,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4648,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4669,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 3858,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4652,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4980,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5008,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4915,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4720,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4795,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4676,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5817,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4935,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4615,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4363,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5412,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4207,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5630,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5099,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5573,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4353,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4635,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5384,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5382,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5362,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5665,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5329,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5571,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4741,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5563,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5338,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5823,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5391,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5652,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5671,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5856,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4907,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5331,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5602,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5084,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5322,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5374,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5064,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5714,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5103,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 6257,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5285,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5781,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5203,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 6037,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4450,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4896,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4308,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 3778,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5047,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4077,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5414,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4741,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5562,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4973,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5163,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5312,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5798,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5424,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5464,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5191,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 5126,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        },
+        {
+          "model": "qwen3-rerank",
+          "kind": "rerank",
+          "stage": "rerank_eval/text_rerank",
+          "input_tokens": 4835,
+          "output_tokens": 0,
+          "error": null,
+          "reference_cost": null
+        }
+      ],
+      "stages": {
+        "rerank_eval/query_embedding": {
+          "calls": 8,
+          "input_tokens_reported": 1531,
+          "output_tokens_reported": 0,
+          "reference_cost_known_subtotal": 0.0007655,
+          "unpriced_or_missing_calls": 0
+        },
+        "rerank_eval/text_rerank": {
+          "calls": 80,
+          "input_tokens_reported": 408905,
+          "output_tokens_reported": 0,
+          "reference_cost_known_subtotal": 0.0,
+          "unpriced_or_missing_calls": 80
+        }
+      },
+      "reference_cost_known_subtotal": 0.0007655,
+      "unpriced_or_missing_calls": 80,
+      "reference_cost_complete": false,
+      "actual_paid": null,
+      "free_quota_applied": null,
+      "scope": "接口报告Token的参考原价，不是账单；SDK内部重试未单独暴露时不假装统计全部HTTP尝试。"
+    },
+    "protocol": {
+      "phase": "holdout",
+      "cases": 80,
+      "source_fingerprints": {
+        "config/agent.yml": "e82dd0ebd3b2bbec4b8ca1d33a0f6b605e7cb3ccdefd17c44ccbb61db2c9e4aa",
+        "config/chroma.yml": "7fc495161ad40a5ae55e02274ef2fd24b9fefd3629e7eac1aa76d76a6cce4670",
+        "config/memory.yml": "36c38b84d64b8bb86eabfa3eceb225c49715b3e067977675ad3d88c1dafc6ad9",
+        "config/model_prices.yml": "4c5e76d0af501dcfd5988750aab92a8dc8ce8a4174c648ab91cedde28b24e91b",
+        "config/prompts.yml": "433e5c5a83860f28dd7f0a5413cd91a14b23e451c342d99ebb9d34b3e94b01a4",
+        "config/rag.yml": "04757603deeccc53d6c05d42806e325487df5f4d0f22720ec14e133556dc1124",
+        "evals/build_rag_knowledge_cases.py": "1f26916ba2787f32b14f8d40f1ba04f98264e3907b9d88c3254da56f95a9ebba",
+        "evals/rag_retrieval_metrics.py": "705dfb4577dbb0915757a7e7a1ec186585c60306705fbf42b3bbef7b4f6b78ce",
+        "model/embedding_space.py": "48c8d9caeafb419416ba5f0039d879e810e89c0b5380d1213e5e220aba257f7b",
+        "model/factory.py": "d1e20cb061dd8fd59213d87ad3c8b9aa367f10da21ceea78fa022caea89ea1e6",
+        "model/reranker.py": "80325b95311607ab871bb293ed3af6339ac2417653af235d464d73e2dc3bfbcf",
+        "model/usage.py": "ef83e15e392cf6895ebda11937c0d70cd781d66310b5a55040f78b6ff0bdc23f",
+        "rag/ingestion.py": "a178b80e0bedd2a61f37e946f0517f0c57b2fb760227a6b830f810365515664f",
+        "rag/rag_service.py": "5f702c24ea44555e412e3645161027d307c64e1fac196982c4fa6ebfc6fe5cd1",
+        "rag/vector_store.py": "4e44f232889d2db9e452f9f4a6275233a29ca79755ba83ee47d49337a5497bdd",
+        "scripts/evaluate_rag_retrieval.py": "64ebb466216b2eb55abb3f3d27361633d719af11f4e4a0b1d99172c2058dd6e0",
+        "utils/config_handler.py": "66832effe9ced696648df6fbbeaf578695eb77f75a2447fa531f71f352af1585",
+        "utils/file_handler.py": "e643d4ee601fcbcb046be2acc2c40ef590cdce68e8cd6ff44c15c5507f7c6aa2",
+        "utils/logger_handler.py": "68cf36450d9b0034c1cb6e1270b2ee5c1141cafde182f293570ba282b12ba104",
+        "utils/observability.py": "605f2ae7a96306046b23f7f14297d8fe48fedc70994f9e017f98284322c847be",
+        "utils/path_tool.py": "c03766c4b51c2bd02ea5d90b74075f95e04d32014786ae50d24521f123674781",
+        "utils/pdf_parser.py": "e43b194e349b37ddfe7ed525ed2036ac10067a991a1648b667974059da85e2bc",
+        "utils/prompt_loader.py": "272b314cb56c9343592e1afb2968c36f9c59fb7a2236e57963a481919fa95df3",
+        "utils/rate_limiter.py": "166fa767998f64676d619c5ea9c6e61cafd49caf4277f51fd0558dda9ed57a26",
+        "utils/redis_client.py": "1909648a970d131ee41ff18dade61cbcfccf17fbdc45ba88da1d8874058261fe",
+        "utils/security.py": "b177f08bfe2d673590080c939ac73876baddb3f0c0f56b0a474bc555583352ee",
+        "scripts/evaluate_rag_rerank.py": "43de59ca1777c8ea82bf995459f8a68b2aef30b815d9119a336ebd5056b5993a",
+        "evals/build_rag_rerank_holdout.py": "907b71d1a90eb71dcee4b7a3857aba1607e4f8f246bf81b1c32a38a9305e944e"
+      },
+      "holdout_freeze": {
+        "frozen_at": "2026-12-01T04:54:07.342883+00:00",
+        "cases_sha256": "88a704f5de2ce743815b9f74c11611c82fce59003da3aff01870df086fbd3e6d",
+        "chunks_sha256": "7ce18dde8216043dc0cd022d080ce06553877c28f7745505cef9e46606f04dba",
+        "builder_sha256": "907b71d1a90eb71dcee4b7a3857aba1607e4f8f246bf81b1c32a38a9305e944e",
+        "cases": 80,
+        "positive": 64,
+        "negative": 16,
+        "before_rerank_development": true,
+        "reviewer": "implementation assistant",
+        "independent_human_review": false
+      },
+      "holdout_cases_sha256": "88a704f5de2ce743815b9f74c11611c82fce59003da3aff01870df086fbd3e6d",
+      "previous_vectors_sha256": "b0b751856e278993172fe93c46b8c0f30e94a67737802c5c5d1ee3c1e5d4530c",
+      "embedding_model": "text-embedding-v3",
+      "embedding_dimensions": 1024,
+      "rerank_model": "qwen3-rerank",
+      "candidate_k": 20,
+      "final_k": 3,
+      "rerank_timeout_seconds": 5,
+      "max_rerank_calls": 120,
+      "max_reported_rerank_input_tokens": 1200000,
+      "development_rule": "新方案的有答案Hit及事实组覆盖均不下降，且至少一项提升；所有调用真实重排成功。延迟及未知费用单列。",
+      "scope": "同一文档与查询向量，真实Chroma/BM25/RRF及百炼原生排序；不调用回答模型。查询向量缓存复用，耗时不等于完整在线延迟。"
+    },
+    "source_fingerprints_verified": true,
+    "holdout_unchanged": true,
+    "limits": [
+      "开发阶段旧题已分析，非新题成绩。新题阶段80题在调参前冻结，只运行一次。",
+      "只做检索，不测最终回答/自动拒答；重排分数是请求内相对相关性，不是答案正确概率。",
+      "检索耗时包含真实排序HTTP但不含缓存复用的查询Embedding，亦不含回答模型。参考价格未知，实际账单未知。"
+    ]
+  },
+  "label_corrected_scores": {
+    "original_rrf": {
+      "cases": 80,
+      "answerable": 64,
+      "unanswerable": 16,
+      "errors": 0,
+      "hit_count": 46,
+      "hit_at3": 0.71875,
+      "evidence_recall_at3": 0.6197916666666666,
+      "precision_at3": 0.3020833333333333,
+      "mrr_at3": 0.5651041666666666,
+      "complete_evidence_count": 33,
+      "complete_evidence_rate": 0.515625,
+      "negative_nonempty_count": 16,
+      "negative_nonempty_rate": 1
+    },
+    "wide_rrf": {
+      "cases": 80,
+      "answerable": 64,
+      "unanswerable": 16,
+      "errors": 0,
+      "hit_count": 51,
+      "hit_at3": 0.796875,
+      "evidence_recall_at3": 0.703125,
+      "precision_at3": 0.32291666666666663,
+      "mrr_at3": 0.6223958333333334,
+      "complete_evidence_count": 38,
+      "complete_evidence_rate": 0.59375,
+      "negative_nonempty_count": 16,
+      "negative_nonempty_rate": 1
+    },
+    "rerank": {
+      "cases": 80,
+      "answerable": 64,
+      "unanswerable": 16,
+      "errors": 0,
+      "hit_count": 60,
+      "hit_at3": 0.9375,
+      "evidence_recall_at3": 0.8489583333333334,
+      "precision_at3": 0.4583333333333333,
+      "mrr_at3": 0.859375,
+      "complete_evidence_count": 48,
+      "complete_evidence_rate": 0.75,
+      "negative_nonempty_count": 16,
+      "negative_nonempty_rate": 1
+    }
+  },
+  "label_corrections": [
+    {
+      "id": "rerank-baby_water-0",
+      "topic": "baby_water",
+      "group": 0,
+      "added_chunk_ids": [
+        "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+      ]
+    },
+    {
+      "id": "rerank-baby_water-1",
+      "topic": "baby_water",
+      "group": 0,
+      "added_chunk_ids": [
+        "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+      ]
+    },
+    {
+      "id": "rerank-scratches-0",
+      "topic": "scratches",
+      "group": 0,
+      "added_chunk_ids": [
+        "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032"
+      ]
+    },
+    {
+      "id": "rerank-scratches-1",
+      "topic": "scratches",
+      "group": 0,
+      "added_chunk_ids": [
+        "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032"
+      ]
+    },
+    {
+      "id": "rerank-bristles-0",
+      "topic": "bristles",
+      "group": 0,
+      "added_chunk_ids": [
+        "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+      ]
+    },
+    {
+      "id": "rerank-bristles-1",
+      "topic": "bristles",
+      "group": 0,
+      "added_chunk_ids": [
+        "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+      ]
+    },
+    {
+      "id": "rerank-multi-nav_light-baby_water-0",
+      "topic": "nav_light+baby_water",
+      "group": 1,
+      "added_chunk_ids": [
+        "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+      ]
+    },
+    {
+      "id": "rerank-multi-nav_light-baby_water-1",
+      "topic": "nav_light+baby_water",
+      "group": 1,
+      "added_chunk_ids": [
+        "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+      ]
+    },
+    {
+      "id": "rerank-multi-virtual_wall-bristles-0",
+      "topic": "virtual_wall+bristles",
+      "group": 1,
+      "added_chunk_ids": [
+        "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+      ]
+    },
+    {
+      "id": "rerank-multi-virtual_wall-bristles-1",
+      "topic": "virtual_wall+bristles",
+      "group": 1,
+      "added_chunk_ids": [
+        "078ce2a0899bc40e40cd82841c2aa3f79b2b52cd5326d3b7fb2389f31def8944"
+      ]
+    },
+    {
+      "id": "rerank-multi-scratches-tank_descale-0",
+      "topic": "scratches+tank_descale",
+      "group": 0,
+      "added_chunk_ids": [
+        "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032"
+      ]
+    },
+    {
+      "id": "rerank-multi-scratches-tank_descale-1",
+      "topic": "scratches+tank_descale",
+      "group": 0,
+      "added_chunk_ids": [
+        "c485d74d456f17121ded86f3fc8824f1c53b0c4f42ffdd33aba772098bf6a032"
+      ]
+    },
+    {
+      "id": "rerank-multi-baby_water-motor_life-0",
+      "topic": "baby_water+motor_life",
+      "group": 0,
+      "added_chunk_ids": [
+        "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+      ]
+    },
+    {
+      "id": "rerank-multi-baby_water-motor_life-1",
+      "topic": "baby_water+motor_life",
+      "group": 0,
+      "added_chunk_ids": [
+        "8efbd3f9e11be640cf2db4ee40d93e62112cd23c21f9ffd99da55c04c9230268"
+      ]
+    }
+  ],
+  "audit": {
+    "baseline_exact_top3_checked": 80,
+    "baseline_mismatches": [],
+    "rerank_fallback_count": 0,
+    "rerank_http_p95_ms": 260.9195001423359,
+    "corrected_multievidence": {
+      "original_rrf": {
+        "cases": 24,
+        "answerable": 24,
+        "unanswerable": 0,
+        "errors": 0,
+        "hit_count": 17,
+        "hit_at3": 0.7083333333333334,
+        "evidence_recall_at3": 0.4444444444444444,
+        "precision_at3": 0.3333333333333333,
+        "mrr_at3": 0.5416666666666666,
+        "complete_evidence_count": 4,
+        "complete_evidence_rate": 0.16666666666666666,
+        "negative_nonempty_count": 0,
+        "negative_nonempty_rate": null
+      },
+      "wide_rrf": {
+        "cases": 24,
+        "answerable": 24,
+        "unanswerable": 0,
+        "errors": 0,
+        "hit_count": 18,
+        "hit_at3": 0.75,
+        "evidence_recall_at3": 0.5,
+        "precision_at3": 0.3472222222222222,
+        "mrr_at3": 0.6111111111111112,
+        "complete_evidence_count": 5,
+        "complete_evidence_rate": 0.20833333333333334,
+        "negative_nonempty_count": 0,
+        "negative_nonempty_rate": null
+      },
+      "rerank": {
+        "cases": 24,
+        "answerable": 24,
+        "unanswerable": 0,
+        "errors": 0,
+        "hit_count": 22,
+        "hit_at3": 0.9166666666666666,
+        "evidence_recall_at3": 0.6805555555555556,
+        "precision_at3": 0.5555555555555556,
+        "mrr_at3": 0.8125,
+        "complete_evidence_count": 10,
+        "complete_evidence_rate": 0.4166666666666667,
+        "negative_nonempty_count": 0,
+        "negative_nonempty_rate": null
+      }
+    },
+    "remaining_misses": [
+      "rerank-dry_no_balcony-0",
+      "rerank-concentration-1",
+      "rerank-multi-pump_descale-concentration-1",
+      "rerank-multi-level_sensor-airway_direction-1"
+    ],
+    "partial_evidence_cases": [
+      "rerank-multi-fall_count-bin_capacity-1",
+      "rerank-multi-suction-dry_no_balcony-0",
+      "rerank-multi-suction-dry_no_balcony-1",
+      "rerank-multi-battery_capacity-map_privacy-0",
+      "rerank-multi-battery_capacity-map_privacy-1",
+      "rerank-multi-nav_light-baby_water-1",
+      "rerank-multi-virtual_wall-bristles-1",
+      "rerank-multi-pump_descale-concentration-0",
+      "rerank-multi-level_sensor-airway_direction-0",
+      "rerank-multi-baby_water-motor_life-1",
+      "rerank-multi-renovation-map_privacy-0",
+      "rerank-multi-renovation-map_privacy-1"
+    ]
+  },
+  "original_freeze": {
+    "frozen_at": "2026-12-01T04:54:07.342883+00:00",
+    "cases_sha256": "88a704f5de2ce743815b9f74c11611c82fce59003da3aff01870df086fbd3e6d",
+    "chunks_sha256": "7ce18dde8216043dc0cd022d080ce06553877c28f7745505cef9e46606f04dba",
+    "builder_sha256": "907b71d1a90eb71dcee4b7a3857aba1607e4f8f246bf81b1c32a38a9305e944e",
+    "cases": 80,
+    "positive": 64,
+    "negative": 16,
+    "before_rerank_development": true,
+    "reviewer": "implementation assistant",
+    "independent_human_review": false
+  },
+  "regression": {
+    "tests": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 68
+  },
+  "rerank_calls": 190,
+  "rerank_input_tokens": 960341,
+  "new_query_embedding_batches": 9,
+  "new_query_embedding_tokens": 1811,
+  "preflight_success_tokens": 64,
+  "actual_bill_paid": null,
+  "chat_api_calls": 0,
+  "first_source_zip_sha256": "86cb167b5a292e6ee256614b54102b613bcb5bf9a6739d884298d74aee8d7713",
+  "production_defaults": {
+    "candidate_k": 20,
+    "final_k": 3,
+    "rerank_enabled": true,
+    "model": "qwen3-rerank",
+    "timeout_seconds": 5
+  },
+  "raw_workspace": "C:\\Users\\25240\\Documents\\Codex\\2026-11-17\\d-rag-agent\\work\\rag-rerank-20261201",
+  "scope": "内部静态产品资料检索，非线上准确率、独立人评或客服最终回答效果。"
+}

@@ -2,9 +2,10 @@
 import asyncio
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
 from api.deps import get_chat_service, get_current_user, get_history_repository, get_limited_user, get_history_retriever
+from api.deps import get_memory_lifecycle
 from api.chat import stream_response
 from services.chat_types import SessionBusyError
 from db.memory_repository import DuplicateRequestError
@@ -13,6 +14,29 @@ from sqlalchemy.exc import SQLAlchemyError
 from memory.history_retrieval import BUSINESS_TZ, parse_history_scope, HistoryArchiveError
 
 router = APIRouter()
+
+
+@router.delete("/conversations/{session_id}")
+async def delete_conversation(session_id: str, response: Response, user_id: str = Depends(get_limited_user),
+                              lifecycle=Depends(get_memory_lifecycle)):
+    """删除本人会话及来源记忆；200表示清理完成，202表示SQL已删除、物理清理待重试。"""
+    try:
+        result = await asyncio.to_thread(lifecycle.delete, ChatService.session_scope(user_id, session_id), user_id)
+        if result is None:
+            raise HTTPException(404, "未找到本人会话")
+        response.status_code = 200 if result["cleanup"] == "done" else 202
+        return result
+    except SessionBusyError as error:
+        raise HTTPException(409, str(error)) from error
+    except SQLAlchemyError as error:
+        raise HTTPException(503, "会话删除暂未完成，请稍后重试") from error
+
+
+@router.get("/history/index-stats")
+def history_index_stats(user_id: str = Depends(get_current_user), repository=Depends(get_history_repository)):
+    """只显示本人历史关键词索引覆盖及向量待办；不展示其他用户和历史正文。"""
+    from db.history_search import index_stats
+    return index_stats(repository, user_id)
 
 
 @router.get("/history/search")
@@ -76,6 +100,20 @@ def delete_memory(memory_id: str, user_id: str = Depends(get_current_user), repo
 def memory_cache_stats(user_id: str = Depends(get_current_user), repository=Depends(get_history_repository)):
     """返回本人当前进程的事实缓存统计；多进程不聚合，不包含其他用户数据或记忆正文。"""
     return repository.memory_cache_stats(user_id)
+
+
+@router.get("/conversations/{session_id}/requests/{request_id}")
+async def request_status(session_id: str, request_id: str, user_id: str = Depends(get_current_user),
+                         service=Depends(get_chat_service)):
+    """只查询本人请求的状态及完成回答；不重跑聊天，不向客户端公开内部执行线程ID。"""
+    try:
+        return await service.request_status(session_id, request_id, user_id)
+    except LookupError as error:
+        raise HTTPException(404, str(error)) from error
+    except HistoryArchiveError as error:
+        raise HTTPException(503, "已保存回答暂不可读取，请稍后查询") from error
+    except SQLAlchemyError as error:
+        raise HTTPException(503, "请求状态暂不可读取，请稍后查询") from error
 
 
 @router.get("/conversations/{session_id}/requests/{request_id}/checkpoints")

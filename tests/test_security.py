@@ -1,4 +1,6 @@
 from utils.security import create_token, decode_token, hash_password, verify_password
+import pytest
+import utils.security as security
 
 
 def test_hash_and_verify():
@@ -20,3 +22,18 @@ def test_create_and_decode_token():
     token = create_token("1001")
     payload = decode_token(token)
     assert payload["sub"] == "1001"
+
+
+@pytest.mark.parametrize("identity", ["-1", "", "user/name", "a" * 65, 1001, None])
+def test_token_creation_rejects_invalid_identity(identity):
+    """应用不得自行签出非法sub；合法但不存在的账号由HTTP鉴权另查用户表拒绝。"""
+    with pytest.raises(ValueError):
+        create_token(identity)
+
+
+@pytest.mark.parametrize("key", ["", "short-key", "dev-secret-change-me", "你的随机密钥"])
+def test_known_or_short_signing_key_is_rejected(monkeypatch, key):
+    """配置缺失或公开开发密钥时不继续签发/验签，避免攻击者利用默认值伪造身份。"""
+    monkeypatch.setattr(security, "SECRET_KEY", key)
+    with pytest.raises(RuntimeError, match="SECRET_KEY"):
+        create_token("1001")

@@ -1,8 +1,8 @@
-import json
 import uuid
 
 import requests
 import streamlit as st
+from services.chat_client import stream_request
 
 # 后端服务地址
 BACKEND_URL = "http://127.0.0.1:8000"
@@ -19,6 +19,8 @@ if "messages" not in st.session_state:
     st.session_state["messages"] = []
 if "pending_request" not in st.session_state:
     st.session_state["pending_request"] = None
+if "request_notice" not in st.session_state:
+    st.session_state["request_notice"] = ""
 
 
 # ========== 登录区 ==========
@@ -42,63 +44,57 @@ if not st.session_state["token"]:
 
 # ========== 聊天区 ==========
 for msg in st.session_state["messages"]:
+    if not msg["content"]:
+        continue
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-retry = bool(st.session_state["pending_request"]) and st.button("继续上次未完成的回答")
-prompt = st.chat_input()
+if st.session_state["request_notice"]:
+    st.info(st.session_state["request_notice"])
+
+retry = bool(st.session_state["pending_request"]) and st.button("查询结果或继续上次回答")
+# 待确认的一轮先查询/恢复，避免用户误把同一问题作为新的一轮再次提交。
+prompt = st.chat_input(disabled=bool(st.session_state["pending_request"]))
 
 if prompt or retry:
-    request_id = st.session_state["pending_request"] if retry else str(uuid.uuid4())
     if prompt:
-        st.session_state["pending_request"] = None
         st.session_state["messages"].append({"role": "user", "content": prompt})
-        with st.chat_message("user"):
-            st.markdown(prompt)
+        pending = {"request_id": str(uuid.uuid4()), "message": prompt,
+                   "assistant_index": len(st.session_state["messages"])}
+        st.session_state["messages"].append({"role": "assistant", "content": ""})
+        st.session_state["pending_request"] = pending
+    else:
+        pending = st.session_state["pending_request"]
+    st.session_state["request_notice"] = ""
+    answer_parts = []
 
     def chat_stream():
-        """使用外层 prompt、会话 ID 和 Token 请求 /chat，产出供页面显示的文字。
+        """消费本轮传输事件；仅确认完成后清除ID，等待/断线保留原问题供下次查询。
 
-        非200显示接口错误；SSE中的action加工具前缀、error加错误前缀，
-        answer显示正文，遇DONE结束。此处不执行工具、不保存后端会话。
+        answer_parts只保存回答正文；状态提示单独显示，恢复时替换原回答位置，不重复插入问答。
+        error后即使收到DONE也不认定成功，下一次先查询SQL状态再决定是否恢复。
         """
-        endpoint = (f"/conversations/{st.session_state['session_id']}/requests/{request_id}/resume" if retry else "/chat")
-        body = None if retry else {"message": prompt, "session_id": st.session_state["session_id"], "request_id": request_id}
-        with requests.post(
-            BACKEND_URL + endpoint,
-            json=body,
-            headers={"Authorization": f"Bearer {st.session_state['token']}"},   # 带上登录 token
-            stream=True,
-            timeout=(5, 120),
-        ) as resp:
-            if resp.status_code != 200:
-                yield f"请求失败（{resp.status_code}）：{resp.json().get('detail', '请稍后重试')}"
-                return
-            for line in resp.iter_lines():
-                if not line.startswith(b"data: "):
-                    continue
-                payload = line[6:]            # 去掉 "data: " 前缀
-                if payload == b"[DONE]":       # 结束标记
-                    break
-                item = json.loads(payload)     # 解析出 {type, content}
-                if item["type"] == "action":
-                    yield f"[工具] {item['content']}\n\n"   # 动作：带标记前缀
-                elif item["type"] == "error":
-                    if item.get("resumable") and item.get("request_id"):
-                        st.session_state["pending_request"] = item["request_id"]
-                    yield f"\n\n[错误] {item['content']}"
-                else:
-                    yield item["content"]      # 回答：正常显示
+        failed = False
+        for item in stream_request(BACKEND_URL, st.session_state["token"],
+                                   st.session_state["session_id"], pending, check_status=retry):
+            if item["type"] == "action":
+                yield f"[工具] {item['content']}\n\n"
+            elif item["type"] == "answer":
+                answer_parts.append(item["content"])
+                yield item["content"]
+            elif item["type"] in ("pending", "error", "unavailable"):
+                failed = True
+                st.session_state["request_notice"] = item["content"]
+                if item["type"] == "unavailable":
+                    st.session_state["pending_request"] = None
+            elif item["type"] == "done" and not failed:
+                st.session_state["pending_request"] = None
 
     with st.chat_message("assistant"):
-        if retry:
-            st.session_state["pending_request"] = None
         try:
-            reply = st.write_stream(chat_stream())
-        except requests.RequestException:
-            st.session_state["pending_request"] = request_id
-            reply = "连接中断，可尝试继续上次回答；若请求尚在处理中，请稍后再试。"
-            st.error(reply)
-    st.session_state["messages"].append({"role": "assistant", "content": reply})
-    if st.session_state["pending_request"]:
-        st.rerun()
+            st.write_stream(chat_stream())
+        except (requests.RequestException, ValueError):
+            st.session_state["request_notice"] = "连接中断或结果尚未确认，请点击查询按钮；无需重新输入问题。"
+    if answer_parts:
+        st.session_state["messages"][pending["assistant_index"]]["content"] = "".join(answer_parts)
+    st.rerun()

@@ -127,24 +127,28 @@ def test_concurrent_due_reads_apply_one_event(repository):
     assert events.count("木地板") == 1
 
 
-def test_warm_redis_cache_changes_at_effective_time(repository, redis_client):
-    """真实Redis热缓存跨生效点不能继续返回旧值，TTL尚未到期也会换SQL版本。"""
+def test_warm_redis_cache_changes_at_effective_time(repository, fact_cache_redis):
+    """固定期限使热缓存不能跨计划生效点；SQL与缓存使用同一测试时钟，回源激活新事实。"""
+    import time
+    from datetime import datetime
+    from memory.fact_rules import BUSINESS_TZ
     from uuid import uuid4
     from memory.fact_cache import RedisFactCache
     prefix = "memory:pytest_schedule:" + uuid4().hex
-    repository.fact_cache = RedisFactCache(redis_client, key_prefix=prefix)
-    repository.clock = Mock(return_value=effective_timestamp("2026-11-24"))
+    repository.clock = Mock(return_value=time.time())
+    date = datetime.fromtimestamp(repository.clock() + 86400, BUSINESS_TZ).date().isoformat()
+    repository.fact_cache = RedisFactCache(fact_cache_redis, key_prefix=prefix, wall_clock=repository.clock)
     try:
         save(repository, "我家是瓷砖。")
-        save(repository, "从2026-12-10起，我家是木地板。")
+        save(repository, f"从{date}起，我家是木地板。")
         for _ in range(2):
             assert repository.search_memories("1001", keys=["floor_type"])[0]["value"] == "瓷砖"
         assert repository.fact_cache.stats("1001")["hits"] == 1
-        repository.clock.return_value = effective_timestamp("2026-12-10")
+        repository.clock.return_value = effective_timestamp(date)
         assert repository.search_memories("1001", keys=["floor_type"])[0]["value"] == "木地板"
     finally:
-        for key in redis_client.scan_iter(match=prefix + ":*"):
-            redis_client.delete(key)
+        for key in fact_cache_redis.scan_iter(match=prefix + ":*"):
+            fact_cache_redis.delete(key)
 
 
 def test_summary_restores_missing_ids_without_confusing_prefixes():

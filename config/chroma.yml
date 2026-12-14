@@ -1,10 +1,32 @@
 collection_name: agent
-persist_directory: chroma_db
+persist_directory: data/knowledge_faq_v1  # 离线构建验证后切换；旧chroma_db保留用于回退。
 k: 3
+candidate_k: 10  # 开启重排时每路初筛10段，取舍见docs/RAG默认候选调整_20261208.md；最终仍取k段。
+rerank:
+  enabled: true
+  model: qwen3-rerank
+  timeout_seconds: 5.0  # 不自动重试；排序失败回退原窗口RRF。
 data_path: data
-md5_hex_store: md5.text
+md5_hex_store: data/knowledge_faq_v1/files.md5
 allow_knowledge_file_type: ["txt", "pdf"]
 
 chunk_size: 200
 chunk_overlap: 20
 separators: ["\n\n", "\n", ".", "!", "?", "。", "！", "？", " ", ""]
+
+# 按内容结构选择分块；文件格式PDF/TXT只决定解析方式，普通说明仍用上面的递归切分。
+chunking:
+  strategy: faq
+  version: faq-v1
+  max_faq_chars: 600  # 完整问答正文与标题的字符上限；超出时整文件拒绝入库，不静默截断。
+
+# 入库时按页解析；auto保留文字层并补识别图片，force整页OCR，text仅用于对照。
+pdf:
+  mode: auto
+  parser_version: pdf-ocr-v1
+  dpi: 200
+  max_pages: 200
+  max_pixels: 16000000
+  min_native_chars: 20
+  min_image_area_ratio: 0.005
+  low_confidence: 0.65

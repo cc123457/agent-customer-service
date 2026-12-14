@@ -20,6 +20,25 @@ def get_conn() -> sqlite3.Connection:
     return conn
 
 
+def migrate_user_status():
+    """启动或迁移脚本调用：旧用户表只增加status列；返回是否变更，SQL失败回滚且不重建数据。"""
+    conn = get_conn()
+    try:
+        with conn:
+            # 多个后端同时启动时串行检查和ALTER，避免重复加列；只在启动时执行。
+            conn.execute("BEGIN IMMEDIATE")
+            columns = {row["name"] for row in conn.execute("PRAGMA table_info(users)")}
+            if not columns:
+                raise RuntimeError("用户表不存在，请先完成首次用户库初始化")
+            if "status" in columns:
+                return False
+            conn.execute("ALTER TABLE users ADD COLUMN status TEXT NOT NULL DEFAULT 'active' "
+                         "CHECK (status IN ('active', 'disabled'))")
+        return True
+    finally:
+        conn.close()
+
+
 def init_db():
     """建表并从 CSV 导入数据（幂等：重复执行结果一致）"""
     conn = get_conn()
@@ -33,7 +52,8 @@ def init_db():
         CREATE TABLE users (
             user_id       TEXT PRIMARY KEY,
             city          TEXT NOT NULL,
-            password_hash TEXT NOT NULL
+            password_hash TEXT NOT NULL,
+            status        TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'disabled'))
         )
     """)
     cur.execute("""
@@ -122,16 +142,20 @@ class RecordRepository:
         return row["city"] if row else None
 
     def get_user_by_id(self, user_id: str) -> dict | None:
-        """查询完整用户信息（含密码哈希），供登录校验使用"""
+        """登录查询本人账号、密码哈希和状态；不存在返回None，SQL失败上抛且始终关闭连接。"""
         conn = get_conn()
-        cur = conn.cursor()
-        cur.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
-        row = cur.fetchone()
-        conn.close()
-        if row is None:
-            return None
-        return {
-            "user_id": row["user_id"],
-            "city": row["city"],
-            "password_hash": row["password_hash"],
-        }
+        try:
+            row = conn.execute("SELECT user_id, city, password_hash, status FROM users WHERE user_id = ?",
+                               (user_id,)).fetchone()
+            return dict(row) if row else None
+        finally:
+            conn.close()
+
+    def get_user_status(self, user_id: str) -> str | None:
+        """JWT鉴权只查当前账号状态，不读密码；不存在返回None，SQL故障由接口转503。"""
+        conn = get_conn()
+        try:
+            row = conn.execute("SELECT status FROM users WHERE user_id = ?", (user_id,)).fetchone()
+            return row["status"] if row else None
+        finally:
+            conn.close()

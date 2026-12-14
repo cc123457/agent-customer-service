@@ -64,7 +64,8 @@ def test_pending_writes_keep_success_and_allow_error_replacement(repository):
     assert saver.get_tuple(config) is None
 
 
-def test_real_agent_http_resume_does_not_repeat_tool_or_user_message(repository):
+def test_real_agent_http_resume_does_not_repeat_tool_or_user_message(repository, authenticated_accounts):
+    """使用有效临时账号和真实SQL检查点，HTTP恢复不得重复已经完成的工具或用户原话。"""
     async def run():
         import httpx
         from fastapi import FastAPI
@@ -110,6 +111,9 @@ def test_real_agent_http_resume_does_not_repeat_tool_or_user_message(repository)
             first = await client.post("/chat", json={"session_id": "recover", "request_id": "request-1", "message": "查询设备"}, headers=owner)
             assert '"type": "error"' in first.text and '"resumable": true' in first.text
             assert count["tool"] == 1
+            failed_status = await client.get(path, headers=owner)
+            assert failed_status.json() == {"request_id": "request-1", "status": "failed", "answer": None, "resumable": True}
+            assert (await client.get(path, headers=other)).status_code == 404
             assert (await client.get(path + "/checkpoints", headers=other)).status_code == 404
             assert (await client.post(path + "/resume", headers=other)).status_code == 404
             holder["service"] = build(ScriptedModel(responses=[AIMessage(content="您的设备是X10")]))
@@ -118,6 +122,9 @@ def test_real_agent_http_resume_does_not_repeat_tool_or_user_message(repository)
             resumed = await client.post(path + "/resume", headers=owner)
             assert resumed.status_code == 200 and "您的设备是X10" in resumed.text
             assert count["tool"] == 1
+            completed_status = await client.get(path, headers=owner)
+            assert completed_status.json()["status"] == "completed"
+            assert completed_status.json()["answer"] == "您的设备是X10"
             rows = (await client.get("/conversations/recover/messages", headers=owner)).json()["messages"]
             assert len(rows) == 2 and all(row["status"] == "completed" for row in rows)
             assert (await client.post(path + "/resume", headers=owner)).status_code == 409

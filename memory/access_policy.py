@@ -22,6 +22,7 @@ class MemoryAccessPolicy:
         """旧来源命中被遗忘属性/值时整条丢弃；不会全局禁止公共型号词汇。"""
         content = message["content"]
         for rule in self.rules:
+            # 屏障针对撤回前的来源，不把用户此后重新陈述同一事实永久禁用。
             if message["id"] > rule["cutoff_id"]:
                 continue
             entity = rule["entity_id"]
@@ -52,6 +53,7 @@ class MemoryAccessPolicy:
         for row in rows:
             if row["role"] == "user":
                 contexts[row["turn_id"]] = row["content"]
+        # 任何一方命中禁用来源就移除整轮，避免只删用户原话却留下助手复述的旧值。
         blocked = {row["turn_id"] for row in rows if not self.allows(row, contexts.get(row["turn_id"], ""))}
         return [row for row in rows if row["turn_id"] not in blocked]
 
